@@ -1,0 +1,24 @@
+# Pedoman kerja WANUSADA
+
+## Sebelum bekerja
+1. Baca README.md, PROJECT_STATE.md, serta docs/RANCANGAN_AWAL.md. Periksa kondisi aktual repo dan perubahan terbaru.
+2. Bedakan keputusan pengguna, usulan, dan hal yang belum diverifikasi. Bila tidak jelas, minta keputusan; jangan menetapkan arsitektur berdasarkan asumsi.
+3. Saat ini hanya dokumentasi konseptual yang diizinkan. Jangan memulai implementasi atau ekspansi tanpa instruksi lanjutan dari pemilik proyek.
+
+## Konsistensi
+- Kerjakan satu unit kecil dengan sasaran dan kriteria penerimaan yang jelas. Pertahankan bagian yang sudah benar.
+- Jangan menambahkan fitur di luar lingkup atau melakukan perubahan arsitektur tanpa persetujuan.
+- Jika implementasi telah disetujui, jalankan pengujian yang relevan dan catat bukti hasil aktual; jangan mengklaim keberhasilan dari asumsi. Perbarui checkpoint yang ringkas setelah tahap selesai.
+- Jika konteks tidak konsisten, temuan bertentangan atau pekerjaan akan berulang, hentikan perubahan, rekam fakta aktual dan usulkan pembahasan/sesi baru.
+- Jangan menyentuh repository lain.
+
+## Batas keamanan
+- Repo ini publik. Jangan commit data pribadi, kredensial, konfigurasi produksi sensitif, database asli, dokumen rahasia atau data transaksi nonpublik. Gunakan data sintetis/anonim yang sah.
+- Jangan mengakses SISKEUDES produksi tanpa izin resmi dan lingkup yang terverifikasi; jangan menulis ke database SISKEUDES dalam tahap awal.
+- Jangan mengimplementasikan, menguji secara live, atau mengeksekusi pembayaran atau transfer bank pada tahap awal.
+- Pertahankan isolasi internal/publik serta otorisasi, audit, validasi sinkronisasi dan pemulihan sebagai bagian dari definisi selesai jika fitur terkait kelak diimplementasikan.
+
+## Dokumentasi
+- README menjelaskan tujuan dan tautan dokumen.
+- Rancangan awal merupakan referensi konseptual, bukan spesifikasi final.
+- PROJECT_STATE.md mencatat keputusan, status aktual, batas dan titik lanjut; jangan membuat banyak file status yang tumpang-tindih.

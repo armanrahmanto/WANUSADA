@@ -1,0 +1,25 @@
+# Status proyek WANUSADA
+
+Checkpoint: 18 Desember 2026 — rancangan awal v0.1.
+
+## Disepakati dalam diskusi
+- Nama WANUSADA: Wahana Administrasi Nusantara — Sistem Administrasi dan Data. Filosofi desa, kelapa dan lidi yang disatukan.
+- Repository publik `armanrahmanto/WANUSADA`.
+- Sistem informasi internal dan website publik merupakan dua aplikasi terpisah; konten publik dikelola melalui internal.
+- Subsistem keuangan perlu sinkronisasi database SISKEUDES kabupaten. Kabupaten menggunakan NetBird; tersedia lingkungan SQL Server percobaan untuk penelitian.
+- SISKEUDES Link/Bank Jateng dan payment gateway HIMBARA di luar lingkup implementasi awal; siapkan kemungkinan ekspansi.
+- Sekarang hanya dokumentasi konseptual; pengembangan selanjutnya dibahas kemudian.
+
+## Usulan yang belum final
+- Topologi server lokal + server publik, PostgreSQL/PostGIS, Django/HTMX, Debian dan Docker Compose.
+- Lingkup rinci setiap modul, alur kerja jabatan, skema data, diagram final, prioritas iterasi, akses read-only produksi, jadwal sinkronisasi, kriteria penerimaan, lisensi dan identitas visual.
+- Batas pengamanan awal: akses produksi hanya baca dengan izin resmi; konektor menggunakan lingkungan percobaan sampai pemetaan dan pengujian selesai. Tidak ada akses atau transaksi perbankan dalam tahap awal.
+
+## Kondisi aktual
+- Belum ada kode, schema/migration, deployment, pengujian aplikasi atau connector yang telah diimplementasikan.
+- Belum ada hasil audit SQL Server, bukti akses produksi, atau spesifikasi resmi API pembayaran.
+- Rancangan konseptual: [docs/RANCANGAN_AWAL.md](docs/RANCANGAN_AWAL.md).
+- Repository publik tidak menjadi tempat penyimpanan data administratif nyata.
+
+## Titik lanjut
+Diskusikan kebutuhan fungsional dan prioritas tiap modul, alur kerja perangkat desa, batas data internal/publik dan pemetaan data SISKEUDES. Tentukan satu unit kerja dengan definisi selesai sebelum implementasi. Jangan menganggap usulan dalam rancangan sebagai persetujuan untuk coding atau deployment.

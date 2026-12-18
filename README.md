@@ -1,2 +1,33 @@
 # WANUSADA
-Wahana Administrasi Nusantara Sistem Administrasi dan Data
+
+**Wahana Administrasi Nusantara — Sistem Administrasi dan Data**
+
+> Berakar pada Desa, Tumbuh dalam Kesatuan.
+
+WANUSADA adalah gagasan sistem informasi terpadu pemerintahan desa. Tujuannya adalah mengurangi penginputan berulang, menertibkan administrasi, menghubungkan data dan dokumen, serta memudahkan pelayanan masyarakat.
+
+## Filosofi nama
+
+- **WANU**: Wahana Administrasi Nusantara; wanu juga bermakna desa dalam bahasa Jawa.
+- **SADA**: Sistem Administrasi dan Data; sada (lidi) mengingatkan pada pohon kelapa yang akrab dengan kehidupan pedesaan Nusantara.
+- Lidi yang dihimpun dan diikat melambangkan modul-modul mandiri yang bekerja sebagai satu sistem. Pohon kelapa menginspirasi kemandirian, ketangguhan dan manfaat bagi masyarakat.
+
+Sistem dirancang agar dapat digunakan berbagai desa, dengan Desa Kebondalem, Kecamatan Kutoarjo, Kabupaten Purworejo sebagai calon implementasi pertama. Identitas desa tidak boleh dikunci dalam kode.
+
+## Gambaran sistem
+
+- Sistem internal Pemerintah Desa, dengan akses sesuai kewenangan.
+- Website publik terpisah, dikendalikan dari sistem internal.
+- Integrasi data keuangan SISKEUDES melalui koneksi yang sah dan terbatas.
+- Arsitektur modular, dengan dukungan operasi internal pada saat internet terputus.
+- Ruang ekspansi untuk SISKEUDES Link dan integrasi perbankan; tidak termasuk implementasi tahap awal.
+
+## Dokumentasi
+
+- [Rancangan awal v0.1](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
+- [Status proyek](PROJECT_STATE.md): keputusan yang sudah disepakati, hal yang masih diusulkan, dan checkpoint.
+- [Pedoman pengembangan](AGENTS.md): batas kewenangan, konsistensi pekerjaan, dan keamanan repo publik.
+
+**Status:** tahap konseptual, belum ada aplikasi yang berjalan. Rancangan teknis belum final dan perubahan dilakukan setelah pembahasan dengan pemilik proyek.
+
+Repo ini bersifat publik. Jangan menyimpan data pribadi warga, data keuangan nonpublik, database operasional, kredensial, atau dokumen rahasia. Lisensi penggunaan kode belum ditentukan; status publik tidak dengan sendirinya menetapkan lisensi open source.
