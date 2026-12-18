@@ -1,7 +1,7 @@
-# Rancangan awal WANUSADA v0.1
+# Rancangan awal WANUSADA v0.2
 
 Tanggal: 18 Desember 2026  
-Status: draf konseptual untuk diskusi; belum merupakan spesifikasi implementasi final.
+Status: draf konseptual untuk diskusi; Rust serta kompatibilitas Windows dan Linux telah ditetapkan, rincian teknologi lain belum final.
 
 ## 1. Tujuan, lingkup dan prinsip
 
@@ -126,22 +126,40 @@ Portal publik: profil, potensi, berita, pengumuman, statistik agregat, informasi
 - Data kependudukan, dokumen pribadi, detail transaksi dan database operasional dilarang masuk repository publik. Gunakan fixture sintetis tanpa identitas nyata. Jangan mencatat rahasia atau data mentah pribadi ke log.
 - Persyaratan hukum, kebijakan akses dan retensi perlu ditelaah sebelum pilot; rancangan ini bukan klaim kepatuhan.
 
-## 8. Usulan arsitektur software dan teknologi
+## 8. Arsitektur software dan teknologi
 
-| Bagian | Usulan, belum diputuskan |
+### Keputusan v0.2
+
+- Rust menjadi bahasa utama backend dan komponen inti, baik aplikasi internal maupun portal publik dan adapter integrasi. Python/Django bukan lagi usulan backend.
+- WANUSADA harus dapat dibangun, dipasang dan dijalankan secara native di Windows dan Linux. Docker tetap pilihan deployment, bukan prasyarat menggunakan aplikasi. Dukungan OS harus dibuktikan dengan tes, bukan diasumsikan karena menggunakan Rust.
+- Antarmuka tetap berbasis web dan diakses melalui browser; aplikasi desktop native belum menjadi keputusan. Komponen web standar (HTML/CSS/JavaScript) digunakan sesuai kebutuhan, tidak harus ditulis seluruhnya dalam Rust.
+- Pertahankan pemisahan aplikasi internal dan portal publik, isolasi data dan kemampuan operasional internal tanpa internet.
+
+### Usulan stack (belum diputuskan)
+
+| Bagian | Kandidat |
 |---|---|
 | Model | Modular monolith internal; portal independen |
-| Backend | Python + Django |
-| UI internal | HTMX + Bootstrap |
-| Database | PostgreSQL, PostGIS untuk spasial |
+| Backend Rust | Axum + Tokio; evaluasi pilihan framework sebelum menetapkan |
+| UI internal | Server-rendered HTML (mis. Askama), HTMX + Bootstrap atau alternatif |
+| Database | PostgreSQL, PostGIS untuk spasial; akses Rust melalui SQLx atau alternatif |
 | Peta | Leaflet |
-| SISKEUDES | ODBC / pyodbc ke SQL Server |
-| Dokumen | Generator DOCX, PDF, XLSX |
+| SISKEUDES | Adapter SQL Server berbahasa Rust; evaluasi ODBC (odbc-api) atau driver TDS (mis. Tiberius) sesuai autentikasi, enkripsi dan OS |
+| Dokumen | Evaluasi pustaka Rust untuk DOCX, PDF, XLSX dengan uji hasil; konverter eksternal lintas OS hanya bila diperlukan |
 | API | HTTPS, kontrak terdefinisi; OpenAPI jika relevan |
-| Deployment | Debian Linux, Docker Compose |
-| Pengembangan | GitHub, GitHub Actions, test otomatis |
+| Deployment | Binary native Windows dan Linux; Docker opsional |
+| Pengembangan | Cargo workspace, GitHub, GitHub Actions, test otomatis lintas OS |
 
-Struktur direktori konseptual: `apps/internal/`, `apps/public/`, `modules/` (sesuai batas fungsi), `integrations/`, `tests/`, `docs/`, `deployment/`. Jangan membuat skeleton kosong sebelum desain kerja disetujui. Pemilihan teknologi dan format skema belum final.
+### Portabilitas dan kriteria awal
+
+- Satu basis kode untuk Windows dan Linux. Hindari ketergantungan OS di logika bisnis; isolasi adapter yang khusus OS jika diperlukan.
+- Gunakan abstraksi path standar Rust, direktori dan konfigurasi yang dapat dipindahkan; jangan hardcode drive Windows atau path Linux.
+- Layanan dapat berjalan sebagai proses biasa saat pengembangan, dengan opsi Windows Service atau systemd untuk produksi; detail packaging dan instalasi menyusul.
+- CI harus menjalankan build dan tes pada runner Windows dan Linux. Uji startup/shutdown, migrasi database, penyimpanan dokumen, backup/restore, serta adapter eksternal pada kedua platform sesuai cakupan masing-masing.
+- Ketergantungan eksternal (database, driver SQL Server, NetBird, font, converter dokumen) dan versi OS minimum perlu diinventarisasi dan diuji. Tidak boleh mensyaratkan WSL sebagai satu-satunya cara menjalankan aplikasi di Windows.
+- Target arsitektur CPU dan versi minimum Windows/Linux belum ditentukan; dukungan operasional tidak boleh diklaim sampai hasil uji tercatat.
+
+Struktur konseptual Cargo workspace: `apps/internal/`, `apps/public/`, `modules/` (batas fungsi), `integrations/`, `tests/`, `docs/`, `deployment/`. Pembagian crate harus mengikuti kebutuhan nyata; jangan membuat skeleton kosong sebelum desain kerja disetujui. Versi Rust, dependensi, database dan format skema belum ditetapkan.
 
 ## 9. Usulan urutan pengembangan
 

@@ -8,6 +8,7 @@
 ## Konsistensi
 - Kerjakan satu unit kecil dengan sasaran dan kriteria penerimaan yang jelas. Pertahankan bagian yang sudah benar.
 - Jangan menambahkan fitur di luar lingkup atau melakukan perubahan arsitektur tanpa persetujuan.
+- Rust dan dukungan native Windows/Linux adalah keputusan proyek. Jangan beralih bahasa backend atau memperkenalkan ketergantungan khusus OS ke logika bisnis tanpa persetujuan. Ketika implementasi dimulai, verifikasi build dan tes pada kedua OS; Docker/WSL tidak boleh menjadi satu-satunya cara menjalankan sistem di Windows.
 - Jika implementasi telah disetujui, jalankan pengujian yang relevan dan catat bukti hasil aktual; jangan mengklaim keberhasilan dari asumsi. Perbarui checkpoint yang ringkas setelah tahap selesai.
 - Jika konteks tidak konsisten, temuan bertentangan atau pekerjaan akan berulang, hentikan perubahan, rekam fakta aktual dan usulkan pembahasan/sesi baru.
 - Jangan menyentuh repository lain.

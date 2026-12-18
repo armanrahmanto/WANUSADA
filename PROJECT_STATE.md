@@ -1,6 +1,6 @@
 # Status proyek WANUSADA
 
-Checkpoint: 18 Desember 2026 — rancangan awal v0.1.
+Checkpoint: 18 Desember 2026 — rancangan awal v0.2.
 
 ## Disepakati dalam diskusi
 - Nama WANUSADA: Wahana Administrasi Nusantara — Sistem Administrasi dan Data. Filosofi desa, kelapa dan lidi yang disatukan.
@@ -8,10 +8,11 @@ Checkpoint: 18 Desember 2026 — rancangan awal v0.1.
 - Sistem informasi internal dan website publik merupakan dua aplikasi terpisah; konten publik dikelola melalui internal.
 - Subsistem keuangan perlu sinkronisasi database SISKEUDES kabupaten. Kabupaten menggunakan NetBird; tersedia lingkungan SQL Server percobaan untuk penelitian.
 - SISKEUDES Link/Bank Jateng dan payment gateway HIMBARA di luar lingkup implementasi awal; siapkan kemungkinan ekspansi.
+- Rust ditetapkan untuk backend dan komponen inti; Windows dan Linux wajib didukung secara native. Antarmuka web, pemisahan internal/publik dan batas integrasi tetap berlaku.
 - Sekarang hanya dokumentasi konseptual; pengembangan selanjutnya dibahas kemudian.
 
 ## Usulan yang belum final
-- Topologi server lokal + server publik, PostgreSQL/PostGIS, Django/HTMX, Debian dan Docker Compose.
+- Topologi server lokal + server publik, Axum/Tokio, UI server-rendered/HTMX, PostgreSQL/PostGIS, driver SQL Server, Cargo workspace, Docker opsional; semua kandidat selain Rust dan target Windows/Linux belum final. Versi minimum OS, arsitektur CPU, dependensi dan packaging juga belum ditentukan.
 - Lingkup rinci setiap modul, alur kerja jabatan, skema data, diagram final, prioritas iterasi, akses read-only produksi, jadwal sinkronisasi, kriteria penerimaan, lisensi dan identitas visual.
 - Batas pengamanan awal: akses produksi hanya baca dengan izin resmi; konektor menggunakan lingkungan percobaan sampai pemetaan dan pengujian selesai. Tidak ada akses atau transaksi perbankan dalam tahap awal.
 
