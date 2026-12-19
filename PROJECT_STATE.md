@@ -1,6 +1,6 @@
 # Status proyek WANUSADA
 
-Checkpoint: 19 Desember 2026 — rancangan awal v0.10.
+Checkpoint: 19 Desember 2026 — rancangan awal v0.11.
 
 ## Disepakati dalam diskusi
 - Nama WANUSADA: Wahana Administrasi Nusantara — Sistem Administrasi dan Data. Filosofi desa, kelapa dan lidi yang disatukan.
@@ -16,11 +16,11 @@ Checkpoint: 19 Desember 2026 — rancangan awal v0.10.
 - Pustaka hukum menghimpun teks peraturan yang berlaku dan relevan untuk yurisdiksi desa sebagai referensi AI dalam menyusun/telaah produk hukum agar menghindari pertentangan dengan ketentuan yang berlaku dan lebih tinggi. Sumber resmi, status keberlakuan, riwayat versi dan review diperlukan; AI tidak mengesahkan produk hukum.
 - Dahulukan fungsi pokok administrasi desa yang dapat dipakai. Workflow Engine, kalender kewajiban, Document Engine, kesejahteraan sosial, Pilkades, BUMDes, PBB, infrastruktur, pengaduan, migrasi/pertukaran data luas, pencarian universal dan rekonstruksi temporal merupakan kandidat ekspansi setelah fungsi pokok berjalan; bukan syarat rilis pertama. Kemampuan dasar yang memang diperlukan fungsi pokok tetap dapat diimplementasikan pada lingkup yang disetujui.
 - Pertanahan mencakup data resmi dari pemerintah di atas desa sesuai akses sah, serta kondisi/pemanfaatan aktual, tanaman yang ditanam dan penanggung jawab pemeliharaan/pengelolaan. Pisahkan informasi lapangan dari status hak/kepemilikan resmi; pertahankan sumber dan histori.
-- Kebijakan lisensi: penggunaan dan modifikasi bebas untuk kepentingan desa sendiri; pemanfaatan/pengembangan komersial (termasuk penjualan ke desa lain) memerlukan izin tertulis pemegang hak. Repo tetap publik; model yang sesuai adalah source-available nonkomersial, bukan open source menurut OSI.
+- Kebijakan lisensi (klarifikasi): Penggunaan, distribusi gratis dan modifikasi untuk kepentingan desa sendiri dimaksudkan bebas. Pihak ketiga boleh menerima pembayaran jasa nyata (instalasi, konfigurasi, pelatihan, pendampingan dan pemeliharaan) tanpa meminta izin pemegang hak, sepanjang biaya tersebut bukan penjualan atau biaya lisensi WANUSADA maupun versi turunannya yang disamarkan sebagai jasa. Penjualan aplikasi atau versi modifikasinya oleh pihak ketiga tetap memerlukan izin tertulis pemegang hak. Tujuan pembatasan adalah mencegah desa dibebani harga aplikasi yang mahal, bukan melarang tenaga profesional dibayar. Repo tetap publik; model source-available, bukan open source menurut OSI.
 - Sekarang hanya dokumentasi konseptual; pengembangan selanjutnya dibahas kemudian.
 
 ## Usulan yang belum final
-- PolyForm Noncommercial 1.0.0 sebagai kandidat lisensi baku dengan lisensi komersial terpisah; naskah LICENSE, cakupan distribusi nonkomersial, jasa instalasi/pemeliharaan berbayar, kepemilikan hak atas kontribusi pihak lain dan mekanisme izin belum ditetapkan. Belum ada pemberian lisensi formal.
+- Kandidat lisensi: PolyForm Noncommercial 1.0.0 dengan izin tambahan eksplisit untuk jasa berbayar, atau lisensi khusus yang sesuai. Naskah LICENSE, batas hosting/SaaS dan biaya pengembangan khusus, cakupan distribusi, hak atas kontribusi pihak lain dan mekanisme izin belum ditetapkan. Belum ada pemberian lisensi formal.
 - Model penggunaan/pemeliharaan/tanaman per bidang atau area, periode dan sumber, tampilan GIS, akses/import data resmi serta lingkup minimum pilot. Analitik pertanian luas tetap kandidat ekspansi.
 - Batas MVP/rilis fungsi pokok, alur kerja prioritas dan kriteria penerimaan belum dipilih. Backlog ekspansi tidak menetapkan urutan atau kewajiban implementasi.
 - Desain katalog/struktur pasal, mekanisme pengumpulan dan review sumber resmi, pemantauan perubahan dan konsolidasi, pencarian/RAG, pilihan model AI dan prioritas pengembangan pustaka hukum. Belum ada korpus yang dikumpulkan atau status keberlakuan yang diverifikasi.

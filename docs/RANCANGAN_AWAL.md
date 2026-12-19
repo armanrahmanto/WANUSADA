@@ -1,4 +1,4 @@
-# Rancangan awal WANUSADA v0.10
+# Rancangan awal WANUSADA v0.11
 
 Tanggal: 19 Desember 2026  
 Status: draf konseptual untuk diskusi; Rust serta kompatibilitas Windows dan Linux telah ditetapkan, rincian teknologi lain belum final.
@@ -98,7 +98,7 @@ Kebutuhan pengguna: catatan kematian lama dengan tanggal sesuai tingkat pengetah
 - Luas menurut Buku C, SPPT, sertifikat dan hasil pengukuran merupakan informasi berbeda; jangan timpa satu sama lain tanpa riwayat.
 - Data spasial (KML/GeoJSON) dan riwayat geometri terpisah dari identitas bidang. Informasi administrasi tidak dimaksudkan menggantikan registrasi hak tanah oleh instansi berwenang.
 
-**Penggunaan dan pemeliharaan aktual bidang tanah (v0.10)**
+**Penggunaan dan pemeliharaan aktual bidang tanah (v0.9)**
 
 Kebutuhan pengguna: modul pertanahan menyimpan data resmi yang tercatat pada sistem/database pemerintah di atas desa (sesuai hak akses), serta informasi aktual di lapangan seperti tanaman yang ditanam dan siapa yang bertanggung jawab atas pemeliharaan/pengelolaan bidang. Data resmi dan pengamatan operasional harus dibedakan, tetapi terhubung melalui identitas bidang internal.
 
@@ -319,12 +319,12 @@ Keputusan pengguna: prioritaskan WANUSADA yang dapat digunakan untuk tugas pokok
 
 Tidak membuat engine generik, modul kosong, integrasi spekulatif atau fitur tambahan hanya karena tercantum dalam backlog. Jaga batas arsitektur dan data agar ekspansi dimungkinkan, tetapi implementasikan satu irisan fungsional kecil sesuai persetujuan; uji dengan pengguna, catat bukti dan iterasi. Setelah fungsi pokok beroperasi, tinjau backlog berdasarkan manfaat nyata dan keputusan pemilik proyek.
 
-## 11. Kebijakan lisensi dan kontribusi (v0.10)
+## 11. Kebijakan lisensi dan kontribusi (v0.11)
 
-Keputusan pengguna: repositori tetap publik; kode dimaksudkan bebas digunakan dan dimodifikasi untuk kepentingan desa sendiri. Pengembangan/pemanfaatan komersial, misalnya penjualan aplikasi atau hasil modifikasi kepada desa lain, harus mendapat izin pemegang hak (Arman Rahmanto untuk hak yang dimilikinya). Tidak ada persetujuan komersial otomatis. Persetujuan tertulis dan lisensi komersial terpisah merupakan mekanisme yang diusulkan.
+Keputusan pengguna: repo tetap publik. Penggunaan, distribusi gratis dan modifikasi untuk kepentingan desa sendiri dimaksudkan bebas. Pihak ketiga boleh menerima pembayaran jasa nyata (instalasi, konfigurasi, pelatihan, pendampingan dan pemeliharaan) tanpa meminta izin pemegang hak, sepanjang biaya tersebut bukan penjualan atau biaya lisensi WANUSADA maupun versi turunannya yang disamarkan sebagai jasa. Penjualan aplikasi atau versi modifikasinya oleh pihak ketiga tetap memerlukan izin tertulis pemegang hak. Tujuan pembatasan adalah mencegah desa dibebani harga aplikasi yang mahal, bukan melarang tenaga profesional dibayar.
 
-Model ini secara teknis source-available nonkomersial, bukan open source menurut [Open Source Definition](https://opensource.org/osd), yang tidak membolehkan pembatasan penggunaan komersial. Kandidat: [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0), yang juga memfasilitasi penggunaan oleh instansi pemerintahan, perubahan, dan distribusi menurut ketentuannya. Cakupan lisensi baku lebih luas daripada pemerintah desa saja dan perlu dipastikan sesuai maksud pemilik proyek.
+Model ini secara teknis source-available, bukan open source menurut [Open Source Definition](https://opensource.org/osd). [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) merupakan kandidat, tetapi ketentuan bakunya tidak secara eksplisit memberikan izin atas jasa komersial independen yang melibatkan hak atas kode. Pertimbangkan izin tambahan eksplisit untuk jasa yang disetujui atau naskah lisensi khusus, tanpa mengubah lisensi baku lalu menyebutnya lisensi baku yang sama.
 
-Belum diputuskan: persetujuan naskah lisensi final, aturan distribusi nonkomersial, penjualan jasa instalasi/pendampingan/pemeliharaan atau hosting, pemberitahuan hak cipta, tata cara pemberian lisensi komersial, dan hak atas kontribusi pihak lain. Pertimbangkan perjanjian kontribusi yang menjaga kewenangan pemberian lisensi komersial atas kontribusi sesuai hak yang diberikan, serta pemeriksaan lisensi dependensi Rust dan aset. Jangan menjanjikan hak atas karya pihak lain yang tidak dimiliki.
+Usulan pelaksanaan: biaya jasa nyata dapat dipisahkan dan dijelaskan secara transparan; aplikasi tetap dapat diperoleh gratis oleh desa. Penjualan aplikasi, lisensi atau akses aplikasi dengan kedok jasa memerlukan izin. Tidak mengatur tarif jasa nyata dalam kebijakan ini. Batas hosting/SaaS, biaya pengembangan khusus, naskah final, cakupan distribusi, pemberitahuan hak cipta, mekanisme izin dan hak atas kontribusi pihak lain masih perlu dirinci. Pertimbangkan perjanjian kontribusi yang menjaga kewenangan pemberian lisensi komersial sesuai hak yang diberikan dan pemeriksaan lisensi dependensi Rust/aset.
 
 Dokumen ini merekam tujuan kebijakan, bukan naskah lisensi atau pemberian hak formal. Tambahkan LICENSE setelah teks dan lingkupnya disetujui oleh pemegang hak.

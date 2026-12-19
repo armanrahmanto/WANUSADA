@@ -26,8 +26,8 @@
 - Pertahankan isolasi internal/publik serta otorisasi, audit, validasi sinkronisasi dan pemulihan sebagai bagian dari definisi selesai jika fitur terkait kelak diimplementasikan.
 
 ## Kebijakan lisensi
-- Repo tetap publik; arah lisensi adalah penggunaan/modifikasi bebas untuk kepentingan desa sendiri dan komersialisasi hanya dengan izin tertulis pemegang hak. Jangan menamai model ini open source berstandar OSI.
-- Jangan menerbitkan LICENSE, memberikan izin komersial, mengubah syarat lisensi, atau mengklaim hak atas kontribusi pihak lain tanpa persetujuan dan verifikasi hak dari pemilik proyek. Kandidat lisensi dan ketentuan jasa berbayar masih dibahas. Saat implementasi dimulai, periksa kompatibilitas lisensi dependensi dan catat pemberitahuan yang diwajibkan.
+- Repo tetap publik; Penggunaan, distribusi gratis dan modifikasi untuk kepentingan desa sendiri dimaksudkan bebas. Pihak ketiga boleh menerima pembayaran jasa nyata (instalasi, konfigurasi, pelatihan, pendampingan dan pemeliharaan) tanpa meminta izin pemegang hak, sepanjang biaya tersebut bukan penjualan atau biaya lisensi WANUSADA maupun versi turunannya yang disamarkan sebagai jasa. Penjualan aplikasi atau versi modifikasinya oleh pihak ketiga tetap memerlukan izin tertulis pemegang hak. Tujuan pembatasan adalah mencegah desa dibebani harga aplikasi yang mahal, bukan melarang tenaga profesional dibayar. Jangan menamai model ini open source berstandar OSI.
+- Jangan menerbitkan LICENSE, memberikan izin komersial, mengubah syarat lisensi, atau mengklaim hak atas kontribusi pihak lain tanpa persetujuan dan verifikasi hak dari pemilik proyek. Naskah lisensi masih dibahas; izin jasa berbayar yang nyata harus eksplisit dalam naskah final dan tidak boleh disamakan dengan penjualan aplikasi. Saat implementasi dimulai, periksa kompatibilitas lisensi dependensi dan catat pemberitahuan yang diwajibkan.
 
 ## Dokumentasi
 - README menjelaskan tujuan dan tautan dokumen.
