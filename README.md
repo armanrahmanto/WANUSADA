@@ -29,10 +29,14 @@ Sistem dirancang agar dapat digunakan berbagai desa, dengan Desa Kebondalem, Kec
 
 ## Dokumentasi
 
-- [Rancangan awal v0.9](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
+- [Rancangan awal v0.10](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
 - [Status proyek](PROJECT_STATE.md): keputusan yang sudah disepakati, hal yang masih diusulkan, dan checkpoint.
 - [Pedoman pengembangan](AGENTS.md): batas kewenangan, konsistensi pekerjaan, dan keamanan repo publik.
 
 **Status:** tahap konseptual, belum ada aplikasi yang berjalan. Prioritas pertama adalah fungsi pokok administrasi desa yang dapat dipakai; kandidat ekspansi tercatat dalam backlog dan bukan syarat rilis awal. Rancangan teknis belum final dan perubahan dilakukan setelah pembahasan dengan pemilik proyek.
 
-Repo ini bersifat publik. Jangan menyimpan data pribadi warga, data keuangan nonpublik, database operasional, kredensial, atau dokumen rahasia. Lisensi penggunaan kode belum ditentukan; status publik tidak dengan sendirinya menetapkan lisensi open source.
+Repo ini bersifat publik. Jangan menyimpan data pribadi warga, data keuangan nonpublik, database operasional, kredensial, atau dokumen rahasia. Status publik tidak dengan sendirinya memberikan lisensi penggunaan kode.
+
+## Kebijakan lisensi (arah yang disepakati)
+
+WANUSADA ditujukan untuk penggunaan dan modifikasi bebas bagi kepentingan administrasi desa sendiri. Pengembangan atau pemanfaatan komersial, termasuk menjual WANUSADA atau versi modifikasinya kepada desa lain, memerlukan persetujuan tertulis pemegang hak (Arman Rahmanto untuk hak yang dimilikinya). Model yang diusulkan adalah source-available nonkomersial dengan lisensi komersial terpisah; bukan lisensi open source menurut definisi OSI. Kandidat lisensi: [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Naskah LICENSE, batas jasa berbayar dan pengaturan kontribusi belum disetujui; pernyataan arah ini bukan pemberian lisensi formal.

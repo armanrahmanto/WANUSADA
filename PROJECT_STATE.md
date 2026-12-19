@@ -1,6 +1,6 @@
 # Status proyek WANUSADA
 
-Checkpoint: 19 Desember 2026 — rancangan awal v0.9.
+Checkpoint: 19 Desember 2026 — rancangan awal v0.10.
 
 ## Disepakati dalam diskusi
 - Nama WANUSADA: Wahana Administrasi Nusantara — Sistem Administrasi dan Data. Filosofi desa, kelapa dan lidi yang disatukan.
@@ -16,9 +16,11 @@ Checkpoint: 19 Desember 2026 — rancangan awal v0.9.
 - Pustaka hukum menghimpun teks peraturan yang berlaku dan relevan untuk yurisdiksi desa sebagai referensi AI dalam menyusun/telaah produk hukum agar menghindari pertentangan dengan ketentuan yang berlaku dan lebih tinggi. Sumber resmi, status keberlakuan, riwayat versi dan review diperlukan; AI tidak mengesahkan produk hukum.
 - Dahulukan fungsi pokok administrasi desa yang dapat dipakai. Workflow Engine, kalender kewajiban, Document Engine, kesejahteraan sosial, Pilkades, BUMDes, PBB, infrastruktur, pengaduan, migrasi/pertukaran data luas, pencarian universal dan rekonstruksi temporal merupakan kandidat ekspansi setelah fungsi pokok berjalan; bukan syarat rilis pertama. Kemampuan dasar yang memang diperlukan fungsi pokok tetap dapat diimplementasikan pada lingkup yang disetujui.
 - Pertanahan mencakup data resmi dari pemerintah di atas desa sesuai akses sah, serta kondisi/pemanfaatan aktual, tanaman yang ditanam dan penanggung jawab pemeliharaan/pengelolaan. Pisahkan informasi lapangan dari status hak/kepemilikan resmi; pertahankan sumber dan histori.
+- Kebijakan lisensi: penggunaan dan modifikasi bebas untuk kepentingan desa sendiri; pemanfaatan/pengembangan komersial (termasuk penjualan ke desa lain) memerlukan izin tertulis pemegang hak. Repo tetap publik; model yang sesuai adalah source-available nonkomersial, bukan open source menurut OSI.
 - Sekarang hanya dokumentasi konseptual; pengembangan selanjutnya dibahas kemudian.
 
 ## Usulan yang belum final
+- PolyForm Noncommercial 1.0.0 sebagai kandidat lisensi baku dengan lisensi komersial terpisah; naskah LICENSE, cakupan distribusi nonkomersial, jasa instalasi/pemeliharaan berbayar, kepemilikan hak atas kontribusi pihak lain dan mekanisme izin belum ditetapkan. Belum ada pemberian lisensi formal.
 - Model penggunaan/pemeliharaan/tanaman per bidang atau area, periode dan sumber, tampilan GIS, akses/import data resmi serta lingkup minimum pilot. Analitik pertanian luas tetap kandidat ekspansi.
 - Batas MVP/rilis fungsi pokok, alur kerja prioritas dan kriteria penerimaan belum dipilih. Backlog ekspansi tidak menetapkan urutan atau kewajiban implementasi.
 - Desain katalog/struktur pasal, mekanisme pengumpulan dan review sumber resmi, pemantauan perubahan dan konsolidasi, pencarian/RAG, pilihan model AI dan prioritas pengembangan pustaka hukum. Belum ada korpus yang dikumpulkan atau status keberlakuan yang diverifikasi.
@@ -26,7 +28,7 @@ Checkpoint: 19 Desember 2026 — rancangan awal v0.9.
 - Skema metadata, audit append-only transaksional, versi profil/jabatan, aktor layanan dan kebijakan retensi rinci belum ditetapkan; referensi historis tidak boleh hilang akibat penonaktifan akun.
 - Model konseptual individu terpisah dari status kependudukan, relasi silsilah berbasis graph, sumber per klaim dan review berkas waris; skema, alur verifikasi dan UI belum disepakati. Tidak ada penetapan hak waris otomatis.
 - Topologi server lokal + server publik, Axum/Tokio, UI server-rendered/HTMX, PostgreSQL/PostGIS, driver SQL Server, Cargo workspace, Docker opsional; semua kandidat selain Rust dan target Windows/Linux belum final. Versi minimum OS, arsitektur CPU, dependensi dan packaging juga belum ditentukan.
-- Lingkup rinci setiap modul, alur kerja jabatan, skema data, diagram final, prioritas iterasi, akses read-only produksi, jadwal sinkronisasi, kriteria penerimaan, lisensi dan identitas visual.
+- Lingkup rinci setiap modul, alur kerja jabatan, skema data, diagram final, prioritas iterasi, akses read-only produksi, jadwal sinkronisasi, kriteria penerimaan dan identitas visual.
 - Batas pengamanan awal: akses produksi hanya baca dengan izin resmi; konektor menggunakan lingkungan percobaan sampai pemetaan dan pengujian selesai. Tidak ada akses atau transaksi perbankan dalam tahap awal.
 
 ## Kondisi aktual

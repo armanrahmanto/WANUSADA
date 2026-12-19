@@ -1,4 +1,4 @@
-# Rancangan awal WANUSADA v0.9
+# Rancangan awal WANUSADA v0.10
 
 Tanggal: 19 Desember 2026  
 Status: draf konseptual untuk diskusi; Rust serta kompatibilitas Windows dan Linux telah ditetapkan, rincian teknologi lain belum final.
@@ -98,7 +98,7 @@ Kebutuhan pengguna: catatan kematian lama dengan tanggal sesuai tingkat pengetah
 - Luas menurut Buku C, SPPT, sertifikat dan hasil pengukuran merupakan informasi berbeda; jangan timpa satu sama lain tanpa riwayat.
 - Data spasial (KML/GeoJSON) dan riwayat geometri terpisah dari identitas bidang. Informasi administrasi tidak dimaksudkan menggantikan registrasi hak tanah oleh instansi berwenang.
 
-**Penggunaan dan pemeliharaan aktual bidang tanah (v0.9)**
+**Penggunaan dan pemeliharaan aktual bidang tanah (v0.10)**
 
 Kebutuhan pengguna: modul pertanahan menyimpan data resmi yang tercatat pada sistem/database pemerintah di atas desa (sesuai hak akses), serta informasi aktual di lapangan seperti tanaman yang ditanam dan siapa yang bertanggung jawab atas pemeliharaan/pengelolaan bidang. Data resmi dan pengamatan operasional harus dibedakan, tetapi terhubung melalui identitas bidang internal.
 
@@ -318,3 +318,13 @@ Keputusan pengguna: prioritaskan WANUSADA yang dapat digunakan untuk tugas pokok
 **Prinsip rilis fungsi pokok:** pilih bersama pengguna kebutuhan nyata kantor desa yang paling mendesak dan satu alur kerja yang lengkap untuk dipakai; rincian batas MVP, prioritas, serta definisi selesai belum diputuskan. Mulai dari fondasi yang benar-benar dibutuhkan (identitas, akses, audit, penyimpanan, backup/pemulihan, data induk, persuratan/pelayanan, integrasi sesuai prioritas yang disetujui). Fitur wajib terdahulu tetap dipertahankan dalam desain, termasuk metadata audit, keterlacakan historis, dukungan Windows/Linux dan pemisahan data internal/publik. Bedakan kebutuhan sederhana yang diperlukan fungsi pokok (misalnya persetujuan spesifik, template surat, impor data, waktu kejadian serta riwayat) dari engine universal atau platform analitis lanjutan. Jangan menunda kebutuhan dasar hanya karena versi canggihnya ada di backlog.
 
 Tidak membuat engine generik, modul kosong, integrasi spekulatif atau fitur tambahan hanya karena tercantum dalam backlog. Jaga batas arsitektur dan data agar ekspansi dimungkinkan, tetapi implementasikan satu irisan fungsional kecil sesuai persetujuan; uji dengan pengguna, catat bukti dan iterasi. Setelah fungsi pokok beroperasi, tinjau backlog berdasarkan manfaat nyata dan keputusan pemilik proyek.
+
+## 11. Kebijakan lisensi dan kontribusi (v0.10)
+
+Keputusan pengguna: repositori tetap publik; kode dimaksudkan bebas digunakan dan dimodifikasi untuk kepentingan desa sendiri. Pengembangan/pemanfaatan komersial, misalnya penjualan aplikasi atau hasil modifikasi kepada desa lain, harus mendapat izin pemegang hak (Arman Rahmanto untuk hak yang dimilikinya). Tidak ada persetujuan komersial otomatis. Persetujuan tertulis dan lisensi komersial terpisah merupakan mekanisme yang diusulkan.
+
+Model ini secara teknis source-available nonkomersial, bukan open source menurut [Open Source Definition](https://opensource.org/osd), yang tidak membolehkan pembatasan penggunaan komersial. Kandidat: [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0), yang juga memfasilitasi penggunaan oleh instansi pemerintahan, perubahan, dan distribusi menurut ketentuannya. Cakupan lisensi baku lebih luas daripada pemerintah desa saja dan perlu dipastikan sesuai maksud pemilik proyek.
+
+Belum diputuskan: persetujuan naskah lisensi final, aturan distribusi nonkomersial, penjualan jasa instalasi/pendampingan/pemeliharaan atau hosting, pemberitahuan hak cipta, tata cara pemberian lisensi komersial, dan hak atas kontribusi pihak lain. Pertimbangkan perjanjian kontribusi yang menjaga kewenangan pemberian lisensi komersial atas kontribusi sesuai hak yang diberikan, serta pemeriksaan lisensi dependensi Rust dan aset. Jangan menjanjikan hak atas karya pihak lain yang tidak dimiliki.
+
+Dokumen ini merekam tujuan kebijakan, bukan naskah lisensi atau pemberian hak formal. Tambahkan LICENSE setelah teks dan lingkupnya disetujui oleh pemegang hak.

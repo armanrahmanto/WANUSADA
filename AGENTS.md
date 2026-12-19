@@ -25,6 +25,10 @@
 - Pertanahan: pisahkan sumber resmi dan observasi penggunaan aktual, tanaman, penggarap/pemelihara; jangan menyimpulkan hak atas tanah dari pemanfaatan, pembayaran pajak atau peran pemeliharaan. Pertahankan periode, sumber, identitas dan audit.
 - Pertahankan isolasi internal/publik serta otorisasi, audit, validasi sinkronisasi dan pemulihan sebagai bagian dari definisi selesai jika fitur terkait kelak diimplementasikan.
 
+## Kebijakan lisensi
+- Repo tetap publik; arah lisensi adalah penggunaan/modifikasi bebas untuk kepentingan desa sendiri dan komersialisasi hanya dengan izin tertulis pemegang hak. Jangan menamai model ini open source berstandar OSI.
+- Jangan menerbitkan LICENSE, memberikan izin komersial, mengubah syarat lisensi, atau mengklaim hak atas kontribusi pihak lain tanpa persetujuan dan verifikasi hak dari pemilik proyek. Kandidat lisensi dan ketentuan jasa berbayar masih dibahas. Saat implementasi dimulai, periksa kompatibilitas lisensi dependensi dan catat pemberitahuan yang diwajibkan.
+
 ## Dokumentasi
 - README menjelaskan tujuan dan tautan dokumen.
 - Rancangan awal merupakan referensi konseptual, bukan spesifikasi final.
