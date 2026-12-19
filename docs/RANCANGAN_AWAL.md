@@ -1,6 +1,6 @@
-# Rancangan awal WANUSADA v0.2
+# Rancangan awal WANUSADA v0.3
 
-Tanggal: 18 Desember 2026  
+Tanggal: 19 Desember 2026  
 Status: draf konseptual untuk diskusi; Rust serta kompatibilitas Windows dan Linux telah ditetapkan, rincian teknologi lain belum final.
 
 ## 1. Tujuan, lingkup dan prinsip
@@ -44,7 +44,7 @@ flowchart TB
 | Modul | Tujuan / cakupan awal rancangan |
 |---|---|
 | Core | Identitas desa, wilayah, pengguna, jabatan, hak akses, pengaturan, audit |
-| Kependudukan | Penduduk, keluarga, mutasi, kelahiran, kematian, riwayat |
+| Kependudukan | Registrasi individu, penduduk, keluarga, mutasi, kelahiran/kematian termasuk historis, alias, silsilah, kerabat luar desa dan dukungan administrasi waris |
 | Pelayanan | Permohonan, verifikasi, persetujuan, penerbitan dan status |
 | Persuratan | Surat masuk/keluar, disposisi, penomoran, template dan penerbitan |
 | Pertanahan | Buku C, persil, SPPT/NOP, sertifikat, hubungan penguasaan, mutasi, GIS |
@@ -67,6 +67,28 @@ Daftar ini adalah inventaris kebutuhan, bukan perintah membangun semuanya sekali
 Entitas penduduk, keluarga, wilayah, jabatan dan organisasi memiliki identitas internal stabil. Gunakan referensi antarmodul alih-alih duplikasi data. NIK dan identitas resmi bukan kunci primer semua entitas. Data yang diterbitkan dalam surat atau dokumen disimpan menurut versi/snapshot sehingga perubahan data induk tidak mengubah dokumen historis.
 
 Contoh: penduduk dapat menjadi anggota keluarga, pemohon layanan, pemilik atau ahli waris tanah, penerima bantuan, pekerja kegiatan, anggota lembaga, pemilih atau pihak pada perjanjian. Setiap relasi membawa konteks, kewenangan akses dan periode berlakunya sendiri.
+
+### Registrasi individu, kependudukan, sejarah keluarga dan silsilah (v0.3)
+
+Kebutuhan pengguna: catatan kematian lama dengan tanggal sesuai tingkat pengetahuan dan sumber; silsilah dan waris yang dapat ditelusuri; data kerabat warga di luar desa walau tidak lengkap dengan sumber informasi; nama alias dan perubahan nama karena peristiwa kehidupan (misalnya menikah, haji atau sakit).
+
+**Usulan model konseptual:**
+- Pisahkan entitas Individu dari status/riwayat kependudukan, KK dan domisili. ID internal stabil; NIK opsional untuk catatan sejarah/kerabat dan tidak dijadikan primary key. Jangan membuat NIK fiktif. Validasi NIK yang diketahui sesuai jenis catatan; data minim tidak otomatis menjadi data resmi.
+- Individu dapat berstatus warga aktif, pindah, meninggal, kerabat di luar desa atau catatan sejarah. Status domisili dan status hidup adalah dimensi terpisah, bukan kategori yang selalu saling eksklusif. Hitung statistik resmi berdasarkan riwayat status kependudukan yang sah pada tanggal acuan, bukan total individu maupun status hidup yang belum terverifikasi.
+- Catatan kelahiran/kematian dan peristiwa kehidupan menyimpan ketelitian tanggal: tanggal lengkap, bulan/tahun, tahun saja, perkiraan, rentang atau tidak diketahui. Simpan ungkapan sumber asli (misalnya hari pasaran/tahun menurut kalender lain) bila relevan; konversi kalender hanya jika dapat diverifikasi. Jangan mengisi tanggal buatan. Bedakan waktu kejadian, waktu dilaporkan dan waktu dicatat.
+- Nama utama/tercatat dan daftar nama lain (alias, nama kecil, nama setelah menikah/haji/sakit, variasi ejaan) merupakan relasi satu-ke-banyak ke individu; simpan jenis, periode penggunaan jika diketahui, peristiwa terkait dan sumber. Pencarian mencakup semua nama. Nama yang sama tidak membuktikan orang yang sama; penggabungan identitas memerlukan verifikasi, audit dan mekanisme koreksi.
+- Rekam hubungan kekerabatan seperti orang tua-anak (biologis, angkat atau status lain yang diketahui), pasangan dan relasi lain yang didukung bukti. Hubungan saudara, kakek/nenek, paman/bibi, sepupu dan keturunan dapat ditelusuri dari graph kekerabatan bila jalur tersedia. Jangan menyimpulkan hubungan biologis/hukum dari KK atau alamat saja. Hubungan dapat memiliki periode, sumber, status verifikasi dan catatan ketidakpastian. Cegah relasi ke diri sendiri dan siklus pada jalur leluhur biologis; jangan memaksakan silsilah sebagai pohon tunggal karena perkawinan, hubungan ganda dan cabang keluarga.
+- Untuk kerabat di luar desa, catat nama yang diketahui, domisili sebatas diperlukan, hubungan dengan individu/keluarga, status, sumber dan atribut opsional. Mereka tidak otomatis menjadi warga desa atau ikut statistik/layanan yang mensyaratkan status penduduk.
+- Setiap klaim penting (identitas, nama, tanggal, domisili, hubungan, kematian) memiliki sumber satu atau lebih: dokumen, arsip, keterangan keluarga/saksi, nisan atau informasi lain. Simpan referensi sumber yang boleh diakses, pihak pemberi keterangan bila diperlukan, tanggal informasi, petugas pencatat, catatan asli, tingkat ketelitian dan status (belum diverifikasi, didukung bukti, bertentangan, dikoreksi). Klaim yang bertentangan tidak ditimpa diam-diam. Riwayat koreksi dan alasan pemilihan catatan acuan harus dapat diaudit; hindari skor kepastian numerik tanpa dasar.
+
+**Penelusuran silsilah dan dukungan administrasi waris:**
+- Pilih individu sebagai pusat; telusuri leluhur, keturunan, pasangan, kerabat dan jalur hubungan antardua individu. Tampilkan generasi, urutan anak jika diketahui (berdasarkan bukti/tanggal kelahiran), cabang keluarga, nama alias dan indikator meninggal/ketidakpastian; jangan menetapkan urutan bila tanggal tidak diketahui.
+- Sediakan tampilan bagan dan daftar/rekap silsilah yang bisa diperiksa. Operator dapat membuka bukti dan sumber tiap hubungan sesuai izin.
+- Usulan pengelolaan perkara/berkas waris: kaitkan pewaris, tanggal kematian, kandidat pihak terkait, jalur silsilah, bukti, dokumen dan bidang tanah. Simpan versi/snapshot saat dokumen diterbitkan; perbarui catatan melalui review.
+- Silsilah membantu identifikasi calon ahli waris, termasuk cabang keluarga dari saudara di luar desa, tetapi tidak menetapkan hak, bagian warisan atau status ahli waris secara otomatis. Penentuan hukum, dokumen, verifikasi dan kewenangan harus ditangani sesuai prosedur yang berlaku; aturan waris belum dirancang.
+- Catatan silsilah, sumber, dokumen dan data pihak luar desa adalah data internal terbatas. Batasi pengumpulan sesuai tujuan, akses per peran, audit dan retensi, serta jangan publikasikan otomatis melalui portal.
+
+**Entitas logis kandidat:** Individu, Nama Individu, Riwayat Kependudukan, Peristiwa Kehidupan, Hubungan Kekerabatan, Sumber Informasi/Bukti, Klaim dan Verifikasi, Berkas Waris. Ini bukan skema tabel final. Rancangan rinci alur review, tipe relasi, pencarian, deduplikasi dan kriteria data resmi masih akan dibahas.
 
 ### Pertanahan
 - Bidang tanah mempunyai identitas internal independen dari nomor SPPT/NOP, sertifikat atau Buku C.
