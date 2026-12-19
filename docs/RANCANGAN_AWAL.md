@@ -1,4 +1,4 @@
-# Rancangan awal WANUSADA v0.4
+# Rancangan awal WANUSADA v0.5
 
 Tanggal: 19 Desember 2026  
 Status: draf konseptual untuk diskusi; Rust serta kompatibilitas Windows dan Linux telah ditetapkan, rincian teknologi lain belum final.
@@ -128,6 +128,41 @@ SISKEUDES tetap sistem keuangan resmi. Kabupaten menggunakan NetBird sebagai jar
 - Simpan salinan terverifikasi lokal; incremental sync hanya jika tersedia kunci atau mekanisme perubahan yang dapat dipercaya. Jika tidak, gunakan snapshot terbatas yang divalidasi; tangani update/hapus, duplikasi dan konflik secara eksplisit.
 - Rekonsiliasi jumlah serta periode, simpan waktu dan versi sumber, catat kegagalan; jika struktur berubah atau validasi gagal, pertahankan data valid terakhir, beri peringatan dan hentikan sinkronisasi yang berisiko.
 - Uji terisolasi dengan data sintetis atau anonim, bukan server kabupaten, sampai ada izin dan kesiapan operasional.
+
+### Kompatibilitas lintas tahun anggaran dan versi SISKEUDES (keputusan v0.5)
+
+Pengembangan awal berpatokan pada versi SISKEUDES yang benar-benar digunakan pada saat pengembangan/pilot, bukan versi yang diasumsikan berdasarkan kalender. Menurut pengalaman operasional pengguna, struktur database dan prosedur SISKEUDES dapat berubah dari tahun ke tahun tanpa kompatibilitas antartahun. WANUSADA wajib mengakomodasi perubahan tersebut; versi konkret, perbedaan skema dan prosedur baru harus dibuktikan dari sumber resmi atau lingkungan uji yang sah.
+
+**Prinsip penyimpanan APBDes:** pisahkan tahun anggaran, versi/revisi APBDes dalam tahun tersebut, versi aplikasi sumber, versi/fingerprint skema sumber serta versi pemetaan/aturan. Kelimanya merupakan dimensi berbeda; versi SISKEUDES dapat berubah di tengah tahun dan satu versi sumber dapat melayani lebih dari satu tahun. Jangan mengasumsikan kode rekening, ID kegiatan, klasifikasi, tipe data, formula atau prosedur mempunyai arti yang sama lintas versi.
+
+**Usulan arsitektur integrasi:**
+1. Identifikasi versi aplikasi dan skema aktual (misalnya fingerprint tabel/kolom/kunci yang relevan) serta tahun anggaran, desa dan sumber. Registry versi yang didukung mengaitkan kombinasi yang sudah diuji dengan adapter/pemetaan yang sesuai.
+2. Adapter spesifik versi/skema mengakses data secara read-only dan menyimpan snapshot/hasil impor terbatas pada lingkup desa yang diizinkan, bersama metadata sumber, identitas batch, waktu, versi dan provenance. Data asli yang diperlukan untuk reproduksi dipertahankan secara terproteksi sesuai retensi; bukan salinan database seluruh kabupaten.
+3. Pemetaan eksplisit dan berversi memproyeksikan data sumber menjadi model APBDes internal WANUSADA yang relatif stabil. Pertahankan nilai/kode sumber dan tautan ke bukti; data yang belum dapat dipetakan ditandai, bukan dipaksakan menjadi kategori lama atau dihilangkan diam-diam.
+4. Validasi referensi, struktur dan total anggaran/realisasi sesuai periode dan versi. Publikasikan snapshot tervalidasi secara atomik; kegagalan tidak menimpa kondisi valid terakhir. Versi/fingerprint yang tidak dikenali atau pemetaan ambigu menahan sinkronisasi terkait dan memberi peringatan; jangan mencoba adapter lama secara buta.
+5. Saat versi baru muncul, analisis perbedaan skema, semantik dan prosedur, tambahkan/adaptasikan pemetaan serta aturan khusus versi, uji regresi terhadap data sintetis/anonim versi sebelumnya dan versi baru, lalu aktifkan setelah verifikasi. Adapter lama tetap dapat digunakan untuk data historis yang masih didukung. Jangan membangun banyak adapter spekulatif sekarang: mulai dengan satu versi yang terbukti, tetapi jaga kontrak adapter, metadata versi, dan mekanisme ekstensi sejak awal.
+
+```mermaid
+flowchart TD
+  S1["SISKEUDES versi/skema A"] --> A["Adapter & mapping A"]
+  S2["SISKEUDES versi/skema B"] --> B["Adapter & mapping B"]
+  A --> V["Validasi & rekonsiliasi"]
+  B --> V
+  V --> H["Arsip sumber dan metadata versi"]
+  V --> C["Model APBDes internal WANUSADA"]
+  C --> R["Laporan per tahun dan revisi"]
+  C --> K["Administrasi kegiatan & RAB"]
+```
+
+**APBDes multi-tahun dan riwayat revisi:**
+- Identitas internal anggaran/kegiatan/rekening tidak bergantung pada ID mentah sumber; namespace referensi sumber minimal mencakup desa, tahun anggaran dan versi/skema sesuai kebutuhan. Pemetaan antarversi disimpan eksplisit, tidak menyamakan kode yang kebetulan sama.
+- Simpan APBDes awal, perubahan/revisi berikutnya, status, waktu dan rujukan dokumen resmi yang diketahui, anggaran serta realisasi sesuai tanggal/periode acuan. Snapshot yang sudah disahkan/diterbitkan dipertahankan; koreksi ditangani melalui versi baru atau riwayat koreksi yang dapat diaudit, bukan overwrite diam-diam.
+- Data tahun sebelumnya tetap dapat dibaca dan dilaporkan walaupun SISKEUDES versi baru tidak kompatibel. Penutupan/pembukaan tahun dan SILPA atau saldo yang diteruskan harus memiliki relasi sumber/tujuan yang jelas bila didukung data resmi, bukan menyalin anggaran tahun lalu.
+- Laporan lintas tahun memakai mapping klasifikasi/semantik yang telah diverifikasi. Jika perubahan definisi membuat perbandingan tidak setara, tampilkan penanda perubahan/ketidakterbandingan dan jangan menghasilkan agregasi yang menyesatkan.
+- Prosedur, aturan validasi, format dokumen dan parameter keuangan yang berbeda menurut tahun/versi perlu dibedakan dari model inti. Pertahankan konteks aturan yang berlaku saat data/dokumen dibuat; perubahan aturan baru tidak diterapkan retroaktif secara otomatis. Detail rule set dan alur resmi belum diteliti. SISKEUDES tetap sumber resmi; WANUSADA tidak mengeksekusi alur resmi yang tidak diizinkan.
+- Migrasi skema WANUSADA sendiri berbeda dari perubahan skema SISKEUDES; migrasi internal harus teruji, menjaga data dan kemampuan reproduksi laporan lama, serta disertai backup/pemulihan yang sesuai.
+
+**Kriteria penerimaan awal:** impor versi SISKEUDES aktual yang telah diidentifikasi, rekonsiliasi total dan kode terhadap sumber, dan jalankan ulang impor tanpa duplikasi. Uji secara sintetis perubahan skema tak dikenal (gagal aman), dua tahun dengan ID/kode sama tetapi makna berbeda, perubahan APBDes dalam satu tahun, dan versi sumber baru pada tahun yang sama. Arsip/revisi sebelumnya tetap dapat ditampilkan dan audit/provenance lengkap. Dukungan versi lain baru diklaim setelah tersedia contoh dan pengujian yang sah; desain ini tidak menyatakan semua versi telah kompatibel.
 
 ### Ekspansi, tidak dalam pengembangan awal
 

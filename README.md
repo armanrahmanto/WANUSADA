@@ -18,7 +18,7 @@ Sistem dirancang agar dapat digunakan berbagai desa, dengan Desa Kebondalem, Kec
 
 - Sistem internal Pemerintah Desa, dengan akses sesuai kewenangan.
 - Website publik terpisah, dikendalikan dari sistem internal.
-- Integrasi data keuangan SISKEUDES melalui koneksi yang sah dan terbatas.
+- Integrasi data keuangan SISKEUDES melalui koneksi yang sah dan terbatas, berpatokan pada versi aktual saat pengembangan dengan adaptasi lintas versi serta riwayat APBDes multi-tahun/revisi.
 - Arsitektur modular, dengan dukungan operasi internal pada saat internet terputus.
 - Backend dan komponen inti menggunakan Rust, dengan dukungan deployment native pada Windows dan Linux. Antarmuka web dapat diakses melalui browser.
 - Registrasi individu, termasuk sejarah kematian, alias, silsilah dan kerabat di luar desa, dengan sumber informasi dan dukungan administrasi waris.
@@ -27,7 +27,7 @@ Sistem dirancang agar dapat digunakan berbagai desa, dengan Desa Kebondalem, Kec
 
 ## Dokumentasi
 
-- [Rancangan awal v0.4](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
+- [Rancangan awal v0.5](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
 - [Status proyek](PROJECT_STATE.md): keputusan yang sudah disepakati, hal yang masih diusulkan, dan checkpoint.
 - [Pedoman pengembangan](AGENTS.md): batas kewenangan, konsistensi pekerjaan, dan keamanan repo publik.
 
