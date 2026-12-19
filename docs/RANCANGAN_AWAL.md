@@ -1,4 +1,4 @@
-# Rancangan awal WANUSADA v0.5
+# Rancangan awal WANUSADA v0.6
 
 Tanggal: 19 Desember 2026  
 Status: draf konseptual untuk diskusi; Rust serta kompatibilitas Windows dan Linux telah ditetapkan, rincian teknologi lain belum final.
@@ -163,6 +163,17 @@ flowchart TD
 - Migrasi skema WANUSADA sendiri berbeda dari perubahan skema SISKEUDES; migrasi internal harus teruji, menjaga data dan kemampuan reproduksi laporan lama, serta disertai backup/pemulihan yang sesuai.
 
 **Kriteria penerimaan awal:** impor versi SISKEUDES aktual yang telah diidentifikasi, rekonsiliasi total dan kode terhadap sumber, dan jalankan ulang impor tanpa duplikasi. Uji secara sintetis perubahan skema tak dikenal (gagal aman), dua tahun dengan ID/kode sama tetapi makna berbeda, perubahan APBDes dalam satu tahun, dan versi sumber baru pada tahun yang sama. Arsip/revisi sebelumnya tetap dapat ditampilkan dan audit/provenance lengkap. Dukungan versi lain baru diklaim setelah tersedia contoh dan pengujian yang sah; desain ini tidak menyatakan semua versi telah kompatibel.
+
+### Ekspansi analisis: reklasifikasi anggaran historis menurut struktur acuan aktif (v0.6)
+
+Menurut pengalaman pengguna, objek anggaran SISKEUDES dapat berpindah posisi dalam hierarki bidang/subbidang/kegiatan antar tahun atau versi. Setelah WANUSADA berjalan, pengguna ingin mengolah data lama agar dapat dibandingkan menurut struktur anggaran yang berlaku saat program dibuka. Ini **fitur tahap lanjutan, bukan implementasi awal**; jangan membuat engine reklasifikasi sekarang.
+
+- Pada awal pengembangan, simpan klasifikasi dan hierarki sumber secara utuh sesuai data yang tersedia: kode, nama, induk bidang/subbidang/kegiatan/objek rekening, tahun, versi, dan rujukan baris sumber. Jangan menimpa atau membuang posisi historis saat membangun model internal.
+- Kelak, buat lapisan analisis terpisah yang memproyeksikan anggaran/realisasi historis ke struktur acuan aktif (struktur resmi yang berlaku atau dipilih ketika membuka program/laporan, bukan sekadar tahun kalender perangkat). Struktur acuan, tanggal efektif dan versi mapping harus ditampilkan serta dicatat agar laporan dapat direproduksi.
+- Tampilkan dua perspektif: **asli/historis** mengikuti klasifikasi pada tahun bersangkutan dan **komparatif/reklasifikasi** mengikuti struktur acuan. Perspektif kedua hanya hasil pengolahan analitis, tidak mengubah APBDes resmi, data sumber, audit historis atau database SISKEUDES.
+- Pemetaan objek yang berpindah bidang, berubah kode/nama, digabung atau dipecah perlu bukti dan review. Dukung relasi satu-ke-satu, banyak-ke-satu, dan bila memang dibutuhkan, satu-ke-banyak dengan dasar alokasi yang sah. Jika tidak ada dasar pemetaan atau alokasi, masukkan kategori belum terpetakan/tidak sebanding; jangan menduplikasi atau membagi nominal secara spekulatif.
+- Rekonsiliasi nominal anggaran dan realisasi secara terpisah (tahun, revisi, periode, basis laporan yang sama); jumlah hasil reklasifikasi termasuk yang belum terpetakan wajib sama dengan jumlah sumber dalam cakupan yang sama. Simpan mapping berversi, provenance, jejak audit dan peringatan perubahan semantik.
+- Belum ada struktur klasifikasi aktual atau mapping lintas tahun yang diperiksa. Definisi struktur acuan aktif, desain UI, kebijakan review dan algoritma ditentukan setelah sistem awal berjalan.
 
 ### Ekspansi, tidak dalam pengembangan awal
 

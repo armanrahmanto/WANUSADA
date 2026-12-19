@@ -27,7 +27,7 @@ Sistem dirancang agar dapat digunakan berbagai desa, dengan Desa Kebondalem, Kec
 
 ## Dokumentasi
 
-- [Rancangan awal v0.5](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
+- [Rancangan awal v0.6](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
 - [Status proyek](PROJECT_STATE.md): keputusan yang sudah disepakati, hal yang masih diusulkan, dan checkpoint.
 - [Pedoman pengembangan](AGENTS.md): batas kewenangan, konsistensi pekerjaan, dan keamanan repo publik.
 

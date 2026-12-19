@@ -1,6 +1,6 @@
 # Status proyek WANUSADA
 
-Checkpoint: 19 Desember 2026 — rancangan awal v0.5.
+Checkpoint: 19 Desember 2026 — rancangan awal v0.6.
 
 ## Disepakati dalam diskusi
 - Nama WANUSADA: Wahana Administrasi Nusantara — Sistem Administrasi dan Data. Filosofi desa, kelapa dan lidi yang disatukan.
@@ -12,6 +12,7 @@ Checkpoint: 19 Desember 2026 — rancangan awal v0.5.
 - Kependudukan mencakup kematian historis walau tanpa NIK dengan sumber dan ketelitian tanggal, silsilah/waris yang dapat ditelusuri, kerabat luar desa dengan data parsial dan sumber, serta nama alias/perubahan nama.
 - Setiap record bisnis/master pada database WANUSADA wajib mencatat waktu dan pelaku pembuatan serta modifikasi terakhir; identitas user permanen dan profil administratif lengkap/riwayatnya dipertahankan ketika akun dinonaktifkan, bukan dihapus. Audit historis dapat ditelusuri; kredensial dan sesi bukan bagian dari profil historis.
 - Pengembangan awal SISKEUDES menggunakan versi aktual saat pengembangan. Wajib memfasilitasi perubahan skema dan prosedur yang tidak kompatibel lintas tahun, serta penyimpanan APBDes multi-tahun dan riwayat revisi yang tidak merusak data lama.
+- Setelah sistem berjalan, rencanakan analisis reklasifikasi objek anggaran yang berpindah bidang/hierarki agar data lama dapat dibandingkan menurut struktur acuan aktif saat program/laporan dibuka. Ini ekspansi, bukan implementasi awal. Simpan struktur historis asli sejak awal dan jangan mengubah data resmi.
 - Sekarang hanya dokumentasi konseptual; pengembangan selanjutnya dibahas kemudian.
 
 ## Usulan yang belum final
