@@ -7,6 +7,7 @@
 
 ## Konsistensi
 - Kerjakan satu unit kecil dengan sasaran dan kriteria penerimaan yang jelas. Pertahankan bagian yang sudah benar.
+- Utamakan fungsi pokok yang dapat dipakai di kantor desa. Backlog kemungkinan pengembangan bukan perintah coding, bukan syarat rilis awal, dan tidak boleh menghambat pekerjaan inti. Hindari engine generik atau modul kosong yang belum diperlukan. Lakukan ekspansi hanya setelah fungsi pokok berjalan dan pemilik proyek menyetujui unit kerja berikutnya; kemampuan minimum yang benar-benar diperlukan fungsi inti tetap dilaksanakan sesuai lingkup yang disetujui.
 - Jangan menambahkan fitur di luar lingkup atau melakukan perubahan arsitektur tanpa persetujuan.
 - Rust dan dukungan native Windows/Linux adalah keputusan proyek. Jangan beralih bahasa backend atau memperkenalkan ketergantungan khusus OS ke logika bisnis tanpa persetujuan. Ketika implementasi dimulai, verifikasi build dan tes pada kedua OS; Docker/WSL tidak boleh menjadi satu-satunya cara menjalankan sistem di Windows.
 - Jika implementasi telah disetujui, jalankan pengujian yang relevan dan catat bukti hasil aktual; jangan mengklaim keberhasilan dari asumsi. Perbarui checkpoint yang ringkas setelah tahap selesai.

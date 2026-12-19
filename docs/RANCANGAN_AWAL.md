@@ -1,4 +1,4 @@
-# Rancangan awal WANUSADA v0.7
+# Rancangan awal WANUSADA v0.8
 
 Tanggal: 19 Desember 2026  
 Status: draf konseptual untuk diskusi; Rust serta kompatibilitas Windows dan Linux telah ditetapkan, rincian teknologi lain belum final.
@@ -284,3 +284,26 @@ Struktur konseptual Cargo workspace: `apps/internal/`, `apps/public/`, `modules/
 9. Uji integrasi, keamanan, backup/pemulihan dan pilot.
 
 Urutan merupakan usulan; prioritas dan definisi selesai ditetapkan bersama sebelum coding. Tidak ada target tanggal rilis pada draf ini.
+
+## 10. Backlog kemungkinan pengembangan setelah fungsi pokok berjalan (v0.8)
+
+Keputusan pengguna: prioritaskan WANUSADA yang dapat digunakan untuk tugas pokok administrasi desa. Usulan tambahan berikut dicatat sebagai opsi pengembangan, bukan komitmen implementasi awal, bukan syarat rilis pertama, dan tidak boleh menghambat penyelesaian fungsi inti.
+
+| Kandidat ekspansi | Cakupan konseptual |
+|---|---|
+| Workflow Engine | Alur kerja lintas modul yang dapat dikonfigurasi, disposisi, delegasi, revisi, persetujuan, waktu dan riwayat; ikuti kewenangan/prosedur tiap dokumen, jangan mengunci satu alur untuk semua produk |
+| Kalender kewajiban pemerintahan | Agenda, tenggat pelaporan/pengajuan, masa berlaku SK/kontrak, masa jabatan, tahapan kegiatan dan pengingat; kelak tautkan dasar hukum yang terverifikasi |
+| Document Engine terpusat | Template dokumen lintas modul yang dapat dikonfigurasi perangkat berwenang, versi, generator DOCX/PDF/XLSX sesuai kebutuhan, review dan penerbitan; template dan dokumen terbit tetap dapat diaudit |
+| Kesejahteraan sosial | Riwayat bantuan, usulan, data sosial ekonomi dan sumber informasi dengan akses terbatas; tidak otomatis memutuskan kelayakan penerima |
+| Pilkades | DPS, DPT, mutasi pemilih, kepanitiaan, jadwal, logistik dan administrasi sesuai aturan yang terverifikasi |
+| BUMDes dan potensi desa | Unit usaha, penyertaan modal, monitoring usaha, UMKM dan potensi ekonomi, dengan batas data/kewenangan tersendiri |
+| PBB | SPPT/NOP, pembayaran, tunggakan dan kaitan bidang tanah; tidak menyamakan wajib pajak dengan pemilik hak |
+| Infrastruktur desa | Inventaris spasial jalan, irigasi, fasilitas, kondisi dan pemeliharaan |
+| Pengaduan masyarakat | Penerimaan, disposisi, penanganan dan status laporan dengan perlindungan identitas sesuai kebutuhan |
+| Migrasi/pertukaran data yang lebih luas | Impor/ekspor Excel, CSV, Access, SQL Server, KML, GeoJSON dengan pemetaan, validasi, preview, rekonsiliasi dan audit |
+| Pencarian universal | Pencarian individu, tanah, surat, kegiatan, peraturan dan dokumen lintas modul dengan otorisasi hasil dan akses sumber |
+| Temporal Data Management lanjutan | Rekonstruksi keadaan desa pada tanggal historis, membedakan waktu berlaku suatu fakta dari waktu pencatatannya (penduduk, tanah, anggaran, pejabat, peraturan); jangan merekonstruksi fakta yang tidak tersedia seolah pasti |
+
+**Prinsip rilis fungsi pokok:** pilih bersama pengguna kebutuhan nyata kantor desa yang paling mendesak dan satu alur kerja yang lengkap untuk dipakai; rincian batas MVP, prioritas, serta definisi selesai belum diputuskan. Mulai dari fondasi yang benar-benar dibutuhkan (identitas, akses, audit, penyimpanan, backup/pemulihan, data induk, persuratan/pelayanan, integrasi sesuai prioritas yang disetujui). Fitur wajib terdahulu tetap dipertahankan dalam desain, termasuk metadata audit, keterlacakan historis, dukungan Windows/Linux dan pemisahan data internal/publik. Bedakan kebutuhan sederhana yang diperlukan fungsi pokok (misalnya persetujuan spesifik, template surat, impor data, waktu kejadian serta riwayat) dari engine universal atau platform analitis lanjutan. Jangan menunda kebutuhan dasar hanya karena versi canggihnya ada di backlog.
+
+Tidak membuat engine generik, modul kosong, integrasi spekulatif atau fitur tambahan hanya karena tercantum dalam backlog. Jaga batas arsitektur dan data agar ekspansi dimungkinkan, tetapi implementasikan satu irisan fungsional kecil sesuai persetujuan; uji dengan pengguna, catat bukti dan iterasi. Setelah fungsi pokok beroperasi, tinjau backlog berdasarkan manfaat nyata dan keputusan pemilik proyek.

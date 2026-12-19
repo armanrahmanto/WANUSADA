@@ -28,10 +28,10 @@ Sistem dirancang agar dapat digunakan berbagai desa, dengan Desa Kebondalem, Kec
 
 ## Dokumentasi
 
-- [Rancangan awal v0.7](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
+- [Rancangan awal v0.8](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
 - [Status proyek](PROJECT_STATE.md): keputusan yang sudah disepakati, hal yang masih diusulkan, dan checkpoint.
 - [Pedoman pengembangan](AGENTS.md): batas kewenangan, konsistensi pekerjaan, dan keamanan repo publik.
 
-**Status:** tahap konseptual, belum ada aplikasi yang berjalan. Rancangan teknis belum final dan perubahan dilakukan setelah pembahasan dengan pemilik proyek.
+**Status:** tahap konseptual, belum ada aplikasi yang berjalan. Prioritas pertama adalah fungsi pokok administrasi desa yang dapat dipakai; kandidat ekspansi tercatat dalam backlog dan bukan syarat rilis awal. Rancangan teknis belum final dan perubahan dilakukan setelah pembahasan dengan pemilik proyek.
 
 Repo ini bersifat publik. Jangan menyimpan data pribadi warga, data keuangan nonpublik, database operasional, kredensial, atau dokumen rahasia. Lisensi penggunaan kode belum ditentukan; status publik tidak dengan sendirinya menetapkan lisensi open source.
