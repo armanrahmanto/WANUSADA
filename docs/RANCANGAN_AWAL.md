@@ -1,4 +1,4 @@
-# Rancangan awal WANUSADA v0.3
+# Rancangan awal WANUSADA v0.4
 
 Tanggal: 19 Desember 2026  
 Status: draf konseptual untuk diskusi; Rust serta kompatibilitas Windows dan Linux telah ditetapkan, rincian teknologi lain belum final.
@@ -147,6 +147,22 @@ Portal publik: profil, potensi, berita, pengumuman, statistik agregat, informasi
 - Enkripsi kanal komunikasi, perlindungan kredensial, audit akses/perubahan penting, backup terenkripsi dan uji pemulihan.
 - Data kependudukan, dokumen pribadi, detail transaksi dan database operasional dilarang masuk repository publik. Gunakan fixture sintetis tanpa identitas nyata. Jangan mencatat rahasia atau data mentah pribadi ke log.
 - Persyaratan hukum, kebijakan akses dan retensi perlu ditelaah sebelum pilot; rancangan ini bukan klaim kepatuhan.
+
+### Audit data dan siklus hidup akun (keputusan v0.4)
+
+**Persyaratan wajib lintas modul dan database milik WANUSADA**, baik internal maupun portal publik. Ketentuan ini tidak mengubah database eksternal SISKEUDES. Terapkan pada setiap record bisnis/master yang dapat berubah, bukan hanya pada modul kependudukan.
+
+- Setiap record mencatat waktu pertama dimasukkan, siapa yang memasukkannya, waktu terakhir dimodifikasi dan siapa yang terakhir memodifikasi. Metadata dibuat oleh server/database dari identitas terautentikasi, bukan nilai yang dapat ditentukan bebas oleh klien. Waktu kejadian bisnis, waktu pencatatan, waktu sumber dan waktu sinkronisasi adalah informasi berbeda.
+- User ID bersifat permanen, unik dan tidak didaur ulang. Akun yang pensiun, pindah, berhenti atau tidak lagi berwenang dinonaktifkan, bukan dihapus. Profil administratif lengkap dan riwayat perubahan identitas, jabatan dan hak akses yang relevan tetap tersedia secara terbatas untuk menjaga histori; jangan menghapus referensi historis atau mengalihkannya ke pengganti. Kredensial autentikasi, token dan sesi tidak termasuk data profil yang harus dipertahankan.
+- Menonaktifkan akun menghentikan akses dan mencabut sesi/token yang berlaku; tidak menghapus data atau dokumen yang pernah dibuat. Dilarang hard-delete akun untuk operasi normal serta cascade delete yang menghapus histori. Akun pengganti memiliki ID tersendiri; pemulihan akun dilakukan terotorisasi dan diaudit.
+- Perubahan profil/jabatan/role tidak mengubah makna historis audit. Jejak audit menyimpan actor ID dan konteks identitas/kewenangan pada saat tindakan (misalnya referensi versi profil/jabatan). Data profil dan konteks identitas internal tidak dipublikasikan ke portal; portal memiliki ruang identitas dan audit sendiri, memakai referensi korelasi terbatas sesuai kebutuhan.
+- Tindakan otomatis, impor, sinkronisasi, migrasi maupun publikasi dicatat dengan identitas service/system yang stabil, sumber/asal dan batch atau correlation ID; tidak boleh disamarkan sebagai pengguna manusia. Jika pelaku asli dari sistem eksternal tidak tersedia, catat tidak diketahui tanpa mengarang identitas.
+- Metadata record bukan pengganti audit trail. Catat operasi pembuatan, perubahan, penonaktifan, koreksi, penghapusan yang diizinkan, persetujuan dan perubahan hak akses sesuai lingkup; catat pelaku, waktu, objek, tindakan, hasil dan perubahan sebelum/sesudah yang diperlukan. Audit bersifat append-only untuk operasi normal, akses dibatasi dan dilindungi dari perubahan oleh pengguna aplikasi; perubahan record bisnis dan auditnya harus konsisten secara transaksional. Jika audit wajib gagal, perubahan bisnis tidak boleh dianggap berhasil.
+- Jangan simpan kata sandi, hash kata sandi, token atau rahasia dalam audit. Detail historis yang mengandung data pribadi hanya disimpan di penyimpanan audit terproteksi sesuai tujuan, bukan log aplikasi umum. Retensi dan penanganan kewajiban penghapusan/pembatasan yang sah perlu kebijakan khusus; penonaktifan akun biasa tidak menjadi alasan menghapus identitas administratif atau histori.
+
+**Usulan konvensi kolom** untuk record yang dapat berubah: `created_at`, `created_by`, `updated_at`, `updated_by`; pada saat dibuat, metadata terakhir dapat sama dengan metadata awal. `created_*` tidak diubah. Jika dibutuhkan, `disabled_at` dan `disabled_by` untuk status akun, serta versi record. Simpan timestamp konsisten (usulan UTC; tampilkan zona waktu setempat). Record audit append-only memiliki waktu dan aktor saat peristiwa, bukan updated_at yang memberi kesan log boleh direvisi. Implementasi DB constraint, log transaksional, perlindungan audit, struktur profil/aktor lintas aplikasi dan retensi belum final.
+
+**Kriteria penerimaan minimum saat implementasi:** buat dan ubah record dengan dua user berbeda; pastikan waktu/aktor pertama dan terakhir benar serta kedua tindakan tersedia di riwayat. Nonaktifkan user lama dan ubah nama/jabatan user; pastikan login/sesi akun nonaktif ditolak, ID tidak digunakan ulang, data/atribusi historis tetap dapat ditelusuri dan tidak ada cascade delete. Uji pula impor/sinkronisasi, aksi sistem, isolasi portal dan kegagalan audit. Pengujian kedua OS mengikuti persyaratan portabilitas.
 
 ## 8. Arsitektur software dan teknologi
 

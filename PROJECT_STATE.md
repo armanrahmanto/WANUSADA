@@ -1,6 +1,6 @@
 # Status proyek WANUSADA
 
-Checkpoint: 19 Desember 2026 — rancangan awal v0.3.
+Checkpoint: 19 Desember 2026 — rancangan awal v0.4.
 
 ## Disepakati dalam diskusi
 - Nama WANUSADA: Wahana Administrasi Nusantara — Sistem Administrasi dan Data. Filosofi desa, kelapa dan lidi yang disatukan.
@@ -10,9 +10,11 @@ Checkpoint: 19 Desember 2026 — rancangan awal v0.3.
 - SISKEUDES Link/Bank Jateng dan payment gateway HIMBARA di luar lingkup implementasi awal; siapkan kemungkinan ekspansi.
 - Rust ditetapkan untuk backend dan komponen inti; Windows dan Linux wajib didukung secara native. Antarmuka web, pemisahan internal/publik dan batas integrasi tetap berlaku.
 - Kependudukan mencakup kematian historis walau tanpa NIK dengan sumber dan ketelitian tanggal, silsilah/waris yang dapat ditelusuri, kerabat luar desa dengan data parsial dan sumber, serta nama alias/perubahan nama.
+- Setiap record bisnis/master pada database WANUSADA wajib mencatat waktu dan pelaku pembuatan serta modifikasi terakhir; identitas user permanen dan profil administratif lengkap/riwayatnya dipertahankan ketika akun dinonaktifkan, bukan dihapus. Audit historis dapat ditelusuri; kredensial dan sesi bukan bagian dari profil historis.
 - Sekarang hanya dokumentasi konseptual; pengembangan selanjutnya dibahas kemudian.
 
 ## Usulan yang belum final
+- Skema metadata, audit append-only transaksional, versi profil/jabatan, aktor layanan dan kebijakan retensi rinci belum ditetapkan; referensi historis tidak boleh hilang akibat penonaktifan akun.
 - Model konseptual individu terpisah dari status kependudukan, relasi silsilah berbasis graph, sumber per klaim dan review berkas waris; skema, alur verifikasi dan UI belum disepakati. Tidak ada penetapan hak waris otomatis.
 - Topologi server lokal + server publik, Axum/Tokio, UI server-rendered/HTMX, PostgreSQL/PostGIS, driver SQL Server, Cargo workspace, Docker opsional; semua kandidat selain Rust dan target Windows/Linux belum final. Versi minimum OS, arsitektur CPU, dependensi dan packaging juga belum ditentukan.
 - Lingkup rinci setiap modul, alur kerja jabatan, skema data, diagram final, prioritas iterasi, akses read-only produksi, jadwal sinkronisasi, kriteria penerimaan, lisensi dan identitas visual.

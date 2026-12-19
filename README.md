@@ -22,11 +22,12 @@ Sistem dirancang agar dapat digunakan berbagai desa, dengan Desa Kebondalem, Kec
 - Arsitektur modular, dengan dukungan operasi internal pada saat internet terputus.
 - Backend dan komponen inti menggunakan Rust, dengan dukungan deployment native pada Windows dan Linux. Antarmuka web dapat diakses melalui browser.
 - Registrasi individu, termasuk sejarah kematian, alias, silsilah dan kerabat di luar desa, dengan sumber informasi dan dukungan administrasi waris.
+- Metadata pencipta/perubahan dan audit lintas modul, dengan identitas pengguna historis yang dipertahankan meskipun akun dinonaktifkan.
 - Ruang ekspansi untuk SISKEUDES Link dan integrasi perbankan; tidak termasuk implementasi tahap awal.
 
 ## Dokumentasi
 
-- [Rancangan awal v0.3](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
+- [Rancangan awal v0.4](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
 - [Status proyek](PROJECT_STATE.md): keputusan yang sudah disepakati, hal yang masih diusulkan, dan checkpoint.
 - [Pedoman pengembangan](AGENTS.md): batas kewenangan, konsistensi pekerjaan, dan keamanan repo publik.
 

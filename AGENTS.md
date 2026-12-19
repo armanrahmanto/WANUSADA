@@ -17,6 +17,7 @@
 - Repo ini publik. Jangan commit data pribadi, kredensial, konfigurasi produksi sensitif, database asli, dokumen rahasia atau data transaksi nonpublik. Gunakan data sintetis/anonim yang sah.
 - Jangan mengakses SISKEUDES produksi tanpa izin resmi dan lingkup yang terverifikasi; jangan menulis ke database SISKEUDES dalam tahap awal.
 - Jangan mengimplementasikan, menguji secara live, atau mengeksekusi pembayaran atau transfer bank pada tahap awal.
+- Setiap record bisnis/master yang dapat berubah wajib memiliki metadata waktu dan aktor pembuatan/perubahan terakhir, serta audit tindakan yang relevan. Identitas pengguna historis tidak boleh hilang ketika akun dinonaktifkan; jangan hard-delete akun, daur ulang ID atau cascade-delete histori. Jangan simpan rahasia autentikasi dalam audit. Uji invariants ini pada setiap modul yang terkait.
 - Pertahankan isolasi internal/publik serta otorisasi, audit, validasi sinkronisasi dan pemulihan sebagai bagian dari definisi selesai jika fitur terkait kelak diimplementasikan.
 
 ## Dokumentasi
