@@ -1,4 +1,4 @@
-# Rancangan awal WANUSADA v0.8
+# Rancangan awal WANUSADA v0.9
 
 Tanggal: 19 Desember 2026  
 Status: draf konseptual untuk diskusi; Rust serta kompatibilitas Windows dan Linux telah ditetapkan, rincian teknologi lain belum final.
@@ -47,7 +47,7 @@ flowchart TB
 | Kependudukan | Registrasi individu, penduduk, keluarga, mutasi, kelahiran/kematian termasuk historis, alias, silsilah, kerabat luar desa dan dukungan administrasi waris |
 | Pelayanan | Permohonan, verifikasi, persetujuan, penerbitan dan status |
 | Persuratan | Surat masuk/keluar, disposisi, penomoran, template dan penerbitan |
-| Pertanahan | Buku C, persil, SPPT/NOP, sertifikat, hubungan penguasaan, mutasi, GIS |
+| Pertanahan | Buku C, persil, SPPT/NOP, sertifikat, hubungan penguasaan, mutasi, GIS, data resmi eksternal, penggunaan aktual, tanaman dan penanggung jawab pemeliharaan |
 | Keuangan | Data anggaran dan realisasi resmi SISKEUDES, analisis dan monitoring |
 | Perencanaan | RPJMDes, RKPDes, usulan, RAB Builder |
 | Pembangunan | Kegiatan, SK, pengadaan, kontrak, tenaga kerja, progres, dokumentasi, SPJ |
@@ -97,6 +97,17 @@ Kebutuhan pengguna: catatan kematian lama dengan tanggal sesuai tingkat pengetah
 - Catat peralihan hak, kepemilikan atau penguasaan, ahli waris, pemecahan/penggabungan bidang dan dokumen pembuktian.
 - Luas menurut Buku C, SPPT, sertifikat dan hasil pengukuran merupakan informasi berbeda; jangan timpa satu sama lain tanpa riwayat.
 - Data spasial (KML/GeoJSON) dan riwayat geometri terpisah dari identitas bidang. Informasi administrasi tidak dimaksudkan menggantikan registrasi hak tanah oleh instansi berwenang.
+
+**Penggunaan dan pemeliharaan aktual bidang tanah (v0.9)**
+
+Kebutuhan pengguna: modul pertanahan menyimpan data resmi yang tercatat pada sistem/database pemerintah di atas desa (sesuai hak akses), serta informasi aktual di lapangan seperti tanaman yang ditanam dan siapa yang bertanggung jawab atas pemeliharaan/pengelolaan bidang. Data resmi dan pengamatan operasional harus dibedakan, tetapi terhubung melalui identitas bidang internal.
+
+- Data resmi dapat diimpor dari sumber yang sah sesuai lingkup kewenangan dan ketersediaan (mis. data pertanahan, pajak daerah atau pemetaan pemerintah); simpan instansi/sistem sumber, referensi asli, waktu/versi data, status verifikasi dan dokumen pendukung. Tidak menyatakan akses/API resmi sudah tersedia; jangan menulis atau menyamakan otomatis catatan lintas instansi.
+- Rekam pemanfaatan aktual: pertanian, pekarangan, permukiman, fasilitas, lahan kosong atau jenis lain; satu bidang bisa memiliki lebih dari satu pemanfaatan pada waktu bersamaan. Jenis tanaman minimal dapat dicatat sesuai periode/musim tanam. Varietas, luas area tanam, tanggal tanam/panen yang diketahui, status pertumbuhan dan foto/catatan inspeksi merupakan atribut kandidat opsional. Bedakan luas bidang resmi dari luas yang dikelola/ditanami, dan jangan memalsukan ukuran yang belum diketahui.
+- Catat pihak yang bertanggung jawab atas pengelolaan dan pemeliharaan (individu, kelompok atau lembaga), peran nyata seperti penggarap, penyewa, pengelola, penanggung jawab pemeliharaan atau pemilik yang mengelola sendiri, periode berlakunya, area/tugas jika diketahui serta dasar penugasan/perjanjian atau sumber informasi. Satu bidang dapat memiliki beberapa pihak berbeda dan berubah dari waktu ke waktu; gunakan referensi individu/organisasi dari data induk jika tersedia, termasuk nonpenduduk yang datanya parsial. Jangan menyimpulkan pemelihara/penggarap/wajib pajak sebagai pemilik atau pemegang hak tanpa bukti.
+- Pisahkan waktu kondisi lapangan (observasi/periode kegiatan, boleh tidak lengkap), sumber informasi, status verifikasi, waktu input dan pengguna pencatat/pengubah. Simpan histori penggunaan/pemeliharaan, tanaman dan pihak terkait; perubahan musim tidak menimpa riwayat lama. Jangan mengasumsikan informasi lama masih berlaku jika belum diperbarui.
+- Peta GIS dapat menampilkan bidang dan, jika tersedia, bagian pemanfaatan fisiknya; batas pemanfaatan tidak mengubah otomatis batas yuridis bidang. Usulan tampilan/detail dan filter jenis tanaman, periode, pemanfaatan atau penanggung jawab. Data identitas dan penguasaan/pemeliharaan terbatas internal; publikasi agregat hanya sesuai izin.
+- Model logis kandidat: Bidang, Referensi Data Resmi, Riwayat Pemanfaatan, Catatan Tanaman/Periode, Penugasan Pengelolaan/Pemeliharaan, Sumber/Observasi. Skema dan lingkup minimal pilot belum ditetapkan. Analisis produksi, kalender tanam, kondisi irigasi, pemetaan potensi pertanian atau panel GIS tematik yang lebih luas merupakan kemungkinan ekspansi; tidak perlu membangun sistem pertanian lengkap untuk mencatat kebutuhan inti ini.
 
 ### Perencanaan, keuangan dan pembangunan
 

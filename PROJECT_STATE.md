@@ -1,6 +1,6 @@
 # Status proyek WANUSADA
 
-Checkpoint: 19 Desember 2026 — rancangan awal v0.8.
+Checkpoint: 19 Desember 2026 — rancangan awal v0.9.
 
 ## Disepakati dalam diskusi
 - Nama WANUSADA: Wahana Administrasi Nusantara — Sistem Administrasi dan Data. Filosofi desa, kelapa dan lidi yang disatukan.
@@ -15,9 +15,11 @@ Checkpoint: 19 Desember 2026 — rancangan awal v0.8.
 - Setelah sistem berjalan, rencanakan analisis reklasifikasi objek anggaran yang berpindah bidang/hierarki agar data lama dapat dibandingkan menurut struktur acuan aktif saat program/laporan dibuka. Ini ekspansi, bukan implementasi awal. Simpan struktur historis asli sejak awal dan jangan mengubah data resmi.
 - Pustaka hukum menghimpun teks peraturan yang berlaku dan relevan untuk yurisdiksi desa sebagai referensi AI dalam menyusun/telaah produk hukum agar menghindari pertentangan dengan ketentuan yang berlaku dan lebih tinggi. Sumber resmi, status keberlakuan, riwayat versi dan review diperlukan; AI tidak mengesahkan produk hukum.
 - Dahulukan fungsi pokok administrasi desa yang dapat dipakai. Workflow Engine, kalender kewajiban, Document Engine, kesejahteraan sosial, Pilkades, BUMDes, PBB, infrastruktur, pengaduan, migrasi/pertukaran data luas, pencarian universal dan rekonstruksi temporal merupakan kandidat ekspansi setelah fungsi pokok berjalan; bukan syarat rilis pertama. Kemampuan dasar yang memang diperlukan fungsi pokok tetap dapat diimplementasikan pada lingkup yang disetujui.
+- Pertanahan mencakup data resmi dari pemerintah di atas desa sesuai akses sah, serta kondisi/pemanfaatan aktual, tanaman yang ditanam dan penanggung jawab pemeliharaan/pengelolaan. Pisahkan informasi lapangan dari status hak/kepemilikan resmi; pertahankan sumber dan histori.
 - Sekarang hanya dokumentasi konseptual; pengembangan selanjutnya dibahas kemudian.
 
 ## Usulan yang belum final
+- Model penggunaan/pemeliharaan/tanaman per bidang atau area, periode dan sumber, tampilan GIS, akses/import data resmi serta lingkup minimum pilot. Analitik pertanian luas tetap kandidat ekspansi.
 - Batas MVP/rilis fungsi pokok, alur kerja prioritas dan kriteria penerimaan belum dipilih. Backlog ekspansi tidak menetapkan urutan atau kewajiban implementasi.
 - Desain katalog/struktur pasal, mekanisme pengumpulan dan review sumber resmi, pemantauan perubahan dan konsolidasi, pencarian/RAG, pilihan model AI dan prioritas pengembangan pustaka hukum. Belum ada korpus yang dikumpulkan atau status keberlakuan yang diverifikasi.
 - Registry adapter/pemetaan versi SISKEUDES, identitas sumber, arsip/snapshot, proyeksi model APBDes stabil, aturan berversi dan prosedur migrasi. Versi aktual, struktur SQL Server, mapping dan aturan resmi belum diidentifikasi; jangan mengklaim kompatibilitas versi yang belum diuji.
