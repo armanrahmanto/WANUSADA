@@ -1,0 +1,218 @@
+WANUSADA COMMUNITY LICENSE (WCL) v1.0
+Tanggal penerbitan: 19 Desember 2026
+Copyright (c) 2026 Arman Rahmanto, atas bagian yang hak ciptanya dimiliki,
+dan masing-masing pemegang hak atas kontribusinya.
+
+1. TUJUAN DAN DEFINISI
+
+WANUSADA adalah proyek pribadi yang disumbangkan untuk manfaat pemerintahan
+dan masyarakat. Lisensi ini menyediakan akses kode sumber, penggunaan dan
+pengembangan tanpa biaya lisensi untuk tujuan yang diizinkan, serta menjaga
+agar aplikasi tidak dikomersialkan tanpa persetujuan.
+
+"Pemberi Lisensi" adalah setiap pemegang hak yang secara sah menawarkan
+karyanya dengan WCL, sebatas hak yang dapat diberikannya.
+"Perangkat Lunak" adalah kode sumber, bentuk terkompilasi, dokumentasi dan
+aset yang secara eksplisit dilisensikan dengan WCL.
+"Karya Turunan" adalah perubahan, fork, adaptasi, atau bagian yang menggunakan
+materi Perangkat Lunak yang dilindungi hak cipta.
+"Modul WANUSADA" adalah komponen tambahan yang secara khusus dirancang untuk
+memperluas atau mengintegrasikan fungsi WANUSADA sebagai bagian dari sistem,
+termasuk plugin, konektor dan modul yang ditempatkan di repositori lain.
+Perangkat lunak generik yang dikembangkan secara independen, pustaka umum,
+layanan eksternal dan dependensi yang tidak dikembangkan khusus sebagai modul
+WANUSADA tidak menjadi Modul WANUSADA hanya karena interoperabilitas atau
+penggunaan antarmuka standar. Hak atas karya independen tetap dihormati.
+
+"Instansi Pemerintah" meliputi instansi publik yang sah pada semua tingkatan,
+termasuk pemerintah desa, yang menjalankan tugas pemerintahan atau pelayanan
+publik. Status perusahaan pemasok pemerintah tidak dengan sendirinya
+menjadikannya Instansi Pemerintah untuk tujuan lisensi ini.
+
+2. PEMBERIAN HAK
+
+Dengan mematuhi syarat WCL, Anda memperoleh lisensi hak cipta non-eksklusif,
+tanpa royalti, di seluruh dunia, selama masa perlindungan hak cipta atas
+materi yang dilisensikan, untuk mengakses, menyalin, menjalankan, mempelajari,
+menguji, memodifikasi, membuat karya turunan dan mendistribusikan secara
+gratis Perangkat Lunak bagi tujuan nonkomersial serta tujuan pemerintahan
+dan jasa nyata yang diizinkan pada Pasal 3 dan 4.
+
+Penerima distribusi memperoleh hak langsung dari Pemberi Lisensi menurut
+WCL. Anda tidak boleh memberikan hak tambahan atas karya yang bukan milik
+Anda. Tidak ada hak paten, merek atau hak pihak ketiga yang diberikan secara
+tersirat. Hak yang tidak secara eksplisit diberikan tetap berada pada
+pemegangnya. Hak yang diberikan oleh ketentuan hukum yang bersifat wajib
+tidak dikurangi oleh WCL.
+
+3. PENGGUNAAN PEMERINTAH
+
+Instansi Pemerintah dapat menjalankan, mengembangkan, memodifikasi,
+mendistribusikan gratis dan mengoperasikan WANUSADA bagi tugas pemerintahan
+serta pelayanan publik, termasuk layanan terpusat yang benar-benar
+diselenggarakan pemerintah untuk instansi lain dan masyarakat, tanpa izin
+individual atau biaya lisensi. Kewajiban publikasi Pasal 6 dan perlindungan
+data tetap berlaku.
+
+Penyedia jasa dapat bertindak atas nama instansi berdasarkan kewenangan
+dan kendali instansi sesuai Pasal 4. Pengecualian ini tidak mengizinkan
+pihak ketiga yang menjual atau menyediakan WANUSADA sebagai SaaS miliknya
+kepada pemerintah tanpa izin berdasarkan Pasal 5.
+
+4. JASA TEKNIS DAN HOSTING
+
+Tanpa izin individual, pihak ketiga boleh mengenakan biaya atas jasa yang
+benar-benar diberikan, termasuk instalasi, konfigurasi, pelatihan,
+pendampingan, pemeliharaan, pengembangan khusus berdasarkan pesanan,
+infrastruktur server, penyimpanan, backup, keamanan dan dukungan teknis.
+Tarif serta keuntungan jasa nyata tidak dibatasi WCL.
+
+Biaya dan ruang lingkup jasa harus dapat dibedakan secara transparan dari
+biaya hak penggunaan perangkat lunak. Pengembangan modul khusus tetap wajib
+mematuhi Pasal 6. Penyedia tidak boleh mengharuskan pembelian lisensi atau
+produk lain sebagai syarat memperoleh hak penggunaan WANUSADA yang WCL
+berikan secara gratis.
+
+Hosting adalah penyediaan infrastruktur atau pengelolaan teknis instalasi
+yang berada di bawah kendali efektif pengguna/instansi, yang dapat
+menentukan penggunaan, mengakses datanya secara sah dan memindahkan
+instalasinya. Penyedia dapat mengelola server atas nama pengguna.
+Jumlah instalasi, server, database, atau pelanggan tidak menentukan sendiri
+apakah kegiatan merupakan hosting atau SaaS.
+
+5. KOMERSIALISASI DAN SAAS YANG MEMERLUKAN IZIN
+
+Kecuali penggunaan pemerintah dalam Pasal 3 dan jasa nyata dalam Pasal 4,
+tanpa izin tertulis terlebih dahulu dari pemegang hak yang relevan, Anda
+tidak memperoleh hak untuk:
+a. menjual, menyewakan atau mengenakan biaya untuk hak penggunaan, lisensi,
+   distribusi atau akses Perangkat Lunak, Karya Turunan atau Modul WANUSADA;
+b. menawarkan WANUSADA, Karya Turunan atau Modul WANUSADA sebagai Software
+   as a Service (SaaS), yaitu layanan pihak ketiga yang mengoperasikan dan
+   menawarkan fungsionalitas aplikasi WANUSADA sebagai produk layanan
+   bagi pelanggan, berbayar maupun gratis, bukan semata infrastruktur
+   atau jasa teknis atas instalasi yang dikendalikan pengguna;
+c. melakukan hal tersebut secara tidak langsung melalui bundling wajib,
+   perantara, afiliasi, penggantian nama, penguncian fitur, atau penjualan
+   yang disamarkan dengan label hosting atau jasa.
+
+Hak seseorang memonetisasi perangkat lunak generik independen yang bukan
+materi berlisensi WCL tidak dibatasi oleh ketentuan ini.
+
+Permohonan izin untuk bagian WANUSADA milik Arman Rahmanto dapat diajukan
+melalui kontak pemelihara repositori resmi github.com/armanrahmanto/WANUSADA.
+Jangan mengirim rahasia ke kanal publik. Persetujuan harus menyebut pihak,
+ruang lingkup dan syarat yang diizinkan. Ketiadaan jawaban bukan izin.
+Jika terdapat hak cipta milik pihak lain, peroleh izin mereka sejauh
+dibutuhkan. WCL tidak memberikan hak kepada pemelihara untuk mengalihkan
+atau melisensikan secara komersial hak milik kontributor tanpa kewenangan.
+
+6. PUBLIKASI KODE SUMBER DAN DISTRIBUSI
+
+Jika Anda mengembangkan Modul WANUSADA dengan menggunakan hak yang diberikan
+WCL, Anda wajib mempublikasikan kode sumber modul tersebut tanpa biaya akses
+di repositori publik GitHub atau platform repositori publik setara, paling
+lambat ketika versi modul pertama kali digunakan secara operasional atau
+didistribusikan kepada pihak lain, mana yang lebih dahulu. Kewajiban berlaku
+juga untuk modul pesanan dan modul yang hanya digunakan secara internal
+oleh instansi. Selama tahap pengembangan dan pengujian nonoperasional,
+kode dapat disimpan privat. Setiap versi operasional atau distribusi
+berikutnya wajib memiliki kode sumber yang sesuai dengan versi itu.
+
+Modul tersebut harus tersedia di bawah WCL v1.0, atau lisensi lain yang
+disetujui secara tertulis oleh pemegang hak WANUSADA yang relevan dan tetap
+menjaga hak akses kode sumber, penggunaan serta pengembangan pemerintah.
+Publikasi tidak mewajibkan penggabungan ke repositori resmi. Hak cipta
+pengembang atas bagian ciptaannya sendiri tetap dihormati.
+
+Perubahan kode inti WANUSADA yang semata dipakai secara internal dan bukan
+Modul WANUSADA tidak wajib dipublikasikan. Jika Perangkat Lunak atau Karya
+Turunan didistribusikan kepada pihak lain, sediakan kode sumber yang sesuai
+untuk bagian berlisensi WCL, dengan akses gratis di repositori publik,
+dan pertahankan WCL pada materi tersebut. Hak atas dependensi independen
+tetap tunduk pada lisensinya sendiri.
+
+Kode sumber yang wajib diterbitkan adalah bentuk yang lazim digunakan
+untuk membuat perubahan, beserta bahan build dan petunjuk yang diperlukan
+untuk memahami atau membangun bagian tersebut sejauh dapat diberikan secara
+sah. Jangan pernah menyertakan data pribadi, database riil, kredensial,
+rahasia, konfigurasi produksi sensitif atau informasi yang dilarang hukum
+untuk diungkapkan. Gunakan konfigurasi contoh dan data sintetis. Kewajiban
+publikasi tidak mengesampingkan hukum atau hak pihak lain; pengembang harus
+merancang pemisahan rahasia dari kode sejak awal. Jangan mendistribusikan
+materi yang tidak memiliki hak untuk dilisensikan.
+
+Sertakan naskah WCL, pemberitahuan hak cipta yang ada, keterangan modifikasi
+yang relevan, referensi sumber asli, dan pemberitahuan lisensi dependensi.
+Larangan penggantian nama tidak menghalangi pemberian nama baru yang jujur
+pada fork; pemberitahuan hak cipta, asal-usul dan ketentuan lisensi tetap
+dipertahankan. Jangan mengklaim dukungan/pengesahan resmi tanpa izin.
+
+7. DATA DAN PORTABILITAS
+
+WCL melisensikan perangkat lunak, bukan data pengguna. Instansi tetap
+menguasai data yang berada dalam kewenangannya, dengan menghormati hak
+subjek data serta kewajiban menurut hukum.
+
+Penyedia jasa atau SaaS yang diizinkan wajib menjaga akses sah instansi
+terhadap salinan data dan mendukung migrasi/pemulihan ke server sendiri
+atau penyedia lain dalam format yang dapat digunakan, dengan dokumentasi
+yang memadai dan perlindungan keamanan. Penyedia tidak boleh sengaja
+mengunci data atau menghalangi perpindahan demi memaksa langganan.
+Biaya jasa migrasi nyata dapat disepakati secara transparan, tetapi akses
+terhadap salinan data yang menjadi hak instansi tidak boleh dijadikan
+alat pemaksaan pembayaran lisensi atau langganan.
+
+8. KONTRIBUSI, MEREK DAN HAK PIHAK KETIGA
+
+Kontributor tetap memegang hak atas karya mereka sejauh dimiliki. Kontribusi
+yang secara sah disampaikan dan diterima dengan WCL memberikan hak menurut
+WCL, bukan pengalihan hak cipta atau izin komersial yang lebih luas.
+Perjanjian kontribusi atau izin komersial tambahan dapat dibuat terpisah.
+Nama dan logo WANUSADA tidak dilisensikan untuk mengesankan afiliasi,
+pengesahan atau status produk resmi; penggunaan yang wajar untuk menyatakan
+asal-usul dan kompatibilitas diperbolehkan sepanjang sesuai hukum.
+
+9. PELANGGARAN DAN PENGAKHIRAN
+
+Pemegang hak dapat memberitahukan pelanggaran secara tertulis. Jika
+pelanggaran yang dapat diperbaiki tidak dihentikan dan diperbaiki secara
+wajar dalam 30 hari kalender setelah pemberitahuan diterima, hak pelanggar
+menurut WCL atas materi pemegang hak tersebut berakhir. Pemegang hak dapat
+menuntut penghentian dan upaya pemulihan yang tersedia menurut hukum,
+termasuk terhadap tindakan yang tidak pernah diizinkan. Pemberlakuan kembali
+hak setelah pengakhiran memerlukan persetujuan pemegang hak yang relevan.
+Hak penerima lain yang mematuhi lisensi tidak otomatis berakhir karena
+pelanggaran pihak lain. Hak akses dan pengembalian data sah tidak boleh
+dijadikan sandera akibat sengketa lisensi.
+
+10. JAMINAN DAN BATAS TANGGUNG JAWAB
+
+Perangkat Lunak tersedia sebagaimana adanya. Sepanjang hukum mengizinkan,
+Pemberi Lisensi tidak menyediakan jaminan kesesuaian tujuan, bebas kesalahan,
+keamanan, ketersediaan layanan atau kepatuhan otomatis terhadap peraturan.
+Pengguna dan penyedia bertanggung jawab atas pengoperasian, keamanan,
+pencadangan, validasi serta pemenuhan kewajibannya masing-masing.
+Sepanjang diizinkan hukum, Pemberi Lisensi tidak bertanggung jawab atas
+kerugian akibat penggunaan atau ketidakmampuan menggunakan Perangkat Lunak
+semata-mata berdasarkan pemberian lisensi ini. Tidak ada ketentuan yang
+mengecualikan tanggung jawab yang secara hukum tidak boleh dikecualikan,
+atau menghapus kewajiban yang timbul dari perjanjian jasa terpisah.
+
+11. HUKUM, SENGKETA DAN VERSI
+
+WCL dimaksudkan tunduk pada hukum Republik Indonesia, tanpa mengurangi
+ketentuan hukum wajib lain yang berlaku. Para pihak diharapkan terlebih
+dahulu menyelesaikan sengketa secara musyawarah; jika tidak tercapai,
+penyelesaian mengikuti prosedur serta kewenangan yang ditentukan hukum
+atau perjanjian sah terpisah. Jika suatu ketentuan tidak dapat diberlakukan,
+ketentuan lain tetap berlaku sejauh dapat dipisahkan secara sah.
+
+WCL v1.0 berlaku pada materi yang diterbitkan dengan versi lisensi ini.
+Perubahan lisensi untuk rilis berikutnya tidak secara retroaktif mengubah
+hak yang telah diberikan secara sah atas versi sebelumnya. Tidak seorang
+pun boleh mengubah teks WCL v1.0 dan menyatakannya sebagai teks resmi yang
+sama. Ini lisensi source-available khusus, bukan lisensi open source yang
+disetujui Open Source Initiative. Bahasa Indonesia adalah naskah acuan.
+
+Akhir WANUSADA Community License v1.0.
