@@ -29,7 +29,7 @@ Sistem dirancang agar dapat digunakan berbagai desa, dengan Desa Kebondalem, Kec
 
 ## Dokumentasi
 
-- [Rancangan awal v0.11](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
+- [Rancangan awal v0.12](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
 - [Status proyek](PROJECT_STATE.md): keputusan yang sudah disepakati, hal yang masih diusulkan, dan checkpoint.
 - [Pedoman pengembangan](AGENTS.md): batas kewenangan, konsistensi pekerjaan, dan keamanan repo publik.
 
@@ -41,4 +41,6 @@ Repo ini bersifat publik. Jangan menyimpan data pribadi warga, data keuangan non
 
 Penggunaan, distribusi gratis dan modifikasi untuk kepentingan desa sendiri dimaksudkan bebas. Pihak ketiga boleh menerima pembayaran jasa nyata (instalasi, konfigurasi, pelatihan, pendampingan dan pemeliharaan) tanpa meminta izin pemegang hak, sepanjang biaya tersebut bukan penjualan atau biaya lisensi WANUSADA maupun versi turunannya yang disamarkan sebagai jasa. Penjualan aplikasi atau versi modifikasinya oleh pihak ketiga tetap memerlukan izin tertulis pemegang hak. Tujuan pembatasan adalah mencegah desa dibebani harga aplikasi yang mahal, bukan melarang tenaga profesional dibayar.
 
-Model yang diusulkan adalah source-available, bukan open source menurut definisi OSI. Kandidat PolyForm Noncommercial 1.0.0 perlu disertai izin tambahan eksplisit untuk jasa berbayar yang diperbolehkan, atau digunakan naskah lisensi khusus. Naskah LICENSE, batas layanan hosting/SaaS dan pengaturan kontribusi belum ditetapkan; pernyataan arah ini bukan pemberian lisensi formal.
+Hosting biasa (penyediaan infrastruktur server, penyimpanan, backup dan jasa teknis bagi instalasi WANUSADA yang dikelola untuk desa) boleh berbayar tanpa izin khusus, tanpa pembatasan tarif/keuntungan jasa nyata. Sebaliknya, pihak ketiga yang menawarkan WANUSADA atau turunannya sebagai layanan Software as a Service (SaaS) wajib memperoleh izin tertulis pemegang hak, termasuk apabila tarifnya disebut biaya hosting atau jasa. Pembeda: hosting menyediakan infrastruktur untuk instalasi desa; SaaS menawarkan aplikasi WANUSADA yang dioperasikan penyedia sebagai layanan kepada pelanggan. Biaya aplikasi/lisensi harus dipisahkan secara transparan dari jasa; pungutan lisensi tanpa izin dilarang. Desa harus dapat memperoleh salinan data miliknya secara aman dan memindahkan sistem ke server sendiri atau penyedia lain; vendor lock-in yang sengaja menghambat perpindahan dilarang. Hak akses data dan perlindungan kerahasiaan tetap berlaku.
+
+Model yang diusulkan adalah source-available, bukan open source menurut definisi OSI. Kandidat PolyForm Noncommercial 1.0.0 perlu disertai izin tambahan eksplisit untuk jasa berbayar yang diperbolehkan, atau digunakan naskah lisensi khusus. Naskah LICENSE, rincian batas teknis hosting/SaaS dan pengaturan kontribusi belum ditetapkan; pernyataan arah ini bukan pemberian lisensi formal.

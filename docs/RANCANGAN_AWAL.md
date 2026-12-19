@@ -1,4 +1,4 @@
-# Rancangan awal WANUSADA v0.11
+# Rancangan awal WANUSADA v0.12
 
 Tanggal: 19 Desember 2026  
 Status: draf konseptual untuk diskusi; Rust serta kompatibilitas Windows dan Linux telah ditetapkan, rincian teknologi lain belum final.
@@ -319,12 +319,16 @@ Keputusan pengguna: prioritaskan WANUSADA yang dapat digunakan untuk tugas pokok
 
 Tidak membuat engine generik, modul kosong, integrasi spekulatif atau fitur tambahan hanya karena tercantum dalam backlog. Jaga batas arsitektur dan data agar ekspansi dimungkinkan, tetapi implementasikan satu irisan fungsional kecil sesuai persetujuan; uji dengan pengguna, catat bukti dan iterasi. Setelah fungsi pokok beroperasi, tinjau backlog berdasarkan manfaat nyata dan keputusan pemilik proyek.
 
-## 11. Kebijakan lisensi dan kontribusi (v0.11)
+## 11. Kebijakan lisensi dan kontribusi (v0.12)
 
 Keputusan pengguna: repo tetap publik. Penggunaan, distribusi gratis dan modifikasi untuk kepentingan desa sendiri dimaksudkan bebas. Pihak ketiga boleh menerima pembayaran jasa nyata (instalasi, konfigurasi, pelatihan, pendampingan dan pemeliharaan) tanpa meminta izin pemegang hak, sepanjang biaya tersebut bukan penjualan atau biaya lisensi WANUSADA maupun versi turunannya yang disamarkan sebagai jasa. Penjualan aplikasi atau versi modifikasinya oleh pihak ketiga tetap memerlukan izin tertulis pemegang hak. Tujuan pembatasan adalah mencegah desa dibebani harga aplikasi yang mahal, bukan melarang tenaga profesional dibayar.
 
 Model ini secara teknis source-available, bukan open source menurut [Open Source Definition](https://opensource.org/osd). [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) merupakan kandidat, tetapi ketentuan bakunya tidak secara eksplisit memberikan izin atas jasa komersial independen yang melibatkan hak atas kode. Pertimbangkan izin tambahan eksplisit untuk jasa yang disetujui atau naskah lisensi khusus, tanpa mengubah lisensi baku lalu menyebutnya lisensi baku yang sama.
 
-Usulan pelaksanaan: biaya jasa nyata dapat dipisahkan dan dijelaskan secara transparan; aplikasi tetap dapat diperoleh gratis oleh desa. Penjualan aplikasi, lisensi atau akses aplikasi dengan kedok jasa memerlukan izin. Tidak mengatur tarif jasa nyata dalam kebijakan ini. Batas hosting/SaaS, biaya pengembangan khusus, naskah final, cakupan distribusi, pemberitahuan hak cipta, mekanisme izin dan hak atas kontribusi pihak lain masih perlu dirinci. Pertimbangkan perjanjian kontribusi yang menjaga kewenangan pemberian lisensi komersial sesuai hak yang diberikan dan pemeriksaan lisensi dependensi Rust/aset.
+**Hosting dan SaaS (keputusan pengguna):** Hosting biasa (penyediaan infrastruktur server, penyimpanan, backup dan jasa teknis bagi instalasi WANUSADA yang dikelola untuk desa) boleh berbayar tanpa izin khusus, tanpa pembatasan tarif/keuntungan jasa nyata. Sebaliknya, pihak ketiga yang menawarkan WANUSADA atau turunannya sebagai layanan Software as a Service (SaaS) wajib memperoleh izin tertulis pemegang hak, termasuk apabila tarifnya disebut biaya hosting atau jasa. Pembeda: hosting menyediakan infrastruktur untuk instalasi desa; SaaS menawarkan aplikasi WANUSADA yang dioperasikan penyedia sebagai layanan kepada pelanggan. Biaya aplikasi/lisensi harus dipisahkan secara transparan dari jasa; pungutan lisensi tanpa izin dilarang. Desa harus dapat memperoleh salinan data miliknya secara aman dan memindahkan sistem ke server sendiri atau penyedia lain; vendor lock-in yang sengaja menghambat perpindahan dilarang. Hak akses data dan perlindungan kerahasiaan tetap berlaku.
+
+Implikasi desain: sediakan mekanisme ekspor/backup data dan pemulihan/migrasi yang dapat digunakan desa dengan akses sah, termasuk data yang diperlukan untuk memindahkan instalasi, tanpa membuka data internal ke publik. Format, alur dan uji portabilitas ditetapkan saat desain/implementasi disetujui. Tidak ada implementasi baru pada checkpoint ini.
+
+Rincian batas teknis hosting/SaaS (termasuk kasus managed hosting yang meragukan), biaya pengembangan khusus, naskah final, cakupan distribusi, pemberitahuan hak cipta, mekanisme izin dan hak atas kontribusi pihak lain masih perlu dirinci. Pertimbangkan perjanjian kontribusi yang menjaga kewenangan pemberian lisensi komersial sesuai hak yang diberikan dan pemeriksaan lisensi dependensi Rust/aset.
 
 Dokumen ini merekam tujuan kebijakan, bukan naskah lisensi atau pemberian hak formal. Tambahkan LICENSE setelah teks dan lingkupnya disetujui oleh pemegang hak.
