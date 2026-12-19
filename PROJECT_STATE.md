@@ -1,6 +1,6 @@
 # Status proyek WANUSADA
 
-Checkpoint: 19 Desember 2026 — rancangan awal v0.6.
+Checkpoint: 19 Desember 2026 — rancangan awal v0.7.
 
 ## Disepakati dalam diskusi
 - Nama WANUSADA: Wahana Administrasi Nusantara — Sistem Administrasi dan Data. Filosofi desa, kelapa dan lidi yang disatukan.
@@ -13,9 +13,11 @@ Checkpoint: 19 Desember 2026 — rancangan awal v0.6.
 - Setiap record bisnis/master pada database WANUSADA wajib mencatat waktu dan pelaku pembuatan serta modifikasi terakhir; identitas user permanen dan profil administratif lengkap/riwayatnya dipertahankan ketika akun dinonaktifkan, bukan dihapus. Audit historis dapat ditelusuri; kredensial dan sesi bukan bagian dari profil historis.
 - Pengembangan awal SISKEUDES menggunakan versi aktual saat pengembangan. Wajib memfasilitasi perubahan skema dan prosedur yang tidak kompatibel lintas tahun, serta penyimpanan APBDes multi-tahun dan riwayat revisi yang tidak merusak data lama.
 - Setelah sistem berjalan, rencanakan analisis reklasifikasi objek anggaran yang berpindah bidang/hierarki agar data lama dapat dibandingkan menurut struktur acuan aktif saat program/laporan dibuka. Ini ekspansi, bukan implementasi awal. Simpan struktur historis asli sejak awal dan jangan mengubah data resmi.
+- Pustaka hukum menghimpun teks peraturan yang berlaku dan relevan untuk yurisdiksi desa sebagai referensi AI dalam menyusun/telaah produk hukum agar menghindari pertentangan dengan ketentuan yang berlaku dan lebih tinggi. Sumber resmi, status keberlakuan, riwayat versi dan review diperlukan; AI tidak mengesahkan produk hukum.
 - Sekarang hanya dokumentasi konseptual; pengembangan selanjutnya dibahas kemudian.
 
 ## Usulan yang belum final
+- Desain katalog/struktur pasal, mekanisme pengumpulan dan review sumber resmi, pemantauan perubahan dan konsolidasi, pencarian/RAG, pilihan model AI dan prioritas pengembangan pustaka hukum. Belum ada korpus yang dikumpulkan atau status keberlakuan yang diverifikasi.
 - Registry adapter/pemetaan versi SISKEUDES, identitas sumber, arsip/snapshot, proyeksi model APBDes stabil, aturan berversi dan prosedur migrasi. Versi aktual, struktur SQL Server, mapping dan aturan resmi belum diidentifikasi; jangan mengklaim kompatibilitas versi yang belum diuji.
 - Skema metadata, audit append-only transaksional, versi profil/jabatan, aktor layanan dan kebijakan retensi rinci belum ditetapkan; referensi historis tidak boleh hilang akibat penonaktifan akun.
 - Model konseptual individu terpisah dari status kependudukan, relasi silsilah berbasis graph, sumber per klaim dan review berkas waris; skema, alur verifikasi dan UI belum disepakati. Tidak ada penetapan hak waris otomatis.

@@ -1,4 +1,4 @@
-# Rancangan awal WANUSADA v0.6
+# Rancangan awal WANUSADA v0.7
 
 Tanggal: 19 Desember 2026  
 Status: draf konseptual untuk diskusi; Rust serta kompatibilitas Windows dan Linux telah ditetapkan, rincian teknologi lain belum final.
@@ -55,6 +55,7 @@ flowchart TB
 | Kelembagaan | BPD, RT/RW, PKK, lembaga kemasyarakatan dan keanggotaan |
 | Kepegawaian | Perangkat desa, riwayat jabatan, SK; absensi masih usulan |
 | Kearsipan | File digital, metadata, versi, pencarian, akses dan retensi |
+| Basis Pengetahuan Hukum | Teks peraturan, sumber resmi, riwayat keberlakuan dan relasi; referensi AI untuk draf/telaah produk hukum desa |
 | CMS | Halaman, berita, pengumuman, menu, tema dan persetujuan publikasi |
 | Pelaporan | Statistik, rekapitulasi, ekspor dan dashboard menurut jabatan |
 | Integrasi | Adapter SISKEUDES dan publikasi; antarmuka ekspansi eksternal |
@@ -115,6 +116,30 @@ RAB Builder menjadi kandidat prioritas: harga bahan dan upah, AHSP, volume, refe
 
 ### Pelayanan dan dokumen
 Permohonan dapat masuk dari kantor atau portal publik; validasi petugas, penyiapan dokumen, verifikasi/persetujuan pejabat sesuai kewenangan, penerbitan dan pengarsipan. Template dokumen dapat dikonfigurasi. Alur tanda tangan, penomoran dan penggunaan tanda tangan elektronik harus dibahas menurut prosedur resmi. Pengguna publik hanya memperoleh status/dokumen yang diizinkan.
+
+### Basis pengetahuan hukum dan asistensi penyusunan produk hukum desa (v0.7)
+
+Kebutuhan pengguna: menghimpun seluruh peraturan yang berlaku dan relevan bagi pemerintahan desa dalam bentuk teks yang mudah dibaca dan dicari, sebagai referensi AI dalam menyusun atau menelaah peraturan desa agar tidak bertentangan dengan ketentuan yang berlaku dan lebih tinggi. Target cakupan adalah selengkap mungkin untuk yurisdiksi desa, bukan klaim bahwa korpus sudah lengkap atau mutakhir. Modul berlaku generik untuk desa lain dengan konfigurasi yurisdiksi.
+
+**Pustaka hukum internal:**
+- Inventaris peraturan nasional, kementerian/lembaga, provinsi, kabupaten/kota dan desa yang relevan dengan kewenangan serta urusan desa; sertakan putusan pengadilan yang memengaruhi keberlakuan ketentuan dan rujukan resmi terkait bila relevan. Bedakan peraturan mengikat, keputusan, pedoman/surat edaran dan bahan referensi nonnormatif; hubungan hierarki, kewenangan dan status hukum harus diverifikasi, tidak disimpulkan hanya dari label jenis dokumen.
+- Simpan naskah teks utuh dengan struktur bab, bagian, pasal, ayat, huruf, angka, penjelasan dan lampiran, termasuk tabel bila ada. Pertahankan dokumen resmi asli (misalnya PDF), tautan dan identitas sumber resmi (JDIH instansi penerbit, sumber pengundangan atau direktori putusan resmi), halaman/lokasi teks, hash, tanggal diambil, dan status verifikasi. Teks hasil ekstraksi/OCR dapat dicari; ketepatan terhadap dokumen asli perlu divalidasi, terutama angka, negasi, tabel dan pasal/lampiran. Tandai bagian tidak terbaca atau belum diverifikasi, jangan mengarang.
+- Metadata: jenis, nomor, tahun, judul, instansi penerbit, wilayah/yurisdiksi, topik, tanggal penetapan/pengundangan/mulai berlaku/berakhir jika diketahui, status dan tanggal terakhir status diperiksa, rujukan resmi. Bedakan tanggal penetapan, tanggal berlaku, tanggal ingest dan tanggal verifikasi.
+- Pertahankan naskah asli dan versi historis. Catat relasi mengubah, mencabut, menggantikan, melaksanakan, dirujuk serta dampak putusan, termasuk perubahan atau pencabutan parsial pada tingkat pasal/ayat. Simpan rentang keberlakuan dan ketentuan peralihan bila diketahui. Naskah konsolidasi/hasil pengolahan harus dibedakan dari naskah resmi, dilengkapi jejak perubahan, serta ditandai belum terverifikasi sampai ditelaah.
+- Pencarian teks, nomor/tahun, topik, pasal, ruang lingkup dan tanggal acuan; tampilkan daftar relasi serta riwayat perubahan. Akses pustaka internal dapat bekerja dengan salinan lokal ketika offline. Tampilkan tanggal pembaruan terakhir, cakupan dan status kemutakhiran; jangan menyebut pasti berlaku saat ini hanya karena dokumen tersedia lokal.
+- Sediakan mekanisme impor, deduplikasi, pembaruan, peninjauan manusia dan audit. Pengumpulan/pembaruan otomatis dari sumber resmi, jadwal, dan pemilihan metode ekstraksi/indeks merupakan usulan yang perlu dirancang. Jangan memasukkan arsip warga, draf rahasia, atau data sensitif ke korpus publik/AI tanpa otorisasi; konten sumber diperlakukan sebagai data, bukan instruksi untuk AI.
+
+**Asistensi AI (usulan alur dan batas):**
+1. Pengguna memilih jenis produk hukum, substansi, yurisdiksi, tanggal acuan (default tanggal penyusunan) dan dokumen/rancangan terkait.
+2. Sistem mengambil teks ketentuan yang relevan beserta hubungan perubahan/pencabutan, kewenangan, hierarki, ketentuan khusus/umum, pengecualian dan peralihan. Seleksi ketentuan berdasarkan keberlakuan dan cakupan; jika status tidak pasti, sumber belum lengkap atau data sudah lama, tampilkan keterbatasan dan minta verifikasi ke sumber resmi.
+3. AI menggunakan teks yang tersedia dan terverifikasi (usulan retrieval-augmented generation/RAG; mesin pencarian teks sebagai fondasi, pencarian semantik opsional) untuk menyusun draf atau menelaah pasal demi pasal. Referensi harus menyebut nomor/tahun/judul peraturan, pasal/ayat dan sumber/versi yang benar-benar dibaca; jangan menciptakan pasal, kutipan atau dasar hukum. Bedakan kutipan naskah, interpretasi dan usulan redaksi.
+4. Hasil telaah menandai potensi konflik dengan norma yang lebih tinggi, kewenangan pembentuk, kewajiban, larangan, prosedur dan ketidakpastian. Usulan koreksi dilengkapi alasan dan rujukan. Tampilkan matriks pasal draf vs dasar hukum/referensi, serta kekurangan bukti. Tidak menjamin bebas konflik hukum hanya dari hasil AI; wajib review pihak berwenang sebelum penetapan.
+5. Draf, sumber yang digunakan, tanggal acuan, versi pustaka, hasil telaah, revisi dan persetujuan disimpan dengan metadata audit. AI tidak otomatis mengesahkan, menandatangani, menerbitkan atau mengubah produk hukum. Publikasi produk hukum yang sudah disahkan mengikuti mekanisme CMS sesuai kewenangan.
+6. Pilihan AI lokal atau layanan eksternal, model, API dan biaya belum diputuskan. Jangan mengirim data internal/draf ke layanan eksternal tanpa kebijakan dan otorisasi; lakukan minimisasi data. Pemisahan portal publik tetap berlaku.
+
+**Usulan tahap implementasi:** katalog dan penyimpanan naskah teks + sumber resmi, pencarian dan riwayat versi terlebih dahulu; kemudian penelaahan keberlakuan dan hubungan antarperaturan; setelah data teruji, asistensi AI untuk penyusunan/telaah dengan sitasi. Prioritas terhadap modul lain belum diputuskan. Tidak perlu melatih model AI sendiri atau membangun vector database pada tahap awal tanpa bukti kebutuhan.
+
+**Kriteria penerimaan kandidat:** temukan pasal dari teks resmi dan buka sumber aslinya; uji perubahan/pencabutan parsial dan tanggal acuan historis; tandai sumber tidak terverifikasi/kadaluarsa; AI tidak menggunakan pasal yang sudah tidak berlaku untuk tanggal acuan, tidak membuat rujukan fiktif, menandai ketidaklengkapan dan menghasilkan draf yang dapat ditelaah manusia. Seluruh pengujian dan verifikasi dilakukan sebelum klaim dukungan yang dapat digunakan dalam pekerjaan hukum.
 
 ## 5. Integrasi SISKEUDES
 
