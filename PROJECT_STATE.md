@@ -1,6 +1,6 @@
 # Status proyek WANUSADA
 
-Checkpoint: 19 Desember 2026 — rancangan awal v0.14.
+Checkpoint: 21 Desember 2026 — rancangan awal v0.15.
 
 ## Disepakati dalam diskusi
 - Nama WANUSADA: Wahana Administrasi Nusantara — Sistem Administrasi dan Data. Filosofi desa, kelapa dan lidi yang disatukan.
@@ -26,7 +26,10 @@ Checkpoint: 19 Desember 2026 — rancangan awal v0.14.
 
 - Pemilik proyek menyetujui penggunaan lisensi khusus WANUSADA Community License (WCL) v1.0. Naskah LICENSE diterbitkan dengan ketentuan implementasi publikasi, distribusi, hosting/SaaS, hak data, izin komersial dan pengakhiran; versi ini belum ditelaah penasihat hukum.
 
+- Portal pelayanan terbuka bagi penduduk maupun nonpenduduk; verifikasi identitas dilakukan operator desa dan tidak mensyaratkan status penduduk. Akun, Individu, status kependudukan dan kewenangan layanan dipisahkan. Pemohon dapat berbeda dari subjek surat; silsilah membantu verifikasi hubungan keluarga, tetapi bukan pemberian hak otomatis. Portal memfasilitasi login beberapa penyedia media sosial; satu akun WANUSADA dapat ditautkan ke beberapa penyedia secara aman. Rincian tercatat dalam bagian Portal Publik v0.15 pada rancangan awal.
+
 ## Usulan yang belum final
+- Hosting portal murah/gratis (Cloudflare Pages/Workers + Static Assets, D1, Turnstile dan opsi penyimpanan/cache); tetap terpisah dari internal dan menjaga deployment/migrasi alternatif. Kuota, syarat, biaya, regulasi pemerintah dan lokasi data belum diverifikasi untuk pilot. Usulan fitur aspirasi/usulan, pengaduan, buku tamu digital/QR, integrasi Facebook Page, permohonan surat online dan status; urutan implementasi belum ditetapkan. Provider login, pemulihan akun, model verifikasi operator, dasar perwakilan per layanan, penyimpanan data minimum, desain antrean offline, API dan kriteria penerimaan rinci perlu dipilih sebelum implementasi.
 - Tindak lanjut lisensi: telaah hukum Indonesia dan pencatatan lisensi bila relevan; verifikasi kepemilikan hak atas kontribusi, mekanisme izin komersial dan CLA terpisah jika diperlukan. Kasus managed hosting yang meragukan dapat dimintakan klarifikasi. Jangan menganggap kepemilikan kontribusi atau kewenangan komersial otomatis.
 - Model penggunaan/pemeliharaan/tanaman per bidang atau area, periode dan sumber, tampilan GIS, akses/import data resmi serta lingkup minimum pilot. Analitik pertanian luas tetap kandidat ekspansi.
 - Batas MVP/rilis fungsi pokok, alur kerja prioritas dan kriteria penerimaan belum dipilih. Backlog ekspansi tidak menetapkan urutan atau kewajiban implementasi.
