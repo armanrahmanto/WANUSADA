@@ -103,3 +103,7 @@ M0.4.6 disetujui: ActivityID, aktivitas temporal, persuratan, penomoran berbasis
 
 
 M0.4.7 disetujui; M0.4 struktur data konseptual selesai. Lanjut M0.5 integrasi SISKEUDES. Belum implementasi.
+
+
+## Status M0.5 — Ditunda (26 Desember 2026)
+Atas keputusan pengguna, penyesuaian SISKEUDES dan sistem keuangan ditunda sampai database aktual di laptop tersedia. Pertahankan rancangan sebelumnya; jangan mengasumsikan nama tabel, kolom, relasi atau query sumber. M0.5 belum selesai dan bukan dibatalkan. Lanjut M0.6 penetapan lingkup MVP modul non-keuangan; belum ada persetujuan implementasi.
