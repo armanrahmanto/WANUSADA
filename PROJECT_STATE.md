@@ -97,3 +97,6 @@ M0.4.4 disetujui: RBAC bercakupan, autentikasi lokal offline, delegasi temporal,
 
 
 M0.4.5 disetujui: pertanahan/aset, budidaya, satuan, peta multisumber historis, rekonsiliasi dan PostGIS saat modul pemetaan diimplementasikan. Lanjut M0.4.6 aktivitas, persuratan dan dokumen. Belum implementasi.
+
+
+M0.4.6 disetujui: ActivityID, aktivitas temporal, persuratan, penomoran berbasis regulasi berversi, snapshot, arsip fisik/digital, OCR dan Android offline. Lanjut M0.4.7 relasi antarmodul. Belum implementasi.
