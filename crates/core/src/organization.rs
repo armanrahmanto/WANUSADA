@@ -192,3 +192,58 @@ pub async fn terminate_assignment(
         .bind(id).bind(ends_on).bind(reference).bind(actor).fetch_one(pool).await?;
     Ok(())
 }
+
+#[derive(sqlx::FromRow)]
+pub struct OrganizationSummary {
+    pub id: Uuid,
+    pub parent_id: Option<Uuid>,
+    pub code: String,
+    pub name: String,
+    pub is_active: bool,
+}
+
+pub async fn list_organizations(
+    pool: &PgPool,
+    village_id: Uuid,
+    include_inactive: bool,
+) -> Result<Vec<OrganizationSummary>, sqlx::Error> {
+    sqlx::query_as("SELECT id,parent_id,code,name,is_active FROM organizations WHERE village_id=$1 AND ($2 OR is_active) ORDER BY code,id")
+        .bind(village_id).bind(include_inactive).fetch_all(pool).await
+}
+
+#[derive(sqlx::FromRow)]
+pub struct PositionSummary {
+    pub id: Uuid,
+    pub code: String,
+    pub name: String,
+    pub is_active: bool,
+}
+
+pub async fn list_positions(
+    pool: &PgPool,
+    organization_id: Uuid,
+    include_inactive: bool,
+) -> Result<Vec<PositionSummary>, sqlx::Error> {
+    sqlx::query_as("SELECT id,code,name,is_active FROM organization_positions WHERE organization_id=$1 AND ($2 OR is_active) ORDER BY code,id")
+        .bind(organization_id).bind(include_inactive).fetch_all(pool).await
+}
+
+#[derive(sqlx::FromRow)]
+pub struct AssignmentSummary {
+    pub id: Uuid,
+    pub holder_name: String,
+    pub starts_on: String,
+    pub ends_on: Option<String>,
+    pub appointment_reference: Option<String>,
+    pub termination_reference: Option<String>,
+}
+
+pub async fn list_assignments(
+    pool: &PgPool,
+    position_id: Uuid,
+    limit: i64,
+    offset: i64,
+) -> Result<Vec<AssignmentSummary>, sqlx::Error> {
+    sqlx::query_as("SELECT id,holder_name,starts_on::text AS starts_on,ends_on::text AS ends_on,appointment_reference,termination_reference FROM position_assignments WHERE position_id=$1 ORDER BY starts_on DESC,id DESC LIMIT $2 OFFSET $3")
+        .bind(position_id).bind(limit.clamp(1,100)).bind(offset.max(0)).fetch_all(pool).await
+}
