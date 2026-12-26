@@ -1,5 +1,6 @@
 mod config;
 mod db;
+mod ui;
 
 use axum::{extract::State, http::StatusCode, routing::get, Router};
 use sqlx::PgPool;
@@ -22,6 +23,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .await
         .map_err(|_| "Database migration failed")?;
     let app = Router::new()
+        .route("/", get(ui::home))
+        .route("/static/app.css", get(ui::css))
         .route("/health", get(|| async { "ok" }))
         .route("/ready", get(ready))
         .with_state(pool);
