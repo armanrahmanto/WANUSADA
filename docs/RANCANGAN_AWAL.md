@@ -1,6 +1,6 @@
-# Rancangan awal WANUSADA v0.15
+# Rancangan awal WANUSADA v0.16
 
-Tanggal: 21 Desember 2026  
+Tanggal: 26 Desember 2026  
 Status: draf konseptual untuk diskusi; Rust serta kompatibilitas Windows dan Linux telah ditetapkan, rincian teknologi lain belum final.
 
 ## 1. Tujuan, lingkup dan prinsip
@@ -376,3 +376,138 @@ Implikasi desain: sediakan mekanisme ekspor/backup data dan pemulihan/migrasi ya
 Ketentuan WCL v1.0 mengatur batas hosting/SaaS, jasa pengembangan pesanan, publikasi sebelum penggunaan operasional/distribusi pertama, distribusi kode inti, perlindungan data, kontribusi dan mekanisme izin. Telaah hukum Indonesia, pencatatan jika relevan, verifikasi hak dan perjanjian kontribusi terpisah untuk kewenangan komersial masih perlu dilakukan. Periksa lisensi dependensi Rust/aset sebelum implementasi.
 
 Dokumen ini merekam kebijakan dan desain; pemberian hak mengacu pada naskah LICENSE, bukan ringkasan ini.
+
+
+## Konsolidasi v0.16 — diskusi 25 Desember 2026
+
+Persyaratan fundamental: offline-standalone, server dan database operasional mandiri per desa, AI opsional, akses online opsional, Media Server independen secara logis dengan deployment bersama pada awalnya. Rincian berikut adalah rancangan/backlog, bukan persetujuan implementasi atau syarat seluruhnya untuk MVP. Jika terdapat perbedaan dengan usulan lama, keputusan pengguna yang lebih baru berlaku; pilihan teknologi kandidat tetap belum final.
+
+### Aktivitas, Android dan OCR — [Issue #1](https://github.com/armanrahmanto/WANUSADA/issues/1)
+
+#### Status
+Backlog pengembangan lanjutan; bukan prioritas implementasi fungsi pokok saat ini.
+
+#### Tujuan
+Sekali mencatat aktivitas, gunakan kembali data untuk administrasi, pelaporan kinerja dan pertanggungjawaban keuangan.
+
+#### Activity Management
+- ActivityID sebagai penghubung modular kegiatan, peserta, persuratan, aset, pertanahan, keuangan dan pelaporan.
+- Catat aktivitas rutin di dalam maupun luar desa, termasuk Musdes, penyuluhan, pelatihan, rapat koordinasi dan perjalanan dinas; kegiatan tanpa anggaran tetap dapat dicatat.
+- Relasi many-to-many aktivitas dengan rincian objek belanja dan transaksi SISKEUDES; rekomendasi pencocokan dan pemeriksaan kelengkapan, bukan persetujuan otomatis. Akomodasi belanja persiapan yang sah.
+
+#### Android offline-first
+- Antarmuka sederhana: aktivitas, kamera, catatan, dokumen dan perjalanan dinas.
+- Sinkronisasi otomatis saat masuk jaringan internal desa; dapat dilanjutkan, idempotent, konfirmasi integritas sebelum penghapusan lokal.
+- Peta aktivitas, pembangunan dan pergerakan kedinasan. GPS saat dokumentasi sebagai standar; pelacakan perjalanan aktif opsional, terbatas tugas kedinasan, dengan kontrol pengguna dan hak akses.
+
+#### Media Repository
+- Foto asli sebagai file di server, bukan BLOB; UUID, referensi path dan relasi aktivitas di database. Pertahankan EXIF, thumbnail terpisah, hash SHA-256, backup dan kontrol akses.
+- Metadata waktu pengambilan, waktu diterima server, koordinat, akurasi dan waktu GPS, petugas, perangkat, keterangan. GPS/waktu perangkat bukan bukti mutlak keaslian.
+
+#### Document Management dan OCR
+- Arsip surat masuk, undangan, kuitansi, nota, berita acara dan dokumen lain dari kamera, scanner atau file digital.
+- Pisahkan dokumen asli, raw OCR dan verified data; simpan riwayat koreksi, versi OCR dan provenance. Pemrosesan ulang tidak menimpa sumber.
+- Validasi format, aritmetika, konsistensi dengan database penduduk, perangkat, penyedia, regulasi dan SISKEUDES. Tandai hasil meragukan untuk verifikasi operator; AI tidak mengubah data sumber diam-diam.
+- Indeks teks penuh, pencarian isi dokumen, klasifikasi, agenda, disposisi dan draf surat tugas. OCR lokal (misalnya Tesseract) sebagai opsi awal, bukan keputusan teknologi final.
+
+#### Workflow Engine dan pelaporan
+- Template dan aturan modular sesuai jenis kegiatan; dokumentasi progres, pemeriksaan, serah terima, perjalanan dinas, realisasi fisik/keuangan dan SPJ.
+- Sistem deterministik menangani angka, rekonsiliasi, kelengkapan, penomoran dan template; AI membantu OCR, narasi, klasifikasi dan analisis anomali. Fungsi pokok tetap berjalan tanpa AI/cloud.
+- Hasil berupa draf yang diverifikasi pejabat berwenang. Hindari input berulang, dokumentasi ganda dan beban administrasi baru.
+- Materi pelatihan dan sosialisasi menjadi basis pengetahuan, dibedakan dari regulasi resmi.
+
+Implementasi bertahap setelah fungsi pokok berjalan; tidak mengubah arsitektur atau kode saat pencatatan backlog ini.
+
+### Roadmap lanjutan — [Issue #2](https://github.com/armanrahmanto/WANUSADA/issues/2)
+
+#### Konteks dan prioritas
+Hasil diskusi 25 Desember 2026. WANUSADA menjadi pusat informasi, administrasi, perencanaan, pengetahuan dan pendukung keputusan pemerintah desa. Ini backlog jangka panjang, bukan prasyarat rilis awal. Dahulukan fungsi pokok; hindari overengineering. Melengkapi #1 (dokumentasi kegiatan, Android dan OCR).
+
+#### 1. Dokumentasi kegiatan dan Android
+- Catat kegiatan beranggaran maupun tidak, di dalam/luar desa, peserta, waktu, lokasi, hasil dan tindak lanjut; hubungkan ActivityID dengan anggaran dan transaksi SISKEUDES secara many-to-many, termasuk pengeluaran persiapan yang sah.
+- Dokumentasi progres dan serah terima, materi rapat/pelatihan sebagai sumber pengetahuan (bukan otomatis regulasi), pemetaan kegiatan.
+- Android offline untuk foto, GPS, catatan, perjalanan dinas, pemindaian, survei harga, tenaga kerja dan volume. Sinkronisasi melalui LAN; idempotensi, verifikasi penerimaan, hash, metadata asli, hak akses; pelacakan perjalanan aktif opsional.
+- OCR lokal: simpan dokumen asli, hasil OCR, verifikasi dan riwayat koreksi; agenda, disposisi, pencarian dan tindak lanjut. Rincian awal tetap di #1.
+
+#### 2. Manajemen regulasi
+- Dokumen asli dan teks terstruktur BAB/bagian/pasal/ayat/huruf/lampiran; sumber resmi, yurisdiksi, tanggal penetapan/pengundangan/berlaku, perubahan, pencabutan, transisi.
+- Pertahankan sejarah dan pencarian berdasarkan tanggal berlaku; bedakan konsolidasi buatan sistem dari naskah resmi dan pedoman.
+- Workflow produk hukum desa: rancangan, pembahasan, evaluasi bila diperlukan, penetapan, pengundangan, publikasi, revisi dan register.
+- AI/RAG dengan rujukan pasal, tandai konflik/ambiguitas. Rule engine parametrik dengan sumber dan masa berlaku, hanya aktif setelah verifikasi manusia. Monitoring JDIH dan analisis dampak sebagai pengembangan lanjut.
+
+#### 3. Perencanaan strategis dan anggaran
+- RPJM Desa delapan tahun sebagai representasi visi/misi dan program multi-tahun; RKP Desa dan APBDes sebagai tahapan pelaksanaan. Model perencanaan independen dari format RPJM SISKEUDES; tidak mengubah database SISKEUDES.
+- SISKEUDES sumber utama anggaran/realisasi keuangan, direkonsiliasi dengan dokumen resmi. ID program strategis stabil, pemetaan kode tahunan many-to-many tanpa penghitungan ganda.
+- Bedakan target, estimasi, pagu indikatif, komitmen tahunan dan realisasi. Fasilitasi penundaan, percepatan, pemecahan kegiatan, perubahan volume/sumber dana, lintas pemerintahan, pembangunan di luar APBDes.
+- Rolling planning, proyeksi fiskal menurut pembatasan sumber dana, indikator input/output/outcome/impact dengan agregasi yang sesuai. Riwayat revisi; tidak otomatis mengubah rencana yang disahkan.
+
+#### 4. Referensi harga dan RAB
+- SSH kabupaten tahun berlaku; SSH sebelumnya hanya referensi sementara dengan status/tahun jelas dan penggunaan mengikuti aturan. Toko lokal, marketplace, distributor luar daerah, transaksi historis dan survei Android.
+- ID barang independen, spesifikasi/alias/unit yang konsisten, pemetaan akun tahunan; histori harga, tanggal, sumber, bukti, pajak, MOQ, ongkir, bongkar/lansir dan biaya sampai lokasi.
+- Snapshot harga RAB tidak berubah ketika referensi diperbarui. Estimasi ulang untuk rencana belum dilaksanakan.
+- Pemilihan tidak semata harga termurah: kualitas, ketersediaan, kemudahan pengadaan, waktu, garansi, layanan, administrasi, riwayat pemasok dan total biaya. Kriteria wajib tidak boleh dikompensasi skor; pembobotan opsional per kategori, alasan pilihan dan evaluasi hasil pengadaan.
+- API jika tersedia atau input manual; jangan bergantung pada scraping rapuh. AI membantu tanpa mengarang data.
+
+#### 5. Tenaga kerja dan ekonomi lokal
+- Database keahlian, pengalaman, peralatan, upah, produktivitas, ketersediaan dan riwayat pekerja lokal, terkait kependudukan dengan akses terbatas dan persetujuan yang sesuai.
+- Bandingkan metode lokal/eksternal/campuran menurut biaya, mutu, waktu dan manfaat ekonomi langsung; tetap mengikuti ketentuan pengadaan dan PKT. Manfaat lokal bukan otomatis pembenaran biaya tambahan.
+- Kalender musim pertanian, HOK, absensi, volume harian, foto, upah, rumah tangga penerima manfaat, bahan/peralatan lokal, distribusi manfaat. Jangan mengklaim multiplier tanpa data.
+
+#### 6. Pelaporan dan informasi eksekutif
+- Dashboard, materi Musdes, laporan tahunan dan akhir masa jabatan, evaluasi RPJM, fisik/keuangan, proyeksi fiskal dan dampak ekonomi lokal. Nomenklatur/format mengikuti regulasi.
+- Briefing Musdes: pendapatan belum diterima, belanja wajib, kegiatan tertunda, usulan, kalender musim, pilihan dan keputusan kembali ke perencanaan.
+- Template berversi dengan sumber dan masa berlaku, bukan hardcoded Rust. Data as-of, rekonsiliasi dan angka deterministik; AI untuk narasi, tren, anomali dan presentasi. Tandai data kurang; arsip laporan disahkan dengan snapshot, versi template, dasar hukum dan penandatangan.
+- Potensi keluaran DOCX/XLSX/PDF/PPTX/HTML. Pembuatan slide awalnya oleh AI eksternal; tidak perlu mesin slide sendiri.
+
+#### 7. AI opsional, API dan MCP
+- Database → core service Rust (query/agregasi/validasi/otorisasi) → REST API dan MCP tipis berbagi core → AI lokal/eksternal.
+- Domain tools, bukan SQL mentah/shell; ringkasan agregat sebagai default, detail sesuai hak akses. Paket briefing Musdes, laporan tahunan dan akhir jabatan untuk efisiensi token.
+- Modul AI Reporting & Presentation terpisah jika teknologi memungkinkan; dapat dinonaktifkan, tidak mengikat model/provider, keluaran editable, fungsi utama independen.
+- Tunnel MCP on-demand: operator menentukan cakupan/durasi, koneksi keluar terenkripsi, kredensial sementara, read-only default, audit, penghentian manual dan otomatis. Default mati. Penutupan tunnel tidak menarik kembali data yang sudah dikirim; minimisasi sebelum pengiriman. Teknologi tunnel belum dipilih.
+
+#### 8. Arsitektur federatif dan offline-standalone (persyaratan fundamental)
+- Setiap desa tetap memiliki server internal dan database operasional sendiri, termasuk ketika diterapkan satu kabupaten. Kabupaten sebagai layanan tambahan untuk koordinasi, agregasi laporan, monitoring, distribusi regulasi/SSH/template/pagu/pembaruan.
+- Pertukaran data sesuai kewenangan; tidak ada akses bebas ke database desa lain. UUID dan kode desa resmi, sinkronisasi inkremental, versi dan riwayat. Tidak perlu membangun federasi sekarang.
+- Server desa harus dapat digunakan permanen tanpa internet: administrasi, autentikasi lokal, dokumen, pelaporan deterministik, data lokal, backup, Android melalui LAN. Hindari CDN, login eksternal wajib, aktivasi online, font/peta/OCR cloud wajib.
+- Fungsi eksternal (SISKEUDES online, marketplace, AI eksternal, sinkronisasi kabupaten) hanya tersedia ketika koneksi memungkinkan; data terakhir diberi status/tanggal. Tidak menyamakan cache dengan data terkini.
+- Impor/ekspor paket file untuk lingkungan terisolasi (regulasi, SSH, template, pembaruan, data resmi dan laporan), manifest, versi, sumber, checksum dan tanda tangan digital sesuai kebutuhan.
+- Mode isolated, connected-on-demand, federated menggunakan aplikasi dan struktur database yang sama.
+- Kriteria penerimaan: putuskan internet server dan pastikan seluruh fungsi pokok tetap berjalan.
+
+#### 9. VPN dan pemisahan konektivitas
+- LAN untuk administrasi; VPN privat seperti NetBird untuk akses pengguna dari luar kantor; VPN tersegmentasi untuk pertukaran desa-kabupaten; tunnel MCP sementara untuk AI; gateway web publik terpisah.
+- Jangan mengembangkan protokol VPN sendiri. NetBird/WireGuard/Headscale/Tailscale atau VPN pemerintah sebagai opsi; tidak mengikat satu penyedia. Aplikasi tetap berjalan saat VPN gagal.
+- Kabupaten hanya mengakses API/data yang diizinkan, bukan seluruh database. Akses online bersifat opsional.
+
+#### Prinsip desain
+Local-first, offline-standalone, federated, modular, AI-optional, online-on-demand, single entry multiple outputs, data portability, human authority, historical integrity, technology independence.
+
+#### Urutan pengembangan
+Fungsi pokok terlebih dahulu; siapkan model data dan antarmuka yang tidak menghalangi ekspansi. Implementasikan modul lanjutan menurut kebutuhan nyata. Pilihan teknologi, detail skema dan tahapan implementasi ditentukan saat pengerjaan. Issue ini tidak mengubah kode atau menetapkan target rilis.
+
+### Media Server — [Issue #3](https://github.com/armanrahmanto/WANUSADA/issues/3)
+
+#### Keputusan desain (25 Desember 2026)
+Melengkapi #1 dan #2. WANUSADA Media Server merupakan komponen logis independen, dapat berjalan bersama Core dan database pada satu laptop bekas (target awal i7 generasi 3, RAM 8 GB, SSD 256 GB), lalu dipindahkan ke mesin lain melalui LAN tanpa internet dan tanpa perubahan referensi file. Gunakan API internal terautentikasi, Rust, filesystem biasa, identitas File UUID, Storage ID, path relatif, ukuran dan SHA-256. Core mengelola hubungan administratif; Media Server mengelola file. Tidak perlu distributed storage atau Kubernetes.
+
+#### Penyimpanan dan pemrosesan
+- Dukungan HDD lokal, eksternal dan direktori jaringan; beberapa volume dengan batas kapasitas, status aktif/baca saja/offline; file baru diarahkan ke volume tersedia, file lama tetap dapat diakses. Jangan diam-diam menulis ke disk sistem jika volume hilang.
+- Upload resumable/idempotent, verifikasi hash, metadata EXIF/GPS/waktu, thumbnail, deduplikasi aman, backup dan pemulihan konsisten dengan database Core. Migrasi media mempertahankan ID dan memverifikasi integritas sebelum menghapus salinan sumber.
+- Antrean pekerjaan persisten sederhana dengan batas CPU dan jadwal; pemrosesan berat tidak menghambat pelayanan. Kegagalan Media Server tidak harus menghentikan fungsi administrasi yang tidak membutuhkan file.
+
+#### Media Storage Policy
+Profil konfigurabel dan berversi: PHOTO_STANDARD (resolusi asli, kompresi adaptif WebP kualitas tinggi), PHOTO_EVIDENCE (asli), DOCUMENT_OCR (tetap berwarna), DOCUMENT_ORIGINAL, VIDEO_STANDARD, VIDEO_HIGH_DETAIL, AUDIO_MEETING. Video rutin H.265 720p/1080p dengan bitrate adaptif; FFmpeg sebagai kandidat, bukan kewajiban codec permanen. Thumbnail terpisah. Jangan mengubah bukti resmi yang memerlukan keaslian; simpan asli beserta hash, metadata dan hubungan dengan turunan.
+
+#### Foto surat berwarna: kompresi adaptif berbasis konten
+Keputusan pengguna: surat tetap berwarna; pengurangan data piksel pada area di luar tulisan yang tidak mengandung informasi, bukan konversi grayscale atau penurunan resolusi seragam. Kandidat Mixed Raster Content (MRC), segmentasi adaptif dan WebP lossless/near-lossless. Deteksi batas dokumen, koreksi perspektif dan pencahayaan, segmentasi tulisan/garis/stempel/tanda tangan/logo/foto/latar; pertahankan ketajaman tulisan dan warna penting, sederhanakan tekstur/noise latar yang aman. Watermark, tulisan pensil, anotasi samar, unsur pengaman, tabel dan tanda tangan tidak boleh hilang. Jika segmentasi tidak meyakinkan, gunakan kompresi konservatif atau simpan asli. Jangan merekonstruksi isi secara generatif. OpenCV, Sauvola (untuk deteksi saja), Tesseract OCR sebagai kandidat offline. PDF dengan lapisan teks OCR opsional; teks OCR mentah dan koreksi terverifikasi dibedakan.
+
+#### Validasi
+Bandingkan OCR sebelum/sesudah, keterbacaan visual, detail warna/stempel/tanda tangan, ukuran, CPU/waktu dan RAM pada sampel representatif surat desa. OCR bukan satu-satunya kriteria. Target eksploratif foto surat 150–500 KB, MRC sederhana 50–250 KB; bukan batas wajib atau hasil benchmark. Jangan menghapus sumber sebelum validasi dan kebijakan retensi mengizinkan. Sampel dokumen warga tidak dipublikasikan di repo publik.
+
+#### Tahapan
+1. API penyimpanan/pengambilan, metadata, hash, thumbnail, konfigurasi volume dan backup.
+2. Profil kompresi foto dan dokumen berwarna, OCR dan validasi.
+3. Video transcoding/streaming dan antrean terjadwal.
+4. Migrasi ke mesin terpisah dan ekspansi multidisk; multi-Media Server hanya jika diperlukan.
+
+Status: rancangan/backlog, belum implementasi. Detail codec, ambang kualitas dan benchmark ditetapkan setelah uji sampel. Pertahankan local-first, offline-standalone, modular secara logis dan fleksibel secara fisik.
