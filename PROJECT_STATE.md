@@ -113,3 +113,6 @@ M0.6 disetujui 26 Desember 2026. MVP M1–M4; M7 pemilihan dapat dipercepat sete
 
 
 M0.7 disetujui 26 Desember 2026. Rancangan konseptual selesai kecuali M0.5 yang ditunda. Berikutnya M1 fondasi; sebelum coding sesuaikan AGENTS.md dengan otorisasi implementasi eksplisit. Belum ada implementasi.
+
+## M1.1 — Fondasi awal (26 Desember 2026)
+Pemilik mengotorisasi M1; AGENTS diperbarui b5ce9e1. Workspace Cargo, crate wanusada-core, entry point versi dan .gitignore dibuat hingga 409b09b. Belum ada backend HTTP/database. Build belum dijalankan karena toolchain lokal tidak tersedia. Berikutnya verifikasi build native Linux/Windows dan lanjut konfigurasi backend. Effort Instant sampai izin eksplisit Medium; gunakan MCP Memory secara selektif. M0.5 tetap ditunda.
