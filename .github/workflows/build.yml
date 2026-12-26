@@ -17,4 +17,17 @@ jobs:
       - run: cargo +stable fmt --all -- --check
       - run: cargo +stable clippy --workspace --all-targets -- -D warnings
       - run: cargo +stable test --workspace
-      - run: cargo +stable run -p wanusada-core
+      - run: cargo +stable build --workspace
+      - name: HTTP smoke test
+        shell: pwsh
+        run: |
+          $exe = if ($IsWindows) { './target/debug/wanusada-core.exe' } else { './target/debug/wanusada-core' }
+          $p = Start-Process $exe -PassThru
+          try {
+            $ok = $false
+            for ($i = 0; $i -lt 20; $i++) {
+              try { if ((Invoke-RestMethod http://127.0.0.1:8080/health -TimeoutSec 2) -eq 'ok') { $ok = $true; break } } catch {}
+              Start-Sleep -Milliseconds 500
+            }
+            if (-not $ok) { throw 'Health endpoint failed' }
+          } finally { Stop-Process -Id $p.Id -ErrorAction SilentlyContinue }
