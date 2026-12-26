@@ -3,7 +3,7 @@
 ## Sebelum bekerja
 1. Baca README.md, PROJECT_STATE.md, serta docs/RANCANGAN_AWAL.md. Periksa kondisi aktual repo dan perubahan terbaru.
 2. Bedakan keputusan pengguna, usulan, dan hal yang belum diverifikasi. Bila tidak jelas, minta keputusan; jangan menetapkan arsitektur berdasarkan asumsi.
-3. Saat ini hanya dokumentasi konseptual yang diizinkan. Jangan memulai implementasi atau ekspansi tanpa instruksi lanjutan dari pemilik proyek.
+3. Pemilik proyek mengotorisasi implementasi M1 pada 26 Desember 2026. Kerjakan fondasi sesuai M0.6–M0.7 secara bertahap; M0.5 (SISKEUDES dan keuangan) tetap ditunda. Tahap di luar M1 memerlukan instruksi lanjutan.
 
 ## Konsistensi
 - Kerjakan satu unit kecil dengan sasaran dan kriteria penerimaan yang jelas. Pertahankan bagian yang sudah benar.
