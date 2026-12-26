@@ -1,8 +1,8 @@
 mod config;
 mod db;
-mod ui;
 pub mod identity;
 pub mod territory;
+mod ui;
 
 use axum::{extract::State, http::StatusCode, routing::get, Router};
 use sqlx::PgPool;
