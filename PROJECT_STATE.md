@@ -107,3 +107,6 @@ M0.4.7 disetujui; M0.4 struktur data konseptual selesai. Lanjut M0.5 integrasi S
 
 ## Status M0.5 — Ditunda (26 Desember 2026)
 Atas keputusan pengguna, penyesuaian SISKEUDES dan sistem keuangan ditunda sampai database aktual di laptop tersedia. Pertahankan rancangan sebelumnya; jangan mengasumsikan nama tabel, kolom, relasi atau query sumber. M0.5 belum selesai dan bukan dibatalkan. Lanjut M0.6 penetapan lingkup MVP modul non-keuangan; belum ada persetujuan implementasi.
+
+
+M0.6 disetujui 26 Desember 2026. MVP M1–M4; M7 pemilihan dapat dipercepat setelah M2 untuk Pilkades, sesuai dependensi aktual. M0.5 tetap ditunda. Lanjut M0.7 finalisasi konseptual; implementasi belum disetujui.
