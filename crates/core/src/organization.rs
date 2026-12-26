@@ -85,3 +85,48 @@ pub async fn update_position(
         .bind(id).bind(code).bind(name).bind(actor).fetch_one(pool).await?;
     Ok(())
 }
+
+pub async fn deactivate_organization(
+    pool: &PgPool,
+    village_id: Uuid,
+    id: Uuid,
+    actor: Option<Uuid>,
+) -> Result<(), sqlx::Error> {
+    let mut tx = pool.begin().await?;
+    sqlx::query("SELECT id FROM village_profile WHERE id=$1 FOR UPDATE")
+        .bind(village_id)
+        .fetch_one(&mut *tx)
+        .await?;
+    sqlx::query("SELECT id FROM organizations WHERE id=$1 AND village_id=$2 AND is_active FOR UPDATE")
+        .bind(id).bind(village_id).fetch_one(&mut *tx).await?;
+    let occupied: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM organizations WHERE parent_id=$1 AND is_active) OR EXISTS(SELECT 1 FROM organization_positions WHERE organization_id=$1 AND is_active)")
+        .bind(id).fetch_one(&mut *tx).await?;
+    if occupied {
+        return Err(sqlx::Error::Protocol("Active organization dependents".into()));
+    }
+    sqlx::query("UPDATE organizations SET is_active=false,updated_at=now(),updated_by=$2 WHERE id=$1")
+        .bind(id).bind(actor).execute(&mut *tx).await?;
+    tx.commit().await?;
+    Ok(())
+}
+
+pub async fn deactivate_position(
+    pool: &PgPool,
+    id: Uuid,
+    actor: Option<Uuid>,
+) -> Result<(), sqlx::Error> {
+    let mut tx = pool.begin().await?;
+    sqlx::query("SELECT id FROM organization_positions WHERE id=$1 AND is_active FOR UPDATE")
+        .bind(id)
+        .fetch_one(&mut *tx)
+        .await?;
+    let occupied: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM position_assignments WHERE position_id=$1 AND (ends_on IS NULL OR ends_on >= CURRENT_DATE))")
+        .bind(id).fetch_one(&mut *tx).await?;
+    if occupied {
+        return Err(sqlx::Error::Protocol("Active or future assignments exist".into()));
+    }
+    sqlx::query("UPDATE organization_positions SET is_active=false,updated_at=now(),updated_by=$2 WHERE id=$1")
+        .bind(id).bind(actor).execute(&mut *tx).await?;
+    tx.commit().await?;
+    Ok(())
+}
