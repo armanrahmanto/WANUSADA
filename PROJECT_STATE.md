@@ -94,3 +94,6 @@ M0.4.3 disetujui: wilayah hierarkis, organisasi generik, jabatan/keanggotaan tem
 
 
 M0.4.4 disetujui: RBAC bercakupan, autentikasi lokal offline, delegasi temporal, audit selektif, cache izin lokal dan pemulihan administrator lokal. Lanjut M0.4.5 pertanahan dan aset. Belum implementasi.
+
+
+M0.4.5 disetujui: pertanahan/aset, budidaya, satuan, peta multisumber historis, rekonsiliasi dan PostGIS saat modul pemetaan diimplementasikan. Lanjut M0.4.6 aktivitas, persuratan dan dokumen. Belum implementasi.
