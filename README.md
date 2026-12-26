@@ -19,7 +19,7 @@ Sistem dirancang agar dapat digunakan berbagai desa, dengan Desa Kebondalem, Kec
 - Sistem internal Pemerintah Desa, dengan akses sesuai kewenangan.
 - Website publik terpisah, dikendalikan dari sistem internal; dirancang untuk publikasi, partisipasi masyarakat, buku tamu, integrasi media sosial dan permohonan surat online. Akun portal terbuka bagi penduduk maupun nonpenduduk melalui verifikasi operator dan login multi-provider; pelayanan dapat diajukan oleh keluarga/perwakilan sesuai kewenangan dengan dukungan silsilah. Hosting gratis/ekonomis seperti Cloudflare merupakan kandidat, belum keputusan deployment.
 - Integrasi data keuangan SISKEUDES melalui koneksi yang sah dan terbatas, berpatokan pada versi aktual saat pengembangan dengan adaptasi lintas versi serta riwayat APBDes multi-tahun/revisi.
-- Arsitektur modular, dengan dukungan operasi internal pada saat internet terputus.
+- Arsitektur Modular Monolith Rust: satu Core dan database operasional per desa, modul internal tanpa microservices, Media Server dan portal publik independen; operasi internal tetap berjalan tanpa internet.
 - Backend dan komponen inti menggunakan Rust, dengan dukungan deployment native pada Windows dan Linux. Antarmuka web dapat diakses melalui browser.
 - Registrasi individu, termasuk sejarah kematian, alias, silsilah dan kerabat di luar desa, dengan sumber informasi dan dukungan administrasi waris.
 - Metadata pencipta/perubahan dan audit lintas modul, dengan identitas pengguna historis yang dipertahankan meskipun akun dinonaktifkan.
