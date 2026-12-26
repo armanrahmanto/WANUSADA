@@ -520,3 +520,7 @@ Pemilik proyek menyetujui Modular Monolith dengan layanan pendukung independen. 
 Deployment awal: Core, database dan Media Server pada satu laptop i7 generasi 3, RAM 8 GB, SSD 256 GB sebagai target yang belum diuji. Bila diperlukan, pindahkan Media Server beserta volume HDD ke mesin kedua, kemudian database ke mesin tersendiri tanpa mengubah logika domain. Tidak perlu Kubernetes, Redis, broker pesan eksternal atau distributed database pada tahap awal. Antrean persisten sederhana dapat digunakan bila diperlukan. Pemisahan proses tidak berarti seluruh modul harus menjadi microservices. Pertahankan batas internal/publik, backup dan audit yang telah disepakati.
 
 Keputusan ini memperjelas topologi konseptual sebelumnya, bukan persetujuan implementasi. M0.3 membahas teknologi dan database.
+
+
+## M0.3 — Keputusan database (26 Desember 2026)
+Pemilik proyek menetapkan PostgreSQL sebagai database utama operasional WANUSADA, satu database mandiri per desa, mendukung operasi offline. Keputusan ini menggantikan status kandidat PostgreSQL pada bagian sebelumnya. PostGIS untuk GIS tetap kandidat penambahan saat diperlukan; SQL Server SISKEUDES tetap sumber resmi dengan adapter baca sesuai izin. Framework, driver, versi PostgreSQL, konfigurasi dan teknologi lain belum ditetapkan. M0.3 masih berlangsung; belum ada implementasi.
