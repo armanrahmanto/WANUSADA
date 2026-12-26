@@ -110,3 +110,6 @@ Atas keputusan pengguna, penyesuaian SISKEUDES dan sistem keuangan ditunda sampa
 
 
 M0.6 disetujui 26 Desember 2026. MVP M1–M4; M7 pemilihan dapat dipercepat setelah M2 untuk Pilkades, sesuai dependensi aktual. M0.5 tetap ditunda. Lanjut M0.7 finalisasi konseptual; implementasi belum disetujui.
+
+
+M0.7 disetujui 26 Desember 2026. Rancangan konseptual selesai kecuali M0.5 yang ditunda. Berikutnya M1 fondasi; sebelum coding sesuaikan AGENTS.md dengan otorisasi implementasi eksplisit. Belum ada implementasi.
