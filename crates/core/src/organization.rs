@@ -154,3 +154,41 @@ pub async fn deactivate_position(
     tx.commit().await?;
     Ok(())
 }
+
+pub struct AssignmentInput<'a> {
+    pub position_id: Uuid,
+    pub holder_name: &'a str,
+    pub starts_on: &'a str,
+    pub ends_on: Option<&'a str>,
+    pub appointment_reference: Option<&'a str>,
+}
+
+pub async fn appoint(
+    pool: &PgPool,
+    input: AssignmentInput<'_>,
+    actor: Option<Uuid>,
+) -> Result<Uuid, sqlx::Error> {
+    let mut tx = pool.begin().await?;
+    sqlx::query("SELECT id FROM organization_positions WHERE id=$1 AND is_active FOR UPDATE")
+        .bind(input.position_id)
+        .fetch_one(&mut *tx)
+        .await?;
+    let id = new_id();
+    sqlx::query("INSERT INTO position_assignments (id,position_id,holder_name,starts_on,ends_on,appointment_reference,created_by,updated_by) VALUES ($1,$2,$3,$4::text::date,$5::text::date,$6,$7,$7)")
+        .bind(id).bind(input.position_id).bind(input.holder_name).bind(input.starts_on).bind(input.ends_on).bind(input.appointment_reference).bind(actor)
+        .execute(&mut *tx).await?;
+    tx.commit().await?;
+    Ok(id)
+}
+
+pub async fn terminate_assignment(
+    pool: &PgPool,
+    id: Uuid,
+    ends_on: &str,
+    reference: Option<&str>,
+    actor: Option<Uuid>,
+) -> Result<(), sqlx::Error> {
+    sqlx::query("UPDATE position_assignments SET ends_on=$2::text::date,termination_reference=$3,updated_at=now(),updated_by=$4 WHERE id=$1 AND termination_reference IS NULL AND (ends_on IS NULL OR ends_on >= $2::text::date) RETURNING id")
+        .bind(id).bind(ends_on).bind(reference).bind(actor).fetch_one(pool).await?;
+    Ok(())
+}
