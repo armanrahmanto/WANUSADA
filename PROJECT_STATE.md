@@ -1,6 +1,6 @@
 # Status proyek WANUSADA
 
-Checkpoint: 26 Desember 2026 — rancangan awal v0.16, konsolidasi M0.1.
+Checkpoint: 26 Desember 2026 — rancangan awal v0.16, konsolidasi M0.1 dan penetapan M0.2.
 
 ## Disepakati dalam diskusi
 - Nama WANUSADA: Wahana Administrasi Nusantara — Sistem Administrasi dan Data. Filosofi desa, kelapa dan lidi yang disatukan.
@@ -56,4 +56,11 @@ Diskusikan kebutuhan fungsional dan prioritas tiap modul, alur kerja perangkat d
 - Persyaratan fundamental: offline-standalone, server/database mandiri per desa, AI dan akses online opsional; federasi tidak perlu dibangun sekarang.
 - Media Server independen secara logis, awalnya satu laptop bersama Core/database; file UUID stabil, filesystem, volume bertahap, kompresi dokumen tetap berwarna dan menjaga bukti asli.
 - ActivityID, Android offline, OCR, perencanaan, regulasi, pelaporan dan MCP merupakan cakupan lanjutan; detail teknologi dan MVP belum final.
-- Titik lanjut: M0.2, pembahasan arsitektur dan pemisahan komponen. Belum ada implementasi.
+- Titik lanjut: M0.3, pemilihan teknologi dan database. Belum ada implementasi.
+
+
+## M0.2 — Disepakati
+- Modular Monolith Rust, satu Core dan satu database operasional per desa; modul internal memanggil fungsi Rust langsung.
+- Media Server dan portal publik independen; adapter SISKEUDES internal, Android client offline, MCP opsional. Portal memiliki database terpisah.
+- Deployment satu laptop dahulu, Media Server/database dapat dipindah bertahap. Kapasitas belum diuji. Tidak perlu Kubernetes, Redis, broker eksternal atau distributed database pada awalnya.
+- Framework, database dan detail implementasi belum final. Titik lanjut M0.3.
