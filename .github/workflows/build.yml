@@ -18,7 +18,16 @@ jobs:
       - run: cargo +stable clippy --workspace --all-targets -- -D warnings
       - run: cargo +stable test --workspace
       - run: cargo +stable build --workspace
+      - name: Start PostgreSQL
+        if: runner.os == 'Linux'
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres psql -c "CREATE USER wanusada WITH PASSWORD 'ci_only';"
+          sudo -u postgres createdb -O wanusada wanusada
       - name: HTTP smoke test
+        if: runner.os == 'Linux'
+        env:
+          DATABASE_URL: postgres://wanusada:ci_only@127.0.0.1:5432/wanusada
         shell: pwsh
         run: |
           $exe = if ($IsWindows) { './target/debug/wanusada-core.exe' } else { './target/debug/wanusada-core' }
@@ -30,4 +39,5 @@ jobs:
               Start-Sleep -Milliseconds 500
             }
             if (-not $ok) { throw 'Health endpoint failed' }
+            if ((Invoke-WebRequest http://127.0.0.1:8080/ready -TimeoutSec 5).StatusCode -ne 200) { throw 'Database readiness failed' }
           } finally { Stop-Process -Id $p.Id -ErrorAction SilentlyContinue }
