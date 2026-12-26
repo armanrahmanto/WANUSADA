@@ -91,3 +91,6 @@ M0.4.2: keputusan konseptual individu, alamat KTP/KK vs aktual dan histori, jam 
 
 
 M0.4.3 disetujui: wilayah hierarkis, organisasi generik, jabatan/keanggotaan temporal, ringkasan terkendali dan validasi rangkap jabatan berbasis regulasi. Lanjut M0.4.4 pengguna, kewenangan dan audit. Belum implementasi.
+
+
+M0.4.4 disetujui: RBAC bercakupan, autentikasi lokal offline, delegasi temporal, audit selektif, cache izin lokal dan pemulihan administrator lokal. Lanjut M0.4.5 pertanahan dan aset. Belum implementasi.
