@@ -100,3 +100,6 @@ M0.4.5 disetujui: pertanahan/aset, budidaya, satuan, peta multisumber historis, 
 
 
 M0.4.6 disetujui: ActivityID, aktivitas temporal, persuratan, penomoran berbasis regulasi berversi, snapshot, arsip fisik/digital, OCR dan Android offline. Lanjut M0.4.7 relasi antarmodul. Belum implementasi.
+
+
+M0.4.7 disetujui; M0.4 struktur data konseptual selesai. Lanjut M0.5 integrasi SISKEUDES. Belum implementasi.
