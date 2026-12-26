@@ -511,3 +511,12 @@ Bandingkan OCR sebelum/sesudah, keterbacaan visual, detail warna/stempel/tanda t
 4. Migrasi ke mesin terpisah dan ekspansi multidisk; multi-Media Server hanya jika diperlukan.
 
 Status: rancangan/backlog, belum implementasi. Detail codec, ambang kualitas dan benchmark ditetapkan setelah uji sampel. Pertahankan local-first, offline-standalone, modular secara logis dan fleksibel secara fisik.
+
+
+## M0.2 — Arsitektur ditetapkan (26 Desember 2026)
+
+Pemilik proyek menyetujui Modular Monolith dengan layanan pendukung independen. Core Rust adalah satu aplikasi dengan modul domain internal yang berkomunikasi melalui fungsi/antarmuka Rust, bukan HTTP antarmodul. Satu database operasional per desa; mesin database dan framework belum dipilih. Adapter SISKEUDES berada di Core. Media Server dan portal publik merupakan aplikasi independen; portal memiliki database publik terpisah. Android adalah client offline dengan sinkronisasi API. MCP merupakan adapter AI opsional yang menggunakan layanan domain dan otorisasi Core; tidak memberikan akses SQL mentah. REST API untuk client Android; HTTP/HTTPS untuk browser; API internal terautentikasi untuk Media Server; sinkronisasi API untuk portal. LAN tetap berfungsi tanpa internet; VPN opsional.
+
+Deployment awal: Core, database dan Media Server pada satu laptop i7 generasi 3, RAM 8 GB, SSD 256 GB sebagai target yang belum diuji. Bila diperlukan, pindahkan Media Server beserta volume HDD ke mesin kedua, kemudian database ke mesin tersendiri tanpa mengubah logika domain. Tidak perlu Kubernetes, Redis, broker pesan eksternal atau distributed database pada tahap awal. Antrean persisten sederhana dapat digunakan bila diperlukan. Pemisahan proses tidak berarti seluruh modul harus menjadi microservices. Pertahankan batas internal/publik, backup dan audit yang telah disepakati.
+
+Keputusan ini memperjelas topologi konseptual sebelumnya, bukan persetujuan implementasi. M0.3 membahas teknologi dan database.
