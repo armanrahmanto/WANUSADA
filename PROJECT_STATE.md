@@ -85,3 +85,6 @@ Pemilik proyek menyetujui Axum, Tokio, SQLx untuk PostgreSQL (SQL langsung, tanp
 - Satu database operasional, schema domain core, population, land, finance, planning, activity, document, asset, legal, integration, audit, media (referensi administratif file; Media Server tetap mengelola file). Buat sesuai kebutuhan, bukan semua sekaligus. JOIN/FK/transaksi lintas schema diperbolehkan.
 - Metadata created_at/by, updated_at/by pada record bisnis/master yang berubah; audit tindakan penting, akun nonaktif tetap tersimpan, snapshot dokumen terbit, kebijakan penghapusan per domain. Pertahankan sumber dan histori.
 - M0.4.1 selesai secara konseptual; belum ada DDL, kode atau pengujian. Titik lanjut M0.4.2 individu, kependudukan dan silsilah.
+
+
+M0.4.2: keputusan konseptual individu, alamat KTP/KK vs aktual dan histori, jam lahir, silsilah, redundansi terkendali lintas domain, pemilihan berbasis aturan/snapshot, profil opsional pendidikan/pekerjaan/skill/disabilitas dicatat dalam RANCANGAN_AWAL. Tidak ada implementasi. Lanjut M0.4.3 wilayah, organisasi dan jabatan.
