@@ -64,3 +64,7 @@ Diskusikan kebutuhan fungsional dan prioritas tiap modul, alur kerja perangkat d
 - Media Server dan portal publik independen; adapter SISKEUDES internal, Android client offline, MCP opsional. Portal memiliki database terpisah.
 - Deployment satu laptop dahulu, Media Server/database dapat dipindah bertahap. Kapasitas belum diuji. Tidak perlu Kubernetes, Redis, broker eksternal atau distributed database pada awalnya.
 - Framework, database dan detail implementasi belum final. Titik lanjut M0.3.
+
+
+## M0.3 — Keputusan database (26 Desember 2026)
+Pemilik proyek menetapkan PostgreSQL sebagai database utama operasional WANUSADA, satu database mandiri per desa, mendukung operasi offline. Keputusan ini menggantikan status kandidat PostgreSQL pada bagian sebelumnya. PostGIS untuk GIS tetap kandidat penambahan saat diperlukan; SQL Server SISKEUDES tetap sumber resmi dengan adapter baca sesuai izin. Framework, driver, versi PostgreSQL, konfigurasi dan teknologi lain belum ditetapkan. M0.3 masih berlangsung; belum ada implementasi.
