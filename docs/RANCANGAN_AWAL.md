@@ -578,3 +578,7 @@ Identitas bisnis UUIDv7; setiap domain memiliki sumber kebenaran tunggal (popula
 
 ## Status M0.5 — Ditunda (26 Desember 2026)
 Atas keputusan pengguna, penyesuaian SISKEUDES dan sistem keuangan ditunda sampai database aktual di laptop tersedia. Pertahankan rancangan sebelumnya; jangan mengasumsikan nama tabel, kolom, relasi atau query sumber. M0.5 belum selesai dan bukan dibatalkan. Lanjut M0.6 penetapan lingkup MVP modul non-keuangan; belum ada persetujuan implementasi.
+
+
+## M0.6 — Lingkup MVP (disetujui 26 Desember 2026)
+Roadmap: M1 fondasi (PostgreSQL/Rust/frontend/konfigurasi/wilayah/organisasi/akun/izin/audit/backup); M2 kependudukan (individu/keluarga/alamat/domisili/silsilah/riwayat/pendidikan/pekerjaan/skill); M3 Media Server; M4 regulasi/persuratan/arsip/OCR; M5 aktivitas; M6 pertanahan/aset; M7 pemilihan; M8 perencanaan; M9 Android/portal; M10 AI/MCP. MVP operasional pertama M1–M4: Windows/Linux, LAN/offline, backup/restore, impor Excel/CSV, pencarian dan riwayat penduduk, media dasar, regulasi, surat/penomoran/arsip/OCR dasar. M7 dapat dipercepat setelah M2 untuk kebutuhan Pilkades 22 Februari 2027, dengan dependensi aktual dipenuhi; bukan jaminan tenggat. M0.5 SISKEUDES/keuangan ditunda, tidak masuk urutan tetap. Modul selesai langsung bermanfaat, buat tabel/folder saat diperlukan, dummy bukan produksi, migration menjaga data, pengujian terfokus, hindari overengineering, checkpoint GitHub. Target laptop i7 gen3 RAM 8 GB SSD 256 GB, LAN/offline, Media Server awal satu mesin; belum benchmark. Lanjut M0.7; belum implementasi.
