@@ -100,3 +100,44 @@ pub async fn deactivate_unit(
     tx.commit().await?;
     Ok(())
 }
+
+pub async fn update_village(
+    pool: &PgPool,
+    id: Uuid,
+    input: VillageInput<'_>,
+    actor: Option<Uuid>,
+) -> Result<(), sqlx::Error> {
+    sqlx::query("UPDATE village_profile SET official_code=$1,name=$2,district_name=$3,regency_name=$4,province_name=$5,updated_at=now(),updated_by=$6 WHERE id=$7 RETURNING id")
+        .bind(input.official_code).bind(input.name).bind(input.district)
+        .bind(input.regency).bind(input.province).bind(actor).bind(id)
+        .fetch_one(pool).await?;
+    Ok(())
+}
+
+#[derive(sqlx::FromRow)]
+pub struct UnitSummary {
+    pub id: Uuid,
+    pub parent_id: Option<Uuid>,
+    pub type_code: String,
+    pub code: String,
+    pub name: String,
+    pub is_active: bool,
+}
+
+pub async fn list_units(
+    pool: &PgPool,
+    village_id: Uuid,
+    include_inactive: bool,
+) -> Result<Vec<UnitSummary>, sqlx::Error> {
+    sqlx::query_as("SELECT id,parent_id,type_code,code,name,is_active FROM territorial_units WHERE village_id=$1 AND ($2 OR is_active) ORDER BY type_code,code,id")
+        .bind(village_id).bind(include_inactive).fetch_all(pool).await
+}
+
+pub async fn get_history(
+    pool: &PgPool,
+    unit_id: Uuid,
+    limit: i64,
+) -> Result<Vec<String>, sqlx::Error> {
+    sqlx::query_scalar("SELECT snapshot::text FROM territorial_unit_history WHERE unit_id=$1 ORDER BY recorded_at DESC,id DESC LIMIT $2")
+        .bind(unit_id).bind(limit.clamp(1,100)).fetch_all(pool).await
+}
