@@ -46,3 +46,42 @@ pub async fn create_position(
     tx.commit().await?;
     Ok(id)
 }
+
+pub async fn update_organization(
+    pool: &PgPool,
+    id: Uuid,
+    input: OrganizationInput<'_>,
+    actor: Option<Uuid>,
+) -> Result<(), sqlx::Error> {
+    let mut tx = pool.begin().await?;
+    sqlx::query("SELECT id FROM village_profile WHERE id=$1 FOR UPDATE")
+        .bind(input.village_id)
+        .fetch_one(&mut *tx)
+        .await?;
+    if let Some(parent) = input.parent_id {
+        sqlx::query("SELECT id FROM organizations WHERE id=$1 AND village_id=$2 AND is_active FOR UPDATE")
+            .bind(parent).bind(input.village_id).fetch_one(&mut *tx).await?;
+        let cycle: bool = sqlx::query_scalar("WITH RECURSIVE ancestors AS (SELECT id,parent_id FROM organizations WHERE id=$1 UNION SELECT o.id,o.parent_id FROM organizations o JOIN ancestors a ON o.id=a.parent_id) SELECT EXISTS(SELECT 1 FROM ancestors WHERE id=$2)")
+            .bind(parent).bind(id).fetch_one(&mut *tx).await?;
+        if cycle {
+            return Err(sqlx::Error::Protocol("Organization hierarchy cycle".into()));
+        }
+    }
+    sqlx::query("UPDATE organizations SET parent_id=$3,code=$4,name=$5,updated_at=now(),updated_by=$6 WHERE id=$1 AND village_id=$2 AND is_active RETURNING id")
+        .bind(id).bind(input.village_id).bind(input.parent_id).bind(input.code).bind(input.name).bind(actor)
+        .fetch_one(&mut *tx).await?;
+    tx.commit().await?;
+    Ok(())
+}
+
+pub async fn update_position(
+    pool: &PgPool,
+    id: Uuid,
+    code: &str,
+    name: &str,
+    actor: Option<Uuid>,
+) -> Result<(), sqlx::Error> {
+    sqlx::query("UPDATE organization_positions SET code=$2,name=$3,updated_at=now(),updated_by=$4 WHERE id=$1 AND is_active RETURNING id")
+        .bind(id).bind(code).bind(name).bind(actor).fetch_one(pool).await?;
+    Ok(())
+}
