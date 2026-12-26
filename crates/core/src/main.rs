@@ -1,6 +1,7 @@
 mod config;
 mod db;
 pub mod identity;
+pub mod organization;
 pub mod territory;
 mod ui;
 
