@@ -88,3 +88,6 @@ Pemilik proyek menyetujui Axum, Tokio, SQLx untuk PostgreSQL (SQL langsung, tanp
 
 
 M0.4.2: keputusan konseptual individu, alamat KTP/KK vs aktual dan histori, jam lahir, silsilah, redundansi terkendali lintas domain, pemilihan berbasis aturan/snapshot, profil opsional pendidikan/pekerjaan/skill/disabilitas dicatat dalam RANCANGAN_AWAL. Tidak ada implementasi. Lanjut M0.4.3 wilayah, organisasi dan jabatan.
+
+
+M0.4.3 disetujui: wilayah hierarkis, organisasi generik, jabatan/keanggotaan temporal, ringkasan terkendali dan validasi rangkap jabatan berbasis regulasi. Lanjut M0.4.4 pengguna, kewenangan dan audit. Belum implementasi.
