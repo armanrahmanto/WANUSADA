@@ -27,9 +27,11 @@ Sistem dirancang agar dapat digunakan berbagai desa, dengan Desa Kebondalem, Kec
 - Pertanahan menghubungkan catatan resmi bidang dengan informasi lapangan, penggunaan, tanaman dan penanggung jawab pemeliharaan beserta riwayat dan sumber.
 - Ruang ekspansi untuk SISKEUDES Link dan integrasi perbankan; tidak termasuk implementasi tahap awal.
 
+- Media Server independen secara logis, dapat berjalan bersama Core pada satu laptop dan dipindahkan kemudian; Android offline, OCR, dokumentasi aktivitas dan federasi merupakan pengembangan bertahap. AI dan koneksi internet tidak menjadi prasyarat fungsi pokok.
+
 ## Dokumentasi
 
-- [Rancangan awal v0.15](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
+- [Rancangan awal v0.16](docs/RANCANGAN_AWAL.md): arsitektur, modul, alur data, integrasi, keamanan dan rencana pekerjaan.
 - [Status proyek](PROJECT_STATE.md): keputusan yang sudah disepakati, hal yang masih diusulkan, dan checkpoint.
 - [Pedoman pengembangan](AGENTS.md): batas kewenangan, konsistensi pekerjaan, dan keamanan repo publik.
 
