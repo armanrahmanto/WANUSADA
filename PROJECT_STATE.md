@@ -1,6 +1,6 @@
 # Status proyek WANUSADA
 
-Checkpoint: 26 Desember 2026 — rancangan awal v0.16, konsolidasi M0.1 dan penetapan M0.2.
+Checkpoint: 27 Desember 2026 — M1.5 aktif; lihat status aktual terakhir di akhir dokumen. Bagian sebelumnya merupakan riwayat keputusan.
 
 ## Disepakati dalam diskusi
 - Nama WANUSADA: Wahana Administrasi Nusantara — Sistem Administrasi dan Data. Filosofi desa, kelapa dan lidi yang disatukan.
@@ -41,7 +41,7 @@ Checkpoint: 26 Desember 2026 — rancangan awal v0.16, konsolidasi M0.1 dan pene
 - Lingkup rinci setiap modul, alur kerja jabatan, skema data, diagram final, prioritas iterasi, akses read-only produksi, jadwal sinkronisasi, kriteria penerimaan dan identitas visual.
 - Batas pengamanan awal: akses produksi hanya baca dengan izin resmi; konektor menggunakan lingkungan percobaan sampai pemetaan dan pengujian selesai. Tidak ada akses atau transaksi perbankan dalam tahap awal.
 
-## Kondisi aktual
+## Kondisi historis sebelum M1
 - Belum ada kode, schema/migration, deployment, pengujian aplikasi atau connector yang telah diimplementasikan.
 - Belum ada hasil audit SQL Server, bukti akses produksi, atau spesifikasi resmi API pembayaran.
 - Rancangan konseptual: [docs/RANCANGAN_AWAL.md](docs/RANCANGAN_AWAL.md).
@@ -116,3 +116,9 @@ M0.7 disetujui 26 Desember 2026. Rancangan konseptual selesai kecuali M0.5 yang 
 
 ## M1.1 — Fondasi awal (26 Desember 2026)
 Pemilik mengotorisasi M1; AGENTS diperbarui b5ce9e1. Workspace Cargo, crate wanusada-core, entry point versi dan .gitignore dibuat hingga 409b09b. Belum ada backend HTTP/database. Build belum dijalankan karena toolchain lokal tidak tersedia. Berikutnya verifikasi build native Linux/Windows dan lanjut konfigurasi backend. Effort Instant sampai izin eksplisit Medium; gunakan MCP Memory secara selektif. M0.5 tetap ditunda.
+
+## M1.5 — Rekonsiliasi 27 Desember 2026
+- Baseline kode 751567491da29a8fb5821049833b1c6acbc1b0e2 (26 Desember); Native build #38 success, run 51921876207. Runtime PostgreSQL belum diverifikasi dalam rekonsiliasi ini.
+- Migration 0006: periode organisasi, alokasi keterwakilan, keanggotaan dan relasi jabatan. Migration 0007: validasi periode keanggotaan terhadap periode organisasi serta jabatan terhadap keanggotaan.
+- Temuan terbuka: perubahan periode induk atau persyaratan jabatan dapat membuat relasi anak yang sudah ada tidak konsisten; validasi 0007 hanya berjalan pada perubahan record anak. Perlu audit constraint, migration tambahan dan tes regresi PostgreSQL sebelum M1.5 dinyatakan selesai.
+- M0.5 tetap ditunda; M1.5 belum selesai. Effort Instant, unit kerja kecil. Tidak ada perubahan kode pada rekonsiliasi ini.
