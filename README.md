@@ -1,5 +1,10 @@
 # WANUSADA
 
+<p align="center">
+  <img src="assets/branding/wanusada-ai-emblem.png" alt="Konsep logo WANUSADA AI" width="280">
+  <img src="assets/branding/wanusada-ai-coconut.png" alt="Logo WANUSADA AI pohon kelapa berbuah" width="280">
+</p>
+
 **Wahana Administrasi Nusantara — Sistem Administrasi dan Data**
 
 > Berakar pada Desa, Tumbuh dalam Kesatuan.
