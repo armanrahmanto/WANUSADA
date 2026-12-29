@@ -122,3 +122,7 @@ Pemilik mengotorisasi M1; AGENTS diperbarui b5ce9e1. Workspace Cargo, crate wanu
 - Migration 0006: periode organisasi, alokasi keterwakilan, keanggotaan dan relasi jabatan. Migration 0007: validasi periode keanggotaan terhadap periode organisasi serta jabatan terhadap keanggotaan.
 - Temuan terbuka: perubahan periode induk atau persyaratan jabatan dapat membuat relasi anak yang sudah ada tidak konsisten; validasi 0007 hanya berjalan pada perubahan record anak. Perlu audit constraint, migration tambahan dan tes regresi PostgreSQL sebelum M1.5 dinyatakan selesai.
 - M0.5 tetap ditunda; M1.5 belum selesai. Effort Instant, unit kerja kecil. Tidak ada perubahan kode pada rekonsiliasi ini.
+
+## M0.5 — Referensi codec legacy V209 (29 Desember 2026)
+- Pemilik mengotorisasi referensi Python khusus kolom Password; lihat [legacy/siskeudes](legacy/siskeudes/README.md). Bukan integrasi runtime atau perubahan stack Rust. Offset aktual tetap di luar repo publik, hanya melalui profil lokal berizin.
+- Pengujian lokal: 8 unit test sintetik lulus; aritmetika byte cocok dengan sumber JavaScript untuk 258 input sintetis. Kecocokan database/driver aktual belum teruji. Tidak ada akses produksi atau penulisan data SISKEUDES. M0.5 lainnya tetap ditunda.
