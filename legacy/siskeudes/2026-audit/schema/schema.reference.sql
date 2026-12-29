@@ -27,209 +27,209 @@ BEGIN TRANSACTION;
 CREATE TABLE [dbo].[dtproperties] (
     [id] int IDENTITY(1,1) NOT NULL,
     [objectid] int NULL,
-    [property] varchar(64) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [value] varchar(255) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [uvalue] nvarchar(255) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [property] varchar(64) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [value] varchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [uvalue] nvarchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [lvalue] image NULL,
     [version] int NOT NULL DEFAULT (0)
 );
 
 CREATE TABLE [dbo].[Ref_Bank_Desa] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [ID_Bank] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [NoRek_Bank] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Bank] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kantor_Cabang] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Pemilik] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Alamat_Pemilik] nvarchar(80) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Identitas] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Telepon] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [ID_Bank] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [NoRek_Bank] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Bank] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kantor_Cabang] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Pemilik] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Alamat_Pemilik] nvarchar(80) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Identitas] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Telepon] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Bayar] (
     [KdBayar] real NULL,
-    [uraian] varchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Rincian] varchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [uraian] varchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Rincian] varchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Bel_Operasional] (
-    [ID_Keg] nvarchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL
+    [ID_Keg] nvarchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
 );
 
 CREATE TABLE [dbo].[Ref_Bidang] (
-    [Kd_Bid] nvarchar(6) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Bidang] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kd_Bid] nvarchar(6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Bidang] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Bunga] (
-    [Kd_Bunga] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Admin] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL
+    [Kd_Bunga] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Admin] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
 );
 
 CREATE TABLE [dbo].[Ref_Desa] (
-    [Kd_Kec] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Desa] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kd_Kec] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Desa] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Evaluasi1] (
-    [Kd_Aspek] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Uraian_Aspek] nvarchar(60) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kd_Aspek] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Uraian_Aspek] nvarchar(60) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Evaluasi2] (
-    [Kd_Aspek] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Sub] nvarchar(5) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Uraian_SubAspek] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Komponen] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Uraian_Komponen] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Alat_Verifikasi] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Keterangan] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kd_Aspek] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Sub] nvarchar(5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Uraian_SubAspek] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Komponen] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Uraian_Komponen] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Alat_Verifikasi] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Keterangan] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Kecamatan] (
-    [Kd_Kec] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Kecamatan] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kd_Kec] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Kecamatan] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Kegiatan] (
-    [Kd_Sub] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [ID_Keg] nvarchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Kegiatan] nvarchar(200) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jns_Kegiatan] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL
+    [Kd_Sub] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [ID_Keg] nvarchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Kegiatan] nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jns_Kegiatan] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
 );
 
 CREATE TABLE [dbo].[Ref_KegiatanDN] (
-    [ID_Keg] varchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Kegiatan] varchar(200) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [ID_Keg] varchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Kegiatan] varchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Kode_Obyek_Pajak] (
-    [Kode_Obyek_Pajak] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Obyek_Pajak] nvarchar(200) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kode_Obyek_Pajak] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Obyek_Pajak] nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tarif] decimal(5,3) NULL
 );
 
 CREATE TABLE [dbo].[Ref_Korolari] (
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_RekDB] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_RekKD] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_RekDB] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_RekKD] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Jenis] float(53) NULL
 );
 
 CREATE TABLE [dbo].[Ref_MAP_Pajak] (
-    [Obyek] varchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_MAP] varchar(11) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jenis_Setoran] varchar(255) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Keterangan] varchar(255) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Obyek] varchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_MAP] varchar(11) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jenis_Setoran] varchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Keterangan] varchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_NeracaClose] (
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kelompok] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kelompok] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
 );
 
 CREATE TABLE [dbo].[Ref_Output] (
-    [Kode] nvarchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [ID_Keg] nvarchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Uraian] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Satuan] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kode] nvarchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [ID_Keg] nvarchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Uraian] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Satuan] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Perangkat] (
-    [Kode] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Perangkat] nvarchar(35) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kode] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Perangkat] nvarchar(35) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_PerangkatDesa] (
-    [Tahun] varchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] varchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [NIK] varchar(16) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [NIPD] varchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SK] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] varchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] varchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [NIK] varchar(16) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [NIPD] varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SK] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_SK] datetime NULL,
     [No_Urut] float(53) NULL,
-    [Jns_Jabatan] varchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jabatan] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Alamat] varchar(150) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NPWP] varchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Bank] varchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nm_Bank] varchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Rek_Bank] varchar(25) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [phone] varchar(25) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Jns_Jabatan] varchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jabatan] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Alamat] varchar(150) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NPWP] varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Bank] varchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nm_Bank] varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Rek_Bank] varchar(25) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [phone] varchar(25) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Siltap] float(53) NULL,
     [Tunjangan] float(53) NULL,
     [Lainnya] float(53) NULL
 );
 
 CREATE TABLE [dbo].[Ref_Peraturan] (
-    [Kd_Jenis] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Klausul] nvarchar(15) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_Urut] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Uraian] ntext COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kd_Jenis] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Klausul] nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_Urut] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Uraian] ntext COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Potongan] (
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Potongan] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Potongan] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
 );
 
 CREATE TABLE [dbo].[Ref_Query_CekDB] (
-    [Jenis] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Query] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Query] nvarchar(max) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Jenis] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Query] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Query] nvarchar(max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Query_SIKD] (
-    [Jenis] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Query] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [namadata] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [kodedata] nvarchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Query] nvarchar(max) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Jenis] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Query] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [namadata] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [kodedata] nvarchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Query] nvarchar(max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Rek1] (
-    [Akun] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Akun] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NoLap] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Akun] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Akun] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NoLap] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Rek2] (
-    [Akun] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kelompok] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Kelompok] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Akun] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kelompok] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Kelompok] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Rek3] (
-    [Kelompok] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Jenis] nvarchar(7) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Jenis] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kelompok] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Jenis] nvarchar(7) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Jenis] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Formula] int NULL
 );
 
 CREATE TABLE [dbo].[Ref_Rek4] (
-    [Jenis] nvarchar(7) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Obyek] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Obyek] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Peraturan] nvarchar(200) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Jenis] nvarchar(7) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Obyek] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Obyek] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Peraturan] nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_SBU] (
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kode_SBU] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [NoUrut_SBU] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_SBU] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kode_SBU] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [NoUrut_SBU] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_SBU] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Nilai] float(53) NULL,
-    [Satuan] nvarchar(15) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Satuan] nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Setting] (
-    [ID] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Prov] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Kab] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [ID] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Prov] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Kab] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [AutoSPD] bit NOT NULL,
     [AutoSPP] bit NOT NULL,
     [AutoSPM] bit NOT NULL,
@@ -243,7 +243,7 @@ CREATE TABLE [dbo].[Ref_Setting] (
     [KunciBOP] bit NOT NULL,
     [SPPanjar] bit NOT NULL,
     [PajakDaerah] bit NOT NULL,
-    [AppVer1] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [AppVer1] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [AutoJurnal] bit NULL,
     [SetSD] bit NULL,
     [SetPesan] bit NULL,
@@ -254,316 +254,316 @@ CREATE TABLE [dbo].[Ref_Setting] (
 );
 
 CREATE TABLE [dbo].[Ref_StatusSPP] (
-    [ID_Status] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [uraian] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [ID_Status] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [uraian] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_SubBidang] (
-    [Kd_Bid] nvarchar(6) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Sub] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_SubBidang] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kd_Bid] nvarchar(6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Sub] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_SubBidang] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Sumber] (
-    [Kode] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Sumber] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kode] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Sumber] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Urut] int NULL
 );
 
 CREATE TABLE [dbo].[Ref_Tagging] (
-    [ID_Tagging] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [uraian] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [keterangan] varchar(max) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [ID_Tagging] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [uraian] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [keterangan] varchar(max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_TaggingKegiatan] (
-    [Id_Keg] varchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Id_Tagging] varchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [uraian] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Id_Keg] varchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Id_Tagging] varchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [uraian] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Tipologi] (
-    [ID_Tipologi] varchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [nama_tipo] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [ID_Tipologi] varchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [nama_tipo] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ref_Version] (
-    [Versi] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Versi] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_Rilis] smalldatetime NULL
 );
 
 CREATE TABLE [dbo].[Rek_Asset1] (
-    [KdRek1] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Akun] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [KdRek1] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Akun] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Rek_Asset2] (
-    [KdRek1] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [KdRek2] nvarchar(5) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Kelompok] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [KdRek1] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [KdRek2] nvarchar(5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Kelompok] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Rek_Asset3] (
-    [KdRek2] nvarchar(5) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [KdRek3] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Jenis] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [KdRek2] nvarchar(5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [KdRek3] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Jenis] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Rek_Asset4] (
-    [KdRek3] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [KdRek4] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Obyek] nvarchar(150) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [KdRek13] nvarchar(13) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [KdRek3] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [KdRek4] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Obyek] nvarchar(150) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [KdRek13] nvarchar(13) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Rek_Asset5] (
-    [KdRek4] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [KdRek5] nvarchar(15) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Rincian] nvarchar(150) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [KdRek4] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [KdRek5] nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Rincian] nvarchar(150) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Anggaran] (
-    [KdPosting] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [KURincianSD] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [RincianSD] nvarchar(16) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [KdPosting] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [KURincianSD] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [RincianSD] nvarchar(16) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Anggaran] float(53) NULL,
     [AnggaranPAK] float(53) NULL,
     [AnggaranStlhPAK] float(53) NULL,
-    [Belanja] nvarchar(5) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Keg] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [SumberDana] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Belanja] nvarchar(5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Keg] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [SumberDana] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [TglPosting] smalldatetime NULL
 );
 
 CREATE TABLE [dbo].[Ta_AnggaranLog] (
-    [KdPosting] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_Perdes] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Perkades] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [KdPosting] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_Perdes] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Perkades] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [TglPosting] smalldatetime NULL,
-    [Petugas] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [UserID] nvarchar(25) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Petugas] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [UserID] nvarchar(25) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tanggal] smalldatetime NULL,
     [Kunci] bit NOT NULL
 );
 
 CREATE TABLE [dbo].[Ta_AnggaranRinci] (
-    [KdPosting] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(13) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_Urut] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Uraian] nvarchar(54) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [SumberDana] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [KdPosting] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(13) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_Urut] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Uraian] nvarchar(54) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [SumberDana] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [JmlSatuan] float(53) NULL,
     [HrgSatuan] float(53) NULL,
-    [Satuan] nvarchar(15) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Satuan] nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Anggaran] float(53) NULL,
     [JmlSatuanPAK] float(53) NULL,
     [HrgSatuanPAK] float(53) NULL,
     [AnggaranStlhPAK] float(53) NULL,
     [AnggaranPAK] float(53) NULL,
     [upah_pktd] bit NULL,
-    [tagging_pby] varchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [tagging_pby] varchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Aset_Desa] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Aset] nvarchar(15) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_ID] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Aset] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Aset] nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_ID] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Aset] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Kuantitas] float(53) NULL,
-    [Satuan] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Satuan] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Harga_Satuan] float(53) NULL,
     [Nilai] float(53) NULL
 );
 
 CREATE TABLE [dbo].[Ta_Bidang] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Bid] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Bidang] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Bid] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Bidang] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_DaftarNominatif] (
-    [Id] varchar(36) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Tahun] varchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Pemda] varchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] varchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] varchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_SubRinci] varchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] varchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_DN] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Id] varchar(36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Tahun] varchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Pemda] varchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] varchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] varchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_SubRinci] varchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] varchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_DN] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_DN] datetime NULL,
-    [uraian] varchar(200) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [jenis] varchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Rincian] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [sumberdana] varchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [uraian] varchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [jenis] varchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Rincian] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [sumberdana] varchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [created_at] datetime NULL,
-    [created_by] varchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [created_by] varchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [updated_at] datetime NULL,
-    [updated_by] varchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [updated_by] varchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_DaftarNominatifRinci] (
-    [Id] varchar(36) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Tahun] varchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Pemda] varchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] varchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] varchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_SubRinci] varchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] varchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Id] varchar(36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Tahun] varchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Pemda] varchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] varchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] varchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_SubRinci] varchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] varchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Bulan] float(53) NULL,
-    [NIK] varchar(16) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NIPD] varchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jabatan] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [NIK] varchar(16) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NIPD] varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jabatan] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Nilai] float(53) NULL,
-    [No_DN] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [uraian] varchar(200) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jns_Jabatan] varchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [jenis] varchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [IdDN] varchar(36) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [No_DN] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [uraian] varchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jns_Jabatan] varchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [jenis] varchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [IdDN] varchar(36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [created_at] datetime NULL,
-    [created_by] varchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [created_by] varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [updated_at] datetime NULL,
-    [updated_by] varchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [updated_by] varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Desa] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nm_Kades] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jbt_Kades] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nm_Sekdes] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NIP_Sekdes] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jbt_Sekdes] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nm_Kaur_Keu] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jbt_Kaur_Keu] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nm_Bendahara] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jbt_Bendahara] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Perdes] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nm_Kades] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jbt_Kades] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nm_Sekdes] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NIP_Sekdes] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jbt_Sekdes] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nm_Kaur_Keu] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jbt_Kaur_Keu] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nm_Bendahara] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jbt_Bendahara] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Perdes] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_Perdes] smalldatetime NULL,
-    [No_Perdes_PB] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [No_Perdes_PB] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_Perdes_PB] smalldatetime NULL,
-    [No_Perdes_PJ] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [No_Perdes_PJ] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_Perdes_PJ] smalldatetime NULL,
-    [No_Perkades] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Perkades_PB] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Alamat] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Ibukota] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Status] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NPWP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_RKPDes] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [No_Perkades] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Perkades_PB] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Alamat] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Ibukota] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Status] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NPWP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_RKPDes] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_RKPDes] datetime NULL,
-    [ID_Tipologi] varchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [TP_Kades] varchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [TP_Sekdes] varchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [TP_Kaur_Keu] varchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Status_IDM] varchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [ID_Tipologi] varchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [TP_Kades] varchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [TP_Sekdes] varchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [TP_Kaur_Keu] varchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Status_IDM] varchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_JurnalBukti] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [KdSource] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [KdSource] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_Bukti] smalldatetime NULL,
-    [Uraian] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Uraian] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Posted] bit NOT NULL
 );
 
 CREATE TABLE [dbo].[Ta_JurnalBuktiRinci] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(13) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [NoID] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Sumberdana] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [D_K] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(13) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [NoID] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Sumberdana] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [D_K] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Debet] float(53) NULL,
     [Kredit] float(53) NULL
 );
 
 CREATE TABLE [dbo].[Ta_JurnalUmum] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [KdBuku] nvarchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [KdBuku] nvarchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tanggal] smalldatetime NULL,
-    [JnsBukti] nvarchar(5) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NoBukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Keterangan] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [DK] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [JnsBukti] nvarchar(5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NoBukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Keterangan] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [DK] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Debet] float(53) NULL,
     [Kredit] float(53) NULL,
-    [Jenis] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Jenis] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Posted] bit NOT NULL,
-    [ntpn] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [kd_billing] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [validasi] varchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [ket_validasi] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [ntpn] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [kd_billing] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [validasi] varchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [ket_validasi] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [validated_at] datetime NULL,
-    [link_bukti] varchar(max) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [link_bukti] varchar(max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_JurnalUmumRinci] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [NoBukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [RincianSD] nvarchar(16) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [NoID] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Akun] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Rincian] nvarchar(13) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Sumberdana] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [DK] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [NoBukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [RincianSD] nvarchar(16) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [NoID] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Akun] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Rincian] nvarchar(13) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Sumberdana] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [DK] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Debet] float(53) NULL,
     [Kredit] float(53) NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Kegiatan] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Sub] nvarchar(14) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [ID_Keg] nvarchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Kegiatan] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Sub] nvarchar(14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [ID_Keg] nvarchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Kegiatan] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Pagu] float(53) NULL,
     [Pagu_PAK] float(53) NULL,
-    [Nm_PPTKD] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NIP_PPTKD] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jbt_PPTKD] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Lokasi] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Waktu] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Keluaran] nvarchar(80) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Sumberdana] nvarchar(120) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Nm_PPTKD] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NIP_PPTKD] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jbt_PPTKD] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Lokasi] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Waktu] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Keluaran] nvarchar(80) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Sumberdana] nvarchar(120) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Nilai] float(53) NULL,
     [NilaiPAK] float(53) NULL,
-    [Satuan] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Satuan] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_KegiatanOutput] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Sumber] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_ID] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Paket] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Pola_Kegiatan] nvarchar(25) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kode_Output] nvarchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Uraian_Output] nvarchar(80) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Satuan] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Sumber] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_ID] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Paket] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Pola_Kegiatan] nvarchar(25) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kode_Output] nvarchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Uraian_Output] nvarchar(80) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Satuan] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Nilai] float(53) NULL,
     [Anggaran] float(53) NULL,
     [AnggaranPAK] float(53) NULL,
@@ -579,52 +579,52 @@ CREATE TABLE [dbo].[Ta_KegiatanOutput] (
     [Durasi_Kerja2] float(53) NULL,
     [Nilai_Upah1] float(53) NULL,
     [Nilai_Upah2] float(53) NULL,
-    [Sifat] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Lokasi] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Keterangan] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Sifat] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Lokasi] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Keterangan] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [RealisasiS0] float(53) NULL,
     [FisikS0] float(53) NULL,
     [Jml_Tenaga0] float(53) NULL,
     [Durasi_Kerja0] float(53) NULL,
     [Nilai_Upah0] float(53) NULL,
-    [pktd] varchar(25) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [pktd] varchar(25) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_KegiatanRealOutput] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Sumber] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_ID] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Tahap] nvarchar(5) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Sumber] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_ID] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Tahap] nvarchar(5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Realisasi] float(53) NULL,
     [Volume] float(53) NULL,
-    [Satuan] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Satuan] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Jml_Tenaga] float(53) NULL,
     [Durasi_Kerja] float(53) NULL,
     [Nilai_Upah] float(53) NULL
 );
 
 CREATE TABLE [dbo].[Ta_Lanj_Kegiatan] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Sub] nvarchar(14) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Paket] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Sub] nvarchar(14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Paket] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Target_Fisik] float(53) NULL,
     [Real_Fisik] float(53) NULL,
-    [Satuan] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Satuan] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Sisa_Hari] float(53) NULL,
-    [Sumberdana] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Sumberdana] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Lanj_RAB] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Anggaran] float(53) NULL,
     [Realisasi] float(53) NULL,
     [AnggLanjutan] float(53) NULL,
@@ -634,201 +634,201 @@ CREATE TABLE [dbo].[Ta_Lanj_RAB] (
 );
 
 CREATE TABLE [dbo].[Ta_Lanj_RABRinci] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_Urut] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [SumberDana] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Uraian] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Satuan] nvarchar(15) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_Urut] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [SumberDana] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Uraian] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Satuan] nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [JmlSatuan] float(53) NULL,
     [HrgSatuan] float(53) NULL,
     [Anggaran] float(53) NULL,
-    [Kode_SBU] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kode_SBU] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Mutasi] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_Bukti] smalldatetime NULL,
-    [Keterangan] nvarchar(200) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [ID_Bank] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Sumberdana] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Keterangan] nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [ID_Bank] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Sumberdana] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Kd_Mutasi] real NULL,
     [Nilai] float(53) NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Pajak] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SSP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SSP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_SSP] smalldatetime NULL,
-    [Keterangan] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_WP] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Alamat_WP] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NPWP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_MAP] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nm_Penyetor] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jn_Transaksi] nvarchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [ID_Bank] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Keterangan] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_WP] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Alamat_WP] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NPWP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_MAP] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nm_Penyetor] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jn_Transaksi] nvarchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [ID_Bank] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Jumlah] float(53) NULL,
     [KdBayar] int NULL,
-    [NTPN] varchar(16) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NPWP2] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_WP2] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [validasi] varchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [ket_validasi] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [NTPN] varchar(16) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NPWP2] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_WP2] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [validasi] varchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [ket_validasi] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [validated_at] datetime NULL,
-    [Jenis_Setoran] varchar(255) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Jenis_Setoran] varchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_PajakRinci] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SSP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SSP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Nilai] float(53) NULL
 );
 
 CREATE TABLE [dbo].[Ta_Pelaksana] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [NoID] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Pelaksana] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jbt_Pelaksana] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [NoID] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Pelaksana] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jbt_Pelaksana] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Pemda] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Prov] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Kab] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Pemda] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Provinsi] nvarchar(200) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Ibukota] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Alamat] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nm_Bupati] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jbt_Bupati] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Prov] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Kab] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Pemda] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Provinsi] nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Ibukota] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Alamat] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nm_Bupati] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jbt_Bupati] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Logo] image NULL,
-    [C_Kode] nvarchar(200) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [C_Pemda] nvarchar(200) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [C_Data] nvarchar(200) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Pesan] varchar(255) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [C_Kode] nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [C_Pemda] nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [C_Data] nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Pesan] varchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Pencairan] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Cek] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_SPP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Cek] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_SPP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_Cek] smalldatetime NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Keterangan] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Keterangan] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Jumlah] float(53) NULL,
     [Potongan] float(53) NULL,
     [KdBayar] real NULL,
-    [ID_Bank] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [ID_Bank] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Kunci] bit NOT NULL,
-    [No_Ref] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [No_Ref] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_Bayar] datetime NULL,
-    [Validasi] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Validasi] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_PenutupanKas] (
-    [Id] varchar(36) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Tahun] varchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Pemda] varchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] varchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Id] varchar(36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Tahun] varchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Pemda] varchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] varchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Bulan] tinyint NOT NULL,
-    [Uraian] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [link_bukti] varchar(max) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Uraian] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [link_bukti] varchar(max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_Penutupan] datetime NULL,
     [Kunci] bit NULL DEFAULT ((0)),
     [created_at] datetime NULL,
-    [created_by] varchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [created_by] varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [updated_at] datetime NULL DEFAULT (getdate()),
-    [updated_by] varchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [updated_by] varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Perangkat] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Jabatan] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_ID] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Perangkat] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Alamat_Perangkat] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nomor_HP] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Rek_Bank] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Bank] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Jabatan] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_ID] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Perangkat] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Alamat_Perangkat] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nomor_HP] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Rek_Bank] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Bank] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Peraturan] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jn_Aturan] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Posting] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Desa] nvarchar(60) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Peraturan] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jn_Aturan] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Posting] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Desa] nvarchar(60) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Peraturan] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_Peraturan] smalldatetime NULL,
-    [Nama_Kades] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jbt_Kades] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Sekdes] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jbt_Sekdes] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Lembaran] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Nama_Kades] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jbt_Kades] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Sekdes] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jbt_Sekdes] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Lembaran] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_Diundangkan] smalldatetime NULL,
-    [Lokasi_Desa] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Lokasi_Desa] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Pesan] (
     [Id] int IDENTITY(1,1) NOT NULL,
-    [Pengirim] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Pengirim] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_Pesan] datetime NULL,
-    [Isi_Pesan] varchar(255) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Isi_Pesan] varchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Aktif] bit NULL
 );
 
 CREATE TABLE [dbo].[Ta_Pesan_Desa] (
     [Kd_Pesan] real NULL,
-    [Kd_Desa] varchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Desa] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kd_Desa] varchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Desa] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_Pesan] datetime NULL,
-    [Pesan] varchar(255) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Pengirim] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Pesan] varchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Pengirim] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Aktif] bit NULL,
-    [Penerima] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Penerima] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_baca] datetime NULL,
     [baca] bit NULL,
-    [Judul] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Judul] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Id] int IDENTITY(1,1) NOT NULL
 );
 
 CREATE TABLE [dbo].[Ta_RAB] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Anggaran] float(53) NULL,
     [AnggaranPAK] float(53) NULL,
     [AnggaranStlhPAK] float(53) NULL
 );
 
 CREATE TABLE [dbo].[Ta_RABRinci] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_Urut] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [SumberDana] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Uraian] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Satuan] nvarchar(15) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_Urut] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [SumberDana] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Uraian] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Satuan] nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [JmlSatuan] float(53) NULL,
     [HrgSatuan] float(53) NULL,
     [Anggaran] float(53) NULL,
@@ -836,39 +836,39 @@ CREATE TABLE [dbo].[Ta_RABRinci] (
     [HrgSatuanPAK] float(53) NULL,
     [AnggaranStlhPAK] float(53) NULL,
     [AnggaranPAK] float(53) NULL,
-    [Kode_SBU] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kode_SBU] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [upah_pktd] bit NULL,
-    [tagging_pby] varchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [tagging_pby] varchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_RABSub] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_SubRinci] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_SubRinci] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Anggaran] float(53) NULL,
     [AnggaranPAK] float(53) NULL,
     [AnggaranStlhPAK] float(53) NULL
 );
 
 CREATE TABLE [dbo].[Ta_RPJM_Bidang] (
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Bid] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Bidang] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Bid] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Bidang] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_RPJM_Kegiatan] (
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Sub] nvarchar(14) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [ID_Keg] nvarchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Kegiatan] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Lokasi] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Keluaran] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Sas] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Sasaran] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Sub] nvarchar(14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [ID_Keg] nvarchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Kegiatan] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Lokasi] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Keluaran] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Sas] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Sasaran] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tahun1] bit NOT NULL,
     [Tahun2] bit NOT NULL,
     [Tahun3] bit NOT NULL,
@@ -878,92 +878,92 @@ CREATE TABLE [dbo].[Ta_RPJM_Kegiatan] (
     [Swakelola] bit NOT NULL,
     [Kerjasama] bit NOT NULL,
     [Pihak_Ketiga] bit NOT NULL,
-    [Sumberdana] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Sumberdana] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tahun7] bit NULL,
     [Tahun8] bit NULL
 );
 
 CREATE TABLE [dbo].[Ta_RPJM_Misi] (
-    [ID_Misi] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [ID_Visi] nvarchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Misi] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Uraian_Misi] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [ID_Misi] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [ID_Visi] nvarchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Misi] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Uraian_Misi] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_RPJM_Pagu_Indikatif] (
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Sumber] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Sumber] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tahun1] float(53) NULL,
     [Tahun2] float(53) NULL,
     [Tahun3] float(53) NULL,
     [Tahun4] float(53) NULL,
     [Tahun5] float(53) NULL,
     [Tahun6] float(53) NULL,
-    [Pola] nvarchar(5) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Pola] nvarchar(5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_RPJM_Pagu_Tahunan] (
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Sumber] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_ID] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Sumber] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_ID] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Biaya] float(53) NULL,
     [Volume] float(53) NULL,
-    [Satuan] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Lokasi_Spesifik] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Satuan] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Lokasi_Spesifik] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Jml_Sas_Pria] float(53) NULL,
     [Jml_Sas_Wanita] float(53) NULL,
     [Jml_Sas_ARTM] float(53) NULL,
-    [Waktu] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Waktu] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Mulai] smalldatetime NULL,
     [Selesai] smalldatetime NULL,
-    [Pola_Kegiatan] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Pelaksana] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Pola_Kegiatan] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Pelaksana] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_RPJM_Sasaran] (
-    [ID_Sasaran] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [ID_Tujuan] nvarchar(16) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Sasaran] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Uraian_Sasaran] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [ID_Sasaran] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [ID_Tujuan] nvarchar(16) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Sasaran] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Uraian_Sasaran] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_RPJM_SubBidang] (
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Bid] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Sub] nvarchar(14) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_SubBidang] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Bid] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Sub] nvarchar(14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_SubBidang] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_RPJM_Tujuan] (
-    [ID_Tujuan] nvarchar(16) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [ID_Misi] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Tujuan] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Uraian_Tujuan] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [ID_Tujuan] nvarchar(16) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [ID_Misi] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Tujuan] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Uraian_Tujuan] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_RPJM_Visi] (
-    [ID_Visi] nvarchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Visi] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Uraian_Visi] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [TahunA] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [TahunN] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_RPJM] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [ID_Visi] nvarchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Visi] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Uraian_Visi] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [TahunA] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [TahunN] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_RPJM] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_RPJM] datetime NULL
 );
 
 CREATE TABLE [dbo].[Ta_SaldoAkhir] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Jenis] nvarchar(6) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Jenis] nvarchar(6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Anggaran] float(53) NULL,
     [Debet] float(53) NULL,
     [Kredit] float(53) NULL,
@@ -971,10 +971,10 @@ CREATE TABLE [dbo].[Ta_SaldoAkhir] (
 );
 
 CREATE TABLE [dbo].[Ta_SaldoAwal] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Jenis] nvarchar(6) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Jenis] nvarchar(6) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Anggaran] float(53) NULL,
     [Debet] float(53) NULL,
     [Kredit] float(53) NULL,
@@ -982,286 +982,286 @@ CREATE TABLE [dbo].[Ta_SaldoAwal] (
 );
 
 CREATE TABLE [dbo].[Ta_SPB] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_Bukti] smalldatetime NULL,
-    [Jn_SPB] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Uraian] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Sumberdana] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Jn_SPB] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Uraian] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Sumberdana] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Jumlah] float(53) NULL,
-    [Status] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Status] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_SPBRinci] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_ID] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Barang] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_ID] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Barang] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Nilai] float(53) NULL
 );
 
 CREATE TABLE [dbo].[Ta_SPJ] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SPJ] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SPJ] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_SPJ] smalldatetime NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SPP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Keterangan] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SPP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Keterangan] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Jumlah] float(53) NULL,
     [Potongan] float(53) NULL,
-    [Status] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Status] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Kunci] bit NOT NULL
 );
 
 CREATE TABLE [dbo].[Ta_SPJBukti] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SPJ] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Keg] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SPJ] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Keg] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_Bukti] smalldatetime NULL,
-    [Sumberdana] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nm_Penerima] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Alamat] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Rek_Bank] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nm_Bank] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NPWP] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Keterangan] varchar(255) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Sumberdana] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nm_Penerima] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Alamat] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Rek_Bank] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nm_Bank] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NPWP] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Keterangan] varchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Nilai] float(53) NULL,
-    [Kd_Bank] varchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kd_Bank] varchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_Bayar] datetime NULL,
-    [Ref_Bayar] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Validasi] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Ref_Bayar] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Validasi] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [real_pktd] bit NULL,
-    [link_bukti] varchar(max) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [link_bukti] varchar(max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_SPJPot] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SPJ] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SPJ] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Nilai] float(53) NULL,
-    [Billing_Pajak] varchar(25) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Billing_Pajak] varchar(25) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_SPJRinci] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SPJ] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Sumberdana] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SPP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SPJ] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Sumberdana] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SPP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [JmlCair] float(53) NULL,
     [Nilai] float(53) NULL,
     [Sisa] float(53) NULL
 );
 
 CREATE TABLE [dbo].[Ta_SPJSisa] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_Bukti] smalldatetime NULL,
-    [No_SPJ] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [No_SPJ] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_SPJ] smalldatetime NULL,
-    [No_SPP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [No_SPP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_SPP] smalldatetime NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Keterangan] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Keterangan] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Nilai] float(53) NULL,
     [KdBayar] real NULL,
-    [link_bukti] varchar(max) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [link_bukti] varchar(max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_SPP] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SPP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SPP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_SPP] smalldatetime NULL,
-    [Jn_SPP] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Keterangan] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Jn_SPP] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Keterangan] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Jumlah] float(53) NULL,
     [Potongan] float(53) NULL,
-    [Status] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nm_Penerima] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Rek_Bank] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nm_Bank] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Bank] varchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Status] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nm_Penerima] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Rek_Bank] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nm_Bank] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Bank] varchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_Bayar] datetime NULL,
-    [Ref_Bayar] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Validasi] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [DN] varchar(5) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Ref_Bayar] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Validasi] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [DN] varchar(5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_SPPBukti] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SPP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Sumberdana] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SPP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Sumberdana] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_Bukti] smalldatetime NULL,
-    [Nm_Penerima] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Alamat] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Rek_Bank] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nm_Bank] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NPWP] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Keterangan] varchar(255) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Nm_Penerima] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Alamat] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Rek_Bank] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nm_Bank] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NPWP] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Keterangan] varchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Nilai] float(53) NULL,
-    [Kd_Bank] varchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kd_Bank] varchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_Bayar] datetime NULL,
-    [Ref_Bayar] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Validasi] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Ref_Bayar] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Validasi] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [real_pktd] bit NULL,
-    [tagging_pby] varchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [IdDNR] varchar(36) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [link_bukti] varchar(max) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [tagging_pby] varchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [IdDNR] varchar(36) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [link_bukti] varchar(max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_SPPPot] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SPP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SPP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Nilai] float(53) NULL,
-    [Billing_Pajak] varchar(25) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Billing_Pajak] varchar(25) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_SPPRinci] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SPP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Sumberdana] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SPP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Sumberdana] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Nilai] float(53) NULL,
-    [No_DN] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [No_DN] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_STS] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_Bukti] smalldatetime NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Uraian] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [ID_Bank] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NoRek_Bank] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Bank] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Uraian] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [ID_Bank] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NoRek_Bank] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Bank] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Jumlah] float(53) NULL,
-    [Nm_Bendahara] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jbt_Bendahara] nvarchar(35) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Nm_Bendahara] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jbt_Bendahara] nvarchar(35) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_STSRinci] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_TBP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Uraian] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_TBP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Uraian] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Nilai] float(53) NULL
 );
 
 CREATE TABLE [dbo].[Ta_SubBidang] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Bid] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Sub] nvarchar(14) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_SubBidang] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Bid] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Sub] nvarchar(14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_SubBidang] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Swadaya] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_Bukti] smalldatetime NULL,
-    [Uraian] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Uraian] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Jumlah] float(53) NULL,
-    [Jenis] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Jenis] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_SwadayaRinci] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_ID] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama_Barang] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_ID] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama_Barang] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Harga_Satuan] float(53) NULL,
     [Kuantitas] float(53) NULL,
-    [Satuan] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Satuan] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Nilai] float(53) NULL
 );
 
 CREATE TABLE [dbo].[Ta_Tagging] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_ID] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [ID_Tagging] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Uraian] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_ID] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [ID_Tagging] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Uraian] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_TBP] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_Bukti] smalldatetime NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Uraian] nvarchar(250) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nm_Penyetor] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Alamat_Penyetor] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [TTD_Penyetor] nvarchar(35) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [ID_Bank] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NoRek_Bank] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Nama_Bank] nvarchar(40) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Uraian] nvarchar(250) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nm_Penyetor] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Alamat_Penyetor] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [TTD_Penyetor] nvarchar(35) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [ID_Bank] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NoRek_Bank] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Nama_Bank] nvarchar(40) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Jumlah] float(53) NULL,
-    [Nm_Bendahara] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Jbt_Bendahara] nvarchar(35) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Status] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Nm_Bendahara] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Jbt_Bendahara] nvarchar(35) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Status] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [KdBayar] real NULL,
-    [Ref_Bayar] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Ref_Bayar] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_TBPRinci] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Bukti] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Rincian] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [RincianSD] nvarchar(16) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [SumberDana] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Bukti] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Rincian] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [RincianSD] nvarchar(16) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [SumberDana] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Nilai] float(53) NULL,
-    [link_bukti] varchar(max) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [tagging_pby] varchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [link_bukti] varchar(max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [tagging_pby] varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_Triwulan] (
-    [KURincianSD] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Sifat] nvarchar(6) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [SumberDana] nvarchar(3) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Rincian] nvarchar(14) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_SubRinci] nvarchar(2) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [KURincianSD] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Sifat] nvarchar(6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [SumberDana] nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Rincian] nvarchar(14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_SubRinci] nvarchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Anggaran] float(53) NULL DEFAULT (0),
     [AnggaranPAK] float(53) NULL DEFAULT (0),
     [Jan] float(53) NULL DEFAULT (0),
@@ -1280,14 +1280,14 @@ CREATE TABLE [dbo].[Ta_Triwulan] (
 );
 
 CREATE TABLE [dbo].[Ta_TriwulanArsip] (
-    [KdPosting] nvarchar(1) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [KURincianSD] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Sifat] nvarchar(6) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [SumberDana] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Keg] nvarchar(18) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Rincian] nvarchar(14) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [KdPosting] nvarchar(1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [KURincianSD] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Sifat] nvarchar(6) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [SumberDana] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Keg] nvarchar(18) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Rincian] nvarchar(14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Anggaran] float(53) NULL,
     [AnggaranPAK] float(53) NULL,
     [Jan] float(53) NULL,
@@ -1306,74 +1306,74 @@ CREATE TABLE [dbo].[Ta_TriwulanArsip] (
 );
 
 CREATE TABLE [dbo].[Ta_UserDesa] (
-    [UserID] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Kec] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL
+    [UserID] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Kec] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
 );
 
 CREATE TABLE [dbo].[Ta_UserGroup] (
-    [GroupUser] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Keterangan] nvarchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [GroupUser] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Keterangan] nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_UserID] (
-    [UserID] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Nama] nvarchar(25) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Password] nvarchar(15) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Level] nvarchar(15) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Keterangan] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [IDLevel] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [IDPassword] varchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [GroupUser] nvarchar(50) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [UserID] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Nama] nvarchar(25) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Password] nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Level] nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Keterangan] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [IDLevel] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [IDPassword] varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [GroupUser] nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_UserLog] (
     [TglLogin] smalldatetime NULL,
-    [Komputer] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [UserID] nvarchar(15) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [AplVer] nvarchar(15) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [DbVer] nvarchar(15) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [data1] varchar(100) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Komputer] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [UserID] nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [AplVer] nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [DbVer] nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [data1] varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_UserMenu] (
-    [UserID] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [IDMenu] nvarchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Otoritas] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Validasi] varchar(10) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [UserID] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [IDMenu] nvarchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Otoritas] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Validasi] varchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_XML] (
-    [Tahun] varchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [Kd_Desa] varchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
-    [No_Dokumen] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NOT NULL,
+    [Tahun] varchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [Kd_Desa] varchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [No_Dokumen] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
     [Tgl_Dokumen] datetime NULL,
-    [Keterangan] varchar(200) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [jenis] varchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Keterangan] varchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [jenis] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 CREATE TABLE [dbo].[Ta_XMLRinci] (
-    [Tahun] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Desa] nvarchar(8) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_Dokumen] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Desa] nvarchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_Dokumen] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Masa_Pajak] float(53) NULL,
-    [Tahun_Pajak] nvarchar(4) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [NPWP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [ID_TKU_Penerima] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Fasilitas] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kode_Obyek_Pajak] nvarchar(12) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Tahun_Pajak] nvarchar(4) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [NPWP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [ID_TKU_Penerima] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Fasilitas] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kode_Obyek_Pajak] nvarchar(12) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [DPP] float(53) NULL,
     [Tarif] decimal(5,3) NULL,
-    [Kode_Dok] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_DokRef] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [Kode_Dok] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_DokRef] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_DokRef] datetime NULL,
-    [ID_TKU_Pemotong] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Opsi_Pembayaran] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [No_SPP] nvarchar(30) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
+    [ID_TKU_Pemotong] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Opsi_Pembayaran] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [No_SPP] nvarchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
     [Tgl_Pemotongan] smalldatetime NULL,
-    [Nama_Obyek_Pajak] nvarchar(200) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL,
-    [Kd_Rincian] nvarchar(20) COLLATE [SQL_Latin1_General_CP1_CI_AS] NULL
+    [Nama_Obyek_Pajak] nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+    [Kd_Rincian] nvarchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
 );
 
 -- 99 key constraints and 40 additional indexes; clustered structures first per table.
