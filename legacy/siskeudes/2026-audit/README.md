@@ -4,7 +4,7 @@ Tanggal audit: 29–30 Desember 2026. Status: penelitian referensi M0.5, bukan a
 
 ## Bukti dan provenance
 
-- Ekspor metadata INFORMATION_SCHEMA / sys katalog yang diberikan pemilik: 112 tabel fisik, 1 view (QrSP_Jurnal), 1.025 definisi kolom termasuk view, 96 PK, 59 FK, 3 UNIQUE constraint. 247 entri katalog index termasuk heap, bukan 247 index fisik.
+- Ekspor metadata INFORMATION_SCHEMA / sys katalog yang diberikan pemilik: 112 tabel fisik, 1 view (QrSP_Jurnal), 1.025 definisi kolom termasuk view, 96 PK, 59 FK, 3 UNIQUE constraint. 247 entri katalog index global termasuk heap; pencocokan lanjutan menunjukkan 155 entri pada 112 tabel (139 indeks + 16 heap), dan 92 entri objek sistem di luar snapshot.
 - Hasil SELECT objek, trigger/event, parameter, output kolom dan dependensi, diberikan 30 Desember. Daftar hasil berisi 97 objek: 92 SQL trigger, 3 SQL stored procedure, 1 SQL table-valued function, 1 view, seluruhnya IsEncrypted=1. Bukan inventaris semua tipe objek server.
 - [Referensi Access 2018 R1.06](../2018-r1.06/README.md): 70 tabel dan 577 kolom; [SQL historis](../2018-r1.06/queries.reference.sql), [katalog query](../2018-r1.06/query_definitions.json). 70/70 nama tabel dan 564/577 pasangan tabel-kolom lama masih cocok pada 2026. Nama yang cocok tidak membuktikan tipe atau semantik yang sama; 13 kolom historis tidak cocok tepat.
 - [Analisis statis executable V21](../v21-static-analysis/README.md): inventaris DFM/SQL tanpa mengeksekusi aplikasi. Versi executable tidak diasumsikan sama persis dengan basis data 2026.
@@ -76,3 +76,7 @@ Seluruh 20 tabel sumber query CACM yang diperiksa tersedia; 12 dari 19 indikator
 [audit_queries.sql](audit_queries.sql) mengarsipkan SELECT metadata yang telah dipakai; SQL Server 2008 R2-compatible secara sintaks, belum dieksekusi ulang oleh auditor. Tidak berisi EXEC procedure, ALTER, trigger DDL, atau pengubahan data. Jangan menjalankan scan Fn_SPJurnal() database kabupaten; function tanpa parameter dapat memproses seluruh data. Pada salinan lokal berizin, gunakan fixture sintetis, cocokkan multiset jurnal, uji tiap skenario, dan rekonsiliasi ke laporan resmi. Tidak cukup memeriksa selisih total debit-kredit saja.
 
 M0.5 implementasi tetap ditunda. Tidak ada klaim bahwa SISKEUDES open source, tidak ada klaim hak atas kode asli; dokumen ini merupakan observasi metadata dan desain audit independen. Sumber katalog: [sys.triggers](https://learn.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-triggers-transact-sql), [sys.parameters](https://learn.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-parameters-transact-sql), [sys.sql_expression_dependencies](https://learn.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-sql-expression-dependencies-transact-sql).
+
+## 6. Snapshot schema terstruktur
+
+[Folder schema/](schema/README.md) memuat definisi 112 tabel dan 9 kolom view, 96 PK, 59 FK (77 pasangan kolom dari sys.foreign_key_columns), 3 UNIQUE, 139 indeks nyata, 3 identity dan DDL referensi untuk DB lokal kosong. Validasi statis Python PASS; belum dijalankan pada SQL Server. View/function/trigger terenkripsi tidak direkonstruksi. Perbandingan 2018/2026 dan keterbatasan tersedia di folder tersebut.
