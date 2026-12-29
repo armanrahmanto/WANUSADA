@@ -1,0 +1,17 @@
+object,parameter_id,parameter_name,data_type,max_length_bytes,precision,scale,is_output
+RptNeraca,1,@Tahun,varchar,4,0,0,0
+RptNeraca,2,@Kd_Desa,varchar,8,0,0,0
+RptNeraca,3,@D1,datetime,8,23,3,0
+RptNeraca,4,@D2,datetime,8,23,3,0
+RptNeraca,5,@Jenis,int,4,10,0,0
+RptNeraca,6,@Footer,varchar,150,0,0,0
+RptRekapDesa,1,@Tahun,varchar,4,0,0,0
+RptRekapDesa,2,@Kd_Kec,varchar,3,0,0,0
+RptRekapDesa,3,@D1,datetime,8,23,3,0
+RptRekapDesa,4,@D2,datetime,8,23,3,0
+RptRekapDesa,5,@APBDes,varchar,5,0,0,0
+RptRekapDesa,6,@Jenis,int,4,10,0,0
+RptRekapDesa,7,@Footer,varchar,150,0,0,0
+RptRekapDesa,8,@posting,varchar,1,0,0,0
+SP_Situwassa,1,@Tahun,varchar,4,0,0,0
+SP_Situwassa,2,@Jenis,int,4,10,0,0
