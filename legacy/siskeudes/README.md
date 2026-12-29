@@ -45,3 +45,9 @@ Bukti pengujian referensi (29 Desember 2026): 8 unit test Python 3.12 lulus;
 258 input byte sintetis juga cocok dengan aritmetika JavaScript sumber pada
 pengujian lokal. Tidak ada data akun asli dalam pengujian; ini bukan bukti
 interoperabilitas dengan driver atau database operasional.
+
+## Referensi interoperabilitas lain
+
+- [SISKEUDES 2018 R1.06](2018-r1.06/README.md): skema, relasi, query historis.
+- [Analisis statis V21](v21-static-analysis/README.md): inventaris DFM/SQL non-sensitif.
+- [Audit metadata SISKEUDES 2026](2026-audit/README.md): trigger, parameter, dependensi, algoritma jurnal historis, risiko rekonsiliasi CACM dan query pemeriksaan read-only. Algoritma trigger terenkripsi tidak diketahui; kandidat validator independen ditandai sebagai usulan.
