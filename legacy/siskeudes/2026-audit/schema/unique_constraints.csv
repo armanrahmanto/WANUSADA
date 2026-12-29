@@ -1,0 +1,15 @@
+schema,table,constraint,index_type,key_ordinal,column,descending
+dbo,Ref_PerangkatDesa,UQ_Ref_PerangkatDesa,NONCLUSTERED,1,Tahun,0
+dbo,Ref_PerangkatDesa,UQ_Ref_PerangkatDesa,NONCLUSTERED,2,Kd_Desa,0
+dbo,Ref_PerangkatDesa,UQ_Ref_PerangkatDesa,NONCLUSTERED,3,NIK,0
+dbo,Ta_DaftarNominatif,UQ_Ta_DaftarNominatif,NONCLUSTERED,1,Tahun,0
+dbo,Ta_DaftarNominatif,UQ_Ta_DaftarNominatif,NONCLUSTERED,2,Kd_Pemda,0
+dbo,Ta_DaftarNominatif,UQ_Ta_DaftarNominatif,NONCLUSTERED,3,Kd_Desa,0
+dbo,Ta_DaftarNominatif,UQ_Ta_DaftarNominatif,NONCLUSTERED,4,Kd_Keg,0
+dbo,Ta_DaftarNominatif,UQ_Ta_DaftarNominatif,NONCLUSTERED,5,Kd_SubRinci,0
+dbo,Ta_DaftarNominatif,UQ_Ta_DaftarNominatif,NONCLUSTERED,6,Kd_Rincian,0
+dbo,Ta_DaftarNominatif,UQ_Ta_DaftarNominatif,NONCLUSTERED,7,No_DN,0
+dbo,Ta_PenutupanKas,UQ_Ta_PenutupanKas,NONCLUSTERED,1,Tahun,0
+dbo,Ta_PenutupanKas,UQ_Ta_PenutupanKas,NONCLUSTERED,2,Kd_Pemda,0
+dbo,Ta_PenutupanKas,UQ_Ta_PenutupanKas,NONCLUSTERED,3,Kd_Desa,0
+dbo,Ta_PenutupanKas,UQ_Ta_PenutupanKas,NONCLUSTERED,4,Bulan,0
