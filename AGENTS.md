@@ -1,5 +1,5 @@
 # AGENTS.md — WANUSADA
-Pedoman aktif 27 Desember 2026. Ketentuan effort dan MCP ini menggantikan checkpoint lama.
+Pedoman aktif 29 Desember 2026. Ketentuan effort dan MCP ini menggantikan checkpoint lama.
 
 ## 1. Lingkup dan prinsip
 - Repo aplikasi: `armanrahmanto/WANUSADA` (main). M1 diotorisasi; kerjakan sesuai M0.6–M0.7. Tahap di luar M1 perlu instruksi lanjutan; M0.5 SISKEUDES/keuangan ditunda. Jangan ubah repo lain.
@@ -10,17 +10,25 @@ Pedoman aktif 27 Desember 2026. Ketentuan effort dan MCP ini menggantikan checkp
 ## 2. Workflow
 1. Rekonsiliasi HEAD/CI GitHub, revision/status/diff workspace dan checkpoint/MCP Memory. Baca README.md, PROJECT_STATE.md, docs/RANCANGAN_AWAL.md dan source relevan. Bedakan keputusan, usulan dan fakta teruji.
 2. Implementasi dan uji lokal via MCP-SSH (workspace `wanusada`); ikuti revision/kontrak tool. Review diff, pastikan lingkup benar dan tanpa data sensitif.
-3. Publikasi kode, PR, CI dan merge via GitHub Connector sesuai kewenangan; rekonsiliasi workspace setelah publikasi/merge. Uji build/tes native Windows dan Linux; laporkan bukti aktual/keterbatasan.
+3. Publikasi kode, PR, CI dan merge via GitHub Connector sesuai kewenangan; rekonsiliasi workspace setelah publikasi/merge. Uji bertahap sesuai kebijakan kompilasi batch (§3.1); validasi native Windows dan Linux sebelum release. Laporkan bukti aktual/keterbatasan.
 4. Perbarui PROJECT_STATE.md dan checkpoint ringkas (SHA, bukti uji, blocker, next action); MCP Memory untuk keputusan tahan lama dan kontinuitas. README untuk tujuan/tautan, rancangan awal adalah referensi konseptual, bukan spesifikasi final. Jangan duplikasi file status.
 - Jika state bertentangan, hentikan mutasi dan rekonsiliasi; jika tak terselesaikan, catat fakta dan usulkan sesi/pembahasan baru. Jangan reset/force-sync worktree dirty, hapus pekerjaan atau ulang mutasi yang hasilnya belum diketahui.
 
 ## 3. MCP-SSH dan runtime
 - Infrastruktur terpisah `armanrahmanto/MCP-SSH`; acceptance dilaporkan pemilik: [PR #68](https://github.com/armanrahmanto/MCP-SSH/pull/68), merge `931d7d3`, CI PASS. Cache Rust persisten, PostgreSQL sandbox (query/transaksi/rollback/penolakan akses tak sah), SQLx, build/runtime, 8 migrasi, HTTP /ready 200, revision dan restart cluster PASS. Driver Python/Node.js, isolasi dua cluster MCP aktif dan reboot recovery belum teruji; bukan blocker Rust. Acceptance infra bukan bukti semua tes bisnis.
-- Jangan ulang audit/instalasi infra tanpa kegagalan nyata; jangan ubah cache/snapshot/sandbox/timeout/resource limit tanpa bukti. Persistent job untuk build panjang; periksa hasil job setelah timeout, manfaatkan cache, jangan kompilasi berat paralel.
+- Jangan ulang audit/instalasi infra tanpa kegagalan nyata; jangan ubah cache/snapshot/sandbox/timeout/resource limit tanpa bukti. Persistent job hanya untuk pekerjaan panjang yang diotorisasi; periksa hasil job setelah timeout. Kompilasi berat mengikuti §3.1 (manual oleh pemilik).
 - PostgreSQL 18.7 khusus WANUSADA: `wanu_dev`, role `wanu_app`, socket /run/mcp-postgres, port 55432, peer tanpa password. Gunakan DATABASE_URL, PGHOST, PGPORT, PGDATABASE, PGUSER yang diinjeksikan MCP-SSH; jangan buat konfigurasi koneksi baru, gunakan TCP localhost, simpan kredensial, akses PostgreSQL produksi host atau reset DB development sembarangan.
 - Smoke bila diperlukan: `pg_isready`; `psql -X -w -c 'SELECT current_database(), current_user'`. Uji data sintetis dengan rollback/DB uji terotorisasi; jaga data dev.
 - Pertahankan cache dan Cargo.lock. Rutin: `cargo check --offline --locked`; tes: `cargo test --offline --locked --jobs 1`. Jika lockfile belum tersedia/tidak cocok, rekonsiliasi eksplisit; jangan hapus/regenerasi sembarang. Migrasi yang diterapkan immutable; koreksi via migrasi baru.
 - Bila perlu linker: CC=/usr/bin/gcc, CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=/usr/bin/gcc, CARGO_PROFILE_DEV_DEBUG=0, CARGO_INCREMENTAL=0. Jangan asumsikan /usr/bin/cc tersedia. Tidak perlu cargo sqlx untuk migrasi aplikasi.
+
+### 3.1. Kompilasi Rust secara batch (hemat resource)
+- Kumpulkan perubahan kecil dalam satu batch logis; dokumentasi/static-only tidak memerlukan kompilasi Rust jika tidak memengaruhi build. Tetap review diff dan jalankan pemeriksaan relevan.
+- Selama pengembangan, utamakan `cargo fmt --check`, `cargo check --offline --locked --jobs 1`; tes terarah per package/target yang terdampak (mis. `cargo test -p <package> --offline --locked --jobs 1`), Clippy bila relevan. Jalankan pemeriksaan pada checkpoint logis dan sebelum integrasi perubahan berisiko; jangan menunda kesalahan tipe/logika yang diketahui.
+- Hindari build executable penuh pada setiap edit/commit. Kumpulkan build debug dan tes integrasi berat pada checkpoint batch; build release hanya saat milestone/release atau kebutuhan validasi nyata. Jangan rilis/deploy sebelum seluruh pemeriksaan wajib, tes integrasi dan validasi native Windows/Linux lulus pada revision yang sama.
+- Kompilasi penuh/berat (debug, release, tes integrasi yang berat) di VPS dijalankan manual oleh pemilik melalui terminal. Agen tidak memulai/menjadwalkan job tersebut atau memicu build penuh tambahan di CI tanpa instruksi eksplisit. Pemeriksaan terarah boleh via MCP-SSH bila resource memadai; jika cold cache atau pemeriksaan menjadi berat, tunda ke batch manual. Satu build berat pada satu waktu, default `--jobs 1`, hindari backtest berat dan gangguan produksi. CI wajib yang sudah berjalan tetap dipertahankan, termasuk validasi lintas OS.
+- Pertahankan direktori `target/`, cache Cargo/vendor dan lockfile; manfaatkan cache CI sesuai toolchain, target dan lockfile. Jangan `cargo clean` tanpa alasan terukur; `sccache` opsional setelah terbukti bermanfaat. Jangan ubah konfigurasi linker/sandbox/cache yang sudah teruji tanpa bukti kebutuhan.
+- Catat di PR/checkpoint revision, pemeriksaan PASS/FAIL/NOT RUN, batch pending dan alasan penundaan. Saat batch siap, berikan pemilik SHA target, perintah terminal sesuai konfigurasi VPS (mis. `cargo build --release --offline --locked --jobs 1`), tes yang perlu dijalankan dan cara menyampaikan hasil/log yang telah disanitasi; rekonsiliasi bukti sebelum melanjutkan ke release. Jangan klaim build/tes lulus tanpa bukti atau menonaktifkan CI wajib/branch protection untuk menghemat resource. Perubahan workflow CI dilakukan terpisah bila perlu.
 
 ## 4. Integritas dan keamanan
 - Repo publik: jangan commit data warga, database asli, dokumen/transaksi nonpublik, kredensial atau konfigurasi sensitif; gunakan data sintetis/anonim sah. Isolasi internal/publik, otorisasi, audit, validasi sinkronisasi dan pemulihan wajib untuk fitur terkait.
