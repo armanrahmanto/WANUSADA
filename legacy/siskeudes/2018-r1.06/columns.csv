@@ -1,0 +1,578 @@
+table,column,jet_column_id,jet_type_code,jet_type,declared_length_bytes,text_max_chars,jet_flags_hex
+Ref_Bank_Desa,Tahun,0,10,Short Text,8,4,0x02
+Ref_Bank_Desa,Kd_Desa,1,10,Short Text,16,8,0x02
+Ref_Bank_Desa,Kd_Rincian,2,10,Short Text,24,12,0x02
+Ref_Bank_Desa,NoRek_Bank,3,10,Short Text,40,20,0x02
+Ref_Bank_Desa,Nama_Bank,4,10,Short Text,60,30,0x02
+Ref_Bank_Desa,Kantor_Cabang,5,10,Short Text,100,50,0x02
+Ref_Bank_Desa,Nama_Pemilik,6,10,Short Text,100,50,0x02
+Ref_Bank_Desa,Alamat_Pemilik,7,10,Short Text,160,80,0x02
+Ref_Bank_Desa,No_Identitas,8,10,Short Text,60,30,0x02
+Ref_Bank_Desa,No_Telepon,9,10,Short Text,60,30,0x02
+Ref_Bel_Operasional,ID_Keg,0,10,Short Text,24,12,0x02
+Ref_Bidang,Kd_Bid,0,10,Short Text,12,6,0x02
+Ref_Bidang,Nama_Bidang,1,10,Short Text,500,250,0x02
+Ref_Bunga,Kd_Bunga,0,10,Short Text,24,12,0x02
+Ref_Bunga,Kd_Admin,1,10,Short Text,24,12,0x02
+Ref_Desa,Kd_Kec,0,10,Short Text,8,4,0x02
+Ref_Desa,Kd_Desa,1,10,Short Text,16,8,0x02
+Ref_Desa,Nama_Desa,2,10,Short Text,200,100,0x02
+Ref_Kecamatan,Kd_Kec,0,10,Short Text,8,4,0x02
+Ref_Kecamatan,Nama_Kecamatan,1,10,Short Text,200,100,0x02
+Ref_Kegiatan,Kd_Bid,0,10,Short Text,12,6,0x02
+Ref_Kegiatan,ID_Keg,1,10,Short Text,16,8,0x02
+Ref_Kegiatan,Nama_Kegiatan,2,10,Short Text,400,200,0x02
+Ref_Korolari,Kd_Rincian,0,10,Short Text,24,12,0x02
+Ref_Korolari,Kd_RekDB,1,10,Short Text,24,12,0x02
+Ref_Korolari,Kd_RekKD,2,10,Short Text,24,12,0x02
+Ref_Korolari,Jenis,3,7,Double,8,,0x03
+Ref_NeracaClose,Kd_Rincian,0,10,Short Text,24,12,0x02
+Ref_NeracaClose,Kelompok,1,10,Short Text,8,4,0x02
+Ref_Output,Kode,0,10,Short Text,20,10,0x02
+Ref_Output,Uraian,1,10,Short Text,120,60,0x02
+Ref_Output,Satuan,2,10,Short Text,100,50,0x02
+Ref_Perangkat,Kode,0,10,Short Text,4,2,0x02
+Ref_Perangkat,Nama_Perangkat,1,10,Short Text,70,35,0x02
+Ref_Potongan,Kd_Rincian,0,10,Short Text,24,12,0x02
+Ref_Potongan,Kd_Potongan,1,10,Short Text,24,12,0x02
+Ref_Rek1,Akun,0,10,Short Text,6,3,0x02
+Ref_Rek1,Nama_Akun,1,10,Short Text,200,100,0x02
+Ref_Rek1,NoLap,2,10,Short Text,2,1,0x02
+Ref_Rek2,Akun,0,10,Short Text,6,3,0x02
+Ref_Rek2,Kelompok,1,10,Short Text,8,4,0x02
+Ref_Rek2,Nama_Kelompok,2,10,Short Text,200,100,0x02
+Ref_Rek3,Kelompok,0,10,Short Text,8,4,0x02
+Ref_Rek3,Jenis,1,10,Short Text,14,7,0x02
+Ref_Rek3,Nama_Jenis,2,10,Short Text,200,100,0x02
+Ref_Rek3,Formula,3,4,Long Integer,4,,0x03
+Ref_Rek4,Jenis,0,10,Short Text,14,7,0x02
+Ref_Rek4,Obyek,1,10,Short Text,20,10,0x02
+Ref_Rek4,Nama_Obyek,2,10,Short Text,200,100,0x02
+Ref_Rek4,Peraturan,3,10,Short Text,400,200,0x02
+Ref_SBU,Kd_Rincian,0,10,Short Text,24,12,0x02
+Ref_SBU,Kode_SBU,1,10,Short Text,40,20,0x02
+Ref_SBU,NoUrut_SBU,2,10,Short Text,8,4,0x02
+Ref_SBU,Nama_SBU,3,10,Short Text,100,50,0x02
+Ref_SBU,Nilai,4,7,Double,8,,0x03
+Ref_SBU,Satuan,5,10,Short Text,30,15,0x02
+Ref_Setting,ID,0,10,Short Text,4,2,0x02
+Ref_Setting,Kd_Prov,1,10,Short Text,8,4,0x02
+Ref_Setting,Kd_Kab,2,10,Short Text,8,4,0x02
+Ref_Setting,AutoSPD,3,1,Boolean,1,,0x03
+Ref_Setting,AutoSPP,4,1,Boolean,1,,0x03
+Ref_Setting,AutoSPM,5,1,Boolean,1,,0x03
+Ref_Setting,AutoSP2D,6,1,Boolean,1,,0x03
+Ref_Setting,AutoTBP,7,1,Boolean,1,,0x03
+Ref_Setting,AutoSTS,8,1,Boolean,1,,0x03
+Ref_Setting,AutoSPJ,9,1,Boolean,1,,0x03
+Ref_Setting,AutoBukti,10,1,Boolean,1,,0x03
+Ref_Setting,AutoSSP,11,1,Boolean,1,,0x03
+Ref_Setting,FiturSBU,12,1,Boolean,1,,0x03
+Ref_Setting,KunciBOP,13,1,Boolean,1,,0x03
+Ref_Setting,AppVer,14,10,Short Text,40,20,0x02
+Ref_Setting,SPPanjar,15,1,Boolean,1,,0x03
+Ref_Sumber,Kode,0,10,Short Text,6,3,0x02
+Ref_Sumber,Nama_Sumber,1,10,Short Text,100,50,0x02
+Ref_Sumber,Urut,2,4,Long Integer,4,,0x03
+Ref_Version,Versi,0,10,Short Text,40,20,0x02
+Ref_Version,Tgl_Rilis,1,8,Date/Time,8,,0x03
+Ta_Anggaran,KdPosting,0,10,Short Text,2,1,0x02
+Ta_Anggaran,Tahun,1,10,Short Text,8,4,0x02
+Ta_Anggaran,KURincianSD,2,10,Short Text,80,40,0x02
+Ta_Anggaran,Kd_Rincian,3,10,Short Text,26,13,0x02
+Ta_Anggaran,RincianSD,4,10,Short Text,32,16,0x02
+Ta_Anggaran,Anggaran,5,7,Double,8,,0x03
+Ta_Anggaran,AnggaranPAK,6,7,Double,8,,0x03
+Ta_Anggaran,AnggaranStlhPAK,7,7,Double,8,,0x03
+Ta_Anggaran,Belanja,8,10,Short Text,10,5,0x02
+Ta_Anggaran,Kd_Keg,9,10,Short Text,40,20,0x02
+Ta_Anggaran,SumberDana,10,10,Short Text,8,4,0x02
+Ta_Anggaran,Kd_Desa,11,10,Short Text,24,12,0x02
+Ta_Anggaran,TglPosting,12,8,Date/Time,8,,0x03
+Ta_AnggaranLog,KdPosting,0,10,Short Text,2,1,0x02
+Ta_AnggaranLog,Tahun,1,10,Short Text,8,4,0x02
+Ta_AnggaranLog,Kd_Desa,2,10,Short Text,24,12,0x02
+Ta_AnggaranLog,No_Perdes,3,10,Short Text,80,40,0x02
+Ta_AnggaranLog,TglPosting,4,8,Date/Time,8,,0x03
+Ta_AnggaranLog,UserID,5,10,Short Text,50,25,0x02
+Ta_AnggaranLog,Kunci,6,1,Boolean,1,,0x03
+Ta_AnggaranRinci,KdPosting,0,10,Short Text,2,1,0x02
+Ta_AnggaranRinci,Tahun,1,10,Short Text,8,4,0x02
+Ta_AnggaranRinci,Kd_Desa,2,10,Short Text,32,16,0x02
+Ta_AnggaranRinci,Kd_Keg,3,10,Short Text,40,20,0x02
+Ta_AnggaranRinci,Kd_Rincian,4,10,Short Text,26,13,0x02
+Ta_AnggaranRinci,Kd_SubRinci,5,10,Short Text,4,2,0x02
+Ta_AnggaranRinci,No_Urut,6,10,Short Text,6,3,0x02
+Ta_AnggaranRinci,Uraian,7,10,Short Text,108,54,0x02
+Ta_AnggaranRinci,SumberDana,8,10,Short Text,8,4,0x02
+Ta_AnggaranRinci,JmlSatuan,9,7,Double,8,,0x03
+Ta_AnggaranRinci,HrgSatuan,10,7,Double,8,,0x03
+Ta_AnggaranRinci,Satuan,11,10,Short Text,30,15,0x02
+Ta_AnggaranRinci,Anggaran,12,7,Double,8,,0x03
+Ta_AnggaranRinci,JmlSatuanPAK,13,7,Double,8,,0x03
+Ta_AnggaranRinci,HrgSatuanPAK,14,7,Double,8,,0x03
+Ta_AnggaranRinci,AnggaranStlhPAK,15,7,Double,8,,0x03
+Ta_AnggaranRinci,AnggaranPAK,16,7,Double,8,,0x03
+Ta_Bidang,Tahun,0,10,Short Text,8,4,0x02
+Ta_Bidang,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_Bidang,Kd_Bid,2,10,Short Text,20,10,0x02
+Ta_Bidang,Nama_Bidang,3,10,Short Text,200,100,0x02
+Ta_Desa,Tahun,0,10,Short Text,8,4,0x02
+Ta_Desa,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_Desa,Nm_Kades,2,10,Short Text,100,50,0x02
+Ta_Desa,Jbt_Kades,3,10,Short Text,100,50,0x02
+Ta_Desa,Nm_Sekdes,4,10,Short Text,100,50,0x02
+Ta_Desa,NIP_Sekdes,5,10,Short Text,36,18,0x02
+Ta_Desa,Jbt_Sekdes,6,10,Short Text,100,50,0x02
+Ta_Desa,Nm_Kaur_Keu,7,10,Short Text,100,50,0x02
+Ta_Desa,Jbt_Kaur_Keu,8,10,Short Text,100,50,0x02
+Ta_Desa,Nm_Bendahara,9,10,Short Text,100,50,0x02
+Ta_Desa,Jbt_Bendahara,10,10,Short Text,100,50,0x02
+Ta_Desa,No_Perdes,11,10,Short Text,60,30,0x02
+Ta_Desa,Tgl_Perdes,12,8,Date/Time,8,,0x03
+Ta_Desa,No_Perdes_PB,13,10,Short Text,60,30,0x02
+Ta_Desa,Tgl_Perdes_PB,14,8,Date/Time,8,,0x03
+Ta_Desa,No_Perdes_PJ,15,10,Short Text,60,30,0x02
+Ta_Desa,Tgl_Perdes_PJ,16,8,Date/Time,8,,0x03
+Ta_Desa,Alamat,17,10,Short Text,100,50,0x02
+Ta_Desa,Ibukota,18,10,Short Text,60,30,0x02
+Ta_Desa,Status,19,10,Short Text,16,8,0x02
+Ta_Desa,NPWP,20,10,Short Text,60,30,0x02
+Ta_JurnalBukti,Tahun,0,10,Short Text,8,4,0x02
+Ta_JurnalBukti,Kd_Desa,1,10,Short Text,24,12,0x02
+Ta_JurnalBukti,KdSource,2,10,Short Text,8,4,0x02
+Ta_JurnalBukti,No_Bukti,3,10,Short Text,60,30,0x02
+Ta_JurnalBukti,Tgl_Bukti,4,8,Date/Time,8,,0x03
+Ta_JurnalBukti,Uraian,5,10,Short Text,500,250,0x02
+Ta_JurnalBukti,Posted,6,1,Boolean,1,,0x03
+Ta_JurnalBuktiRinci,Tahun,0,10,Short Text,8,4,0x02
+Ta_JurnalBuktiRinci,Kd_Desa,1,10,Short Text,24,12,0x02
+Ta_JurnalBuktiRinci,No_Bukti,2,10,Short Text,60,30,0x02
+Ta_JurnalBuktiRinci,NoID,3,10,Short Text,6,3,0x02
+Ta_JurnalBuktiRinci,Kd_Keg,4,10,Short Text,40,20,0x02
+Ta_JurnalBuktiRinci,Kd_Rincian,5,10,Short Text,26,13,0x02
+Ta_JurnalBuktiRinci,Sumberdana,6,10,Short Text,8,4,0x02
+Ta_JurnalBuktiRinci,D_K,7,10,Short Text,2,1,0x02
+Ta_JurnalBuktiRinci,Debet,8,7,Double,8,,0x03
+Ta_JurnalBuktiRinci,Kredit,9,7,Double,8,,0x03
+Ta_JurnalUmum,Tahun,0,10,Short Text,8,4,0x02
+Ta_JurnalUmum,KdBuku,1,10,Short Text,20,10,0x02
+Ta_JurnalUmum,Kd_Desa,2,10,Short Text,24,12,0x02
+Ta_JurnalUmum,Tanggal,3,8,Date/Time,8,,0x03
+Ta_JurnalUmum,JnsBukti,4,10,Short Text,10,5,0x02
+Ta_JurnalUmum,NoBukti,5,10,Short Text,60,30,0x02
+Ta_JurnalUmum,Keterangan,6,10,Short Text,500,250,0x02
+Ta_JurnalUmum,DK,7,10,Short Text,2,1,0x02
+Ta_JurnalUmum,Debet,8,7,Double,8,,0x03
+Ta_JurnalUmum,Kredit,9,7,Double,8,,0x03
+Ta_JurnalUmum,Jenis,10,10,Short Text,6,3,0x02
+Ta_JurnalUmum,Posted,11,1,Boolean,1,,0x03
+Ta_JurnalUmumRinci,Tahun,0,10,Short Text,8,4,0x02
+Ta_JurnalUmumRinci,NoBukti,1,10,Short Text,60,30,0x02
+Ta_JurnalUmumRinci,Kd_Keg,2,10,Short Text,40,20,0x02
+Ta_JurnalUmumRinci,RincianSD,3,10,Short Text,32,16,0x02
+Ta_JurnalUmumRinci,NoID,4,10,Short Text,6,3,0x02
+Ta_JurnalUmumRinci,Kd_Desa,5,10,Short Text,24,12,0x02
+Ta_JurnalUmumRinci,Akun,6,10,Short Text,4,2,0x02
+Ta_JurnalUmumRinci,Kd_Rincian,7,10,Short Text,26,13,0x02
+Ta_JurnalUmumRinci,Sumberdana,8,10,Short Text,8,4,0x02
+Ta_JurnalUmumRinci,DK,9,10,Short Text,2,1,0x02
+Ta_JurnalUmumRinci,Debet,10,7,Double,8,,0x03
+Ta_JurnalUmumRinci,Kredit,11,7,Double,8,,0x03
+Ta_Kegiatan,Tahun,0,10,Short Text,8,4,0x02
+Ta_Kegiatan,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_Kegiatan,Kd_Bid,2,10,Short Text,20,10,0x02
+Ta_Kegiatan,Kd_Keg,3,10,Short Text,36,18,0x02
+Ta_Kegiatan,ID_Keg,4,10,Short Text,16,8,0x02
+Ta_Kegiatan,Nama_Kegiatan,5,10,Short Text,200,100,0x02
+Ta_Kegiatan,Pagu,6,7,Double,8,,0x03
+Ta_Kegiatan,Pagu_PAK,7,7,Double,8,,0x03
+Ta_Kegiatan,Nm_PPTKD,8,10,Short Text,100,50,0x02
+Ta_Kegiatan,NIP_PPTKD,9,10,Short Text,36,18,0x02
+Ta_Kegiatan,Lokasi,10,10,Short Text,100,50,0x02
+Ta_Kegiatan,Waktu,11,10,Short Text,60,30,0x02
+Ta_Kegiatan,Sumberdana,13,10,Short Text,40,20,0x02
+Ta_Kegiatan,Keluaran,14,10,Short Text,160,80,0x02
+Ta_KegiatanOutput,Tahun,0,10,Short Text,8,4,0x02
+Ta_KegiatanOutput,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_KegiatanOutput,Kd_Keg,2,10,Short Text,36,18,0x02
+Ta_KegiatanOutput,Kd_Sumber,3,10,Short Text,8,4,0x02
+Ta_KegiatanOutput,No_ID,4,10,Short Text,4,2,0x02
+Ta_KegiatanOutput,Nama_Paket,5,10,Short Text,200,100,0x02
+Ta_KegiatanOutput,Pola_Kegiatan,6,10,Short Text,50,25,0x02
+Ta_KegiatanOutput,Kode_Output,7,10,Short Text,20,10,0x02
+Ta_KegiatanOutput,Uraian_Output,8,10,Short Text,160,80,0x02
+Ta_KegiatanOutput,Satuan,9,10,Short Text,40,20,0x02
+Ta_KegiatanOutput,Nilai,10,7,Double,8,,0x03
+Ta_KegiatanOutput,RealisasiS1,11,7,Double,8,,0x03
+Ta_KegiatanOutput,RealisasiS2,12,7,Double,8,,0x03
+Ta_KegiatanOutput,Volume,13,7,Double,8,,0x03
+Ta_KegiatanOutput,FisikS1,14,7,Double,8,,0x03
+Ta_KegiatanOutput,FisikS2,15,7,Double,8,,0x03
+Ta_KegiatanOutput,Sifat,16,10,Short Text,60,30,0x02
+Ta_KegiatanOutput,Keterangan,17,10,Short Text,100,50,0x02
+Ta_Mutasi,Tahun,0,10,Short Text,8,4,0x02
+Ta_Mutasi,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_Mutasi,No_Bukti,2,10,Short Text,60,30,0x02
+Ta_Mutasi,Tgl_Bukti,3,8,Date/Time,8,,0x03
+Ta_Mutasi,Keterangan,4,10,Short Text,400,200,0x02
+Ta_Mutasi,Kd_Bank,5,10,Short Text,24,12,0x02
+Ta_Mutasi,Kd_Rincian,6,10,Short Text,24,12,0x02
+Ta_Mutasi,Kd_Keg,7,10,Short Text,36,18,0x02
+Ta_Mutasi,Sumberdana,8,10,Short Text,8,4,0x02
+Ta_Mutasi,Kd_Mutasi,9,6,Single,4,,0x03
+Ta_Mutasi,Nilai,10,7,Double,8,,0x03
+Ta_Pajak,Tahun,0,10,Short Text,8,4,0x02
+Ta_Pajak,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_Pajak,No_SSP,2,10,Short Text,60,30,0x02
+Ta_Pajak,Tgl_SSP,3,8,Date/Time,8,,0x03
+Ta_Pajak,Keterangan,4,10,Short Text,500,250,0x02
+Ta_Pajak,Nama_WP,5,10,Short Text,80,40,0x02
+Ta_Pajak,Alamat_WP,6,10,Short Text,80,40,0x02
+Ta_Pajak,NPWP,7,10,Short Text,60,30,0x02
+Ta_Pajak,Kd_MAP,8,10,Short Text,40,20,0x02
+Ta_Pajak,Nm_Penyetor,9,10,Short Text,80,40,0x02
+Ta_Pajak,Jn_Transaksi,10,10,Short Text,20,10,0x02
+Ta_Pajak,Kd_Rincian,11,10,Short Text,24,12,0x02
+Ta_Pajak,Jumlah,12,7,Double,8,,0x03
+Ta_Pajak,KdBayar,13,4,Long Integer,4,,0x03
+Ta_PajakRinci,Tahun,0,10,Short Text,8,4,0x02
+Ta_PajakRinci,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_PajakRinci,No_SSP,2,10,Short Text,60,30,0x02
+Ta_PajakRinci,No_Bukti,3,10,Short Text,60,30,0x02
+Ta_PajakRinci,Kd_Rincian,4,10,Short Text,24,12,0x02
+Ta_PajakRinci,Nilai,5,7,Double,8,,0x03
+Ta_Pemda,Tahun,0,10,Short Text,8,4,0x02
+Ta_Pemda,Kd_Prov,1,10,Short Text,8,4,0x02
+Ta_Pemda,Kd_Kab,2,10,Short Text,8,4,0x02
+Ta_Pemda,Nama_Pemda,3,10,Short Text,200,100,0x02
+Ta_Pemda,Nama_Provinsi,4,10,Short Text,400,200,0x02
+Ta_Pemda,Ibukota,5,10,Short Text,60,30,0x02
+Ta_Pemda,Alamat,6,10,Short Text,100,50,0x02
+Ta_Pemda,Nm_Bupati,7,10,Short Text,100,50,0x02
+Ta_Pemda,Jbt_Bupati,8,10,Short Text,200,100,0x02
+Ta_Pemda,Logo,9,11,OLE Object,0,,0x02
+Ta_Pemda,C_Kode,10,10,Short Text,400,200,0x02
+Ta_Pemda,C_Pemda,11,10,Short Text,400,200,0x02
+Ta_Pemda,C_Data,12,10,Short Text,400,200,0x02
+Ta_Pencairan,Tahun,0,10,Short Text,8,4,0x02
+Ta_Pencairan,No_Cek,1,10,Short Text,60,30,0x02
+Ta_Pencairan,No_SPP,2,10,Short Text,60,30,0x02
+Ta_Pencairan,Tgl_Cek,3,8,Date/Time,8,,0x03
+Ta_Pencairan,Kd_Desa,4,10,Short Text,16,8,0x02
+Ta_Pencairan,Keterangan,5,10,Short Text,500,250,0x02
+Ta_Pencairan,Jumlah,6,7,Double,8,,0x03
+Ta_Pencairan,Potongan,7,7,Double,8,,0x03
+Ta_Pencairan,KdBayar,8,6,Single,4,,0x03
+Ta_Perangkat,Tahun,0,10,Short Text,8,4,0x02
+Ta_Perangkat,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_Perangkat,Kd_Jabatan,2,10,Short Text,4,2,0x02
+Ta_Perangkat,No_ID,3,10,Short Text,4,2,0x02
+Ta_Perangkat,Nama_Perangkat,4,10,Short Text,80,40,0x02
+Ta_Perangkat,Alamat_Perangkat,5,10,Short Text,100,50,0x02
+Ta_Perangkat,Nomor_HP,6,10,Short Text,40,20,0x02
+Ta_Perangkat,Rek_Bank,7,10,Short Text,40,20,0x02
+Ta_Perangkat,Nama_Bank,8,10,Short Text,80,40,0x02
+Ta_RAB,Tahun,0,10,Short Text,8,4,0x02
+Ta_RAB,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_RAB,Kd_Keg,2,10,Short Text,36,18,0x02
+Ta_RAB,Kd_Rincian,3,10,Short Text,24,12,0x02
+Ta_RAB,Anggaran,4,7,Double,8,,0x03
+Ta_RAB,AnggaranPAK,5,7,Double,8,,0x03
+Ta_RAB,AnggaranStlhPAK,6,7,Double,8,,0x03
+Ta_RABRinci,Tahun,0,10,Short Text,8,4,0x02
+Ta_RABRinci,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_RABRinci,Kd_Keg,2,10,Short Text,36,18,0x02
+Ta_RABRinci,Kd_Rincian,3,10,Short Text,24,12,0x02
+Ta_RABRinci,Kd_SubRinci,4,10,Short Text,4,2,0x02
+Ta_RABRinci,No_Urut,5,10,Short Text,4,2,0x02
+Ta_RABRinci,SumberDana,6,10,Short Text,8,4,0x02
+Ta_RABRinci,Uraian,7,10,Short Text,100,50,0x02
+Ta_RABRinci,Satuan,8,10,Short Text,30,15,0x02
+Ta_RABRinci,JmlSatuan,9,7,Double,8,,0x03
+Ta_RABRinci,HrgSatuan,10,7,Double,8,,0x03
+Ta_RABRinci,Anggaran,11,7,Double,8,,0x03
+Ta_RABRinci,JmlSatuanPAK,12,7,Double,8,,0x03
+Ta_RABRinci,HrgSatuanPAK,13,7,Double,8,,0x03
+Ta_RABRinci,AnggaranStlhPAK,14,7,Double,8,,0x03
+Ta_RABRinci,AnggaranPAK,15,7,Double,8,,0x03
+Ta_RABRinci,Kode_SBU,16,10,Short Text,24,12,0x02
+Ta_RABSub,Tahun,0,10,Short Text,8,4,0x02
+Ta_RABSub,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_RABSub,Kd_Keg,2,10,Short Text,36,18,0x02
+Ta_RABSub,Kd_Rincian,3,10,Short Text,24,12,0x02
+Ta_RABSub,Kd_SubRinci,4,10,Short Text,4,2,0x02
+Ta_RABSub,Nama_SubRinci,5,10,Short Text,100,50,0x02
+Ta_RABSub,Anggaran,6,7,Double,8,,0x03
+Ta_RABSub,AnggaranPAK,7,7,Double,8,,0x03
+Ta_RABSub,AnggaranStlhPAK,8,7,Double,8,,0x03
+Ta_RPJM_Bidang,Kd_Desa,0,10,Short Text,16,8,0x02
+Ta_RPJM_Bidang,Kd_Bid,1,10,Short Text,20,10,0x02
+Ta_RPJM_Bidang,Nama_Bidang,2,10,Short Text,200,100,0x02
+Ta_RPJM_Kegiatan,Kd_Desa,0,10,Short Text,16,8,0x02
+Ta_RPJM_Kegiatan,Kd_Bid,1,10,Short Text,20,10,0x02
+Ta_RPJM_Kegiatan,Kd_Keg,2,10,Short Text,36,18,0x02
+Ta_RPJM_Kegiatan,ID_Keg,3,10,Short Text,16,8,0x02
+Ta_RPJM_Kegiatan,Nama_Kegiatan,4,10,Short Text,200,100,0x02
+Ta_RPJM_Kegiatan,Lokasi,5,10,Short Text,100,50,0x02
+Ta_RPJM_Kegiatan,Keluaran,6,10,Short Text,100,50,0x02
+Ta_RPJM_Kegiatan,Kd_Sas,7,10,Short Text,36,18,0x02
+Ta_RPJM_Kegiatan,Sasaran,8,10,Short Text,100,50,0x02
+Ta_RPJM_Kegiatan,Tahun1,9,1,Boolean,1,,0x03
+Ta_RPJM_Kegiatan,Tahun2,10,1,Boolean,1,,0x03
+Ta_RPJM_Kegiatan,Tahun3,11,1,Boolean,1,,0x03
+Ta_RPJM_Kegiatan,Tahun4,12,1,Boolean,1,,0x03
+Ta_RPJM_Kegiatan,Tahun5,13,1,Boolean,1,,0x03
+Ta_RPJM_Kegiatan,Tahun6,14,1,Boolean,1,,0x03
+Ta_RPJM_Kegiatan,Swakelola,15,1,Boolean,1,,0x03
+Ta_RPJM_Kegiatan,Kerjasama,16,1,Boolean,1,,0x03
+Ta_RPJM_Kegiatan,Pihak_Ketiga,17,1,Boolean,1,,0x03
+Ta_RPJM_Kegiatan,Sumberdana,18,10,Short Text,60,30,0x02
+Ta_RPJM_Misi,ID_Misi,0,10,Short Text,24,12,0x02
+Ta_RPJM_Misi,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_RPJM_Misi,ID_Visi,2,10,Short Text,20,10,0x02
+Ta_RPJM_Misi,No_Misi,3,10,Short Text,4,2,0x02
+Ta_RPJM_Misi,Uraian_Misi,4,10,Short Text,500,250,0x02
+Ta_RPJM_Pagu_Indikatif,Kd_Desa,0,10,Short Text,16,8,0x02
+Ta_RPJM_Pagu_Indikatif,Kd_Keg,1,10,Short Text,36,18,0x02
+Ta_RPJM_Pagu_Indikatif,Kd_Sumber,2,10,Short Text,8,4,0x02
+Ta_RPJM_Pagu_Indikatif,Tahun1,3,7,Double,8,,0x03
+Ta_RPJM_Pagu_Indikatif,Tahun2,4,7,Double,8,,0x03
+Ta_RPJM_Pagu_Indikatif,Tahun3,5,7,Double,8,,0x03
+Ta_RPJM_Pagu_Indikatif,Tahun4,6,7,Double,8,,0x03
+Ta_RPJM_Pagu_Indikatif,Tahun5,7,7,Double,8,,0x03
+Ta_RPJM_Pagu_Indikatif,Tahun6,8,7,Double,8,,0x03
+Ta_RPJM_Pagu_Indikatif,Pola,9,10,Short Text,10,5,0x02
+Ta_RPJM_Pagu_Tahunan,Kd_Desa,0,10,Short Text,16,8,0x02
+Ta_RPJM_Pagu_Tahunan,Kd_Keg,1,10,Short Text,36,18,0x02
+Ta_RPJM_Pagu_Tahunan,Kd_Tahun,2,10,Short Text,8,4,0x02
+Ta_RPJM_Pagu_Tahunan,Kd_Sumber,3,10,Short Text,8,4,0x02
+Ta_RPJM_Pagu_Tahunan,Biaya,4,7,Double,8,,0x03
+Ta_RPJM_Pagu_Tahunan,Volume,5,7,Double,8,,0x03
+Ta_RPJM_Pagu_Tahunan,Satuan,6,10,Short Text,40,20,0x02
+Ta_RPJM_Pagu_Tahunan,Lokasi_Spesifik,7,10,Short Text,100,50,0x02
+Ta_RPJM_Pagu_Tahunan,Jml_Sas_Pria,8,7,Double,8,,0x03
+Ta_RPJM_Pagu_Tahunan,Jml_Sas_Wanita,9,7,Double,8,,0x03
+Ta_RPJM_Pagu_Tahunan,Jml_Sas_ARTM,10,7,Double,8,,0x03
+Ta_RPJM_Pagu_Tahunan,Waktu,11,10,Short Text,60,30,0x02
+Ta_RPJM_Pagu_Tahunan,Mulai,12,8,Date/Time,8,,0x03
+Ta_RPJM_Pagu_Tahunan,Selesai,13,8,Date/Time,8,,0x03
+Ta_RPJM_Pagu_Tahunan,Pola_Kegiatan,14,10,Short Text,60,30,0x02
+Ta_RPJM_Pagu_Tahunan,Pelaksana,15,10,Short Text,100,50,0x02
+Ta_RPJM_Sasaran,ID_Sasaran,0,10,Short Text,36,18,0x02
+Ta_RPJM_Sasaran,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_RPJM_Sasaran,ID_Tujuan,2,10,Short Text,32,16,0x02
+Ta_RPJM_Sasaran,No_Sasaran,3,10,Short Text,4,2,0x02
+Ta_RPJM_Sasaran,Uraian_Sasaran,4,10,Short Text,500,250,0x02
+Ta_RPJM_Tujuan,ID_Tujuan,0,10,Short Text,32,16,0x02
+Ta_RPJM_Tujuan,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_RPJM_Tujuan,ID_Misi,2,10,Short Text,24,12,0x02
+Ta_RPJM_Tujuan,No_Tujuan,3,10,Short Text,4,2,0x02
+Ta_RPJM_Tujuan,Uraian_Tujuan,4,10,Short Text,500,250,0x02
+Ta_RPJM_Visi,ID_Visi,0,10,Short Text,20,10,0x02
+Ta_RPJM_Visi,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_RPJM_Visi,No_Visi,2,10,Short Text,4,2,0x02
+Ta_RPJM_Visi,Uraian_Visi,3,10,Short Text,500,250,0x02
+Ta_RPJM_Visi,TahunA,4,10,Short Text,8,4,0x02
+Ta_RPJM_Visi,TahunN,5,10,Short Text,8,4,0x02
+Ta_SPB,Tahun,0,10,Short Text,8,4,0x02
+Ta_SPB,No_Bukti,1,10,Short Text,60,30,0x02
+Ta_SPB,Tgl_Bukti,2,8,Date/Time,8,,0x03
+Ta_SPB,Jn_SPB,3,10,Short Text,8,4,0x02
+Ta_SPB,Kd_Desa,4,10,Short Text,16,8,0x02
+Ta_SPB,Uraian,5,10,Short Text,500,250,0x02
+Ta_SPB,Sumberdana,6,10,Short Text,8,4,0x02
+Ta_SPB,Jumlah,7,7,Double,8,,0x03
+Ta_SPB,Status,8,10,Short Text,2,1,0x02
+Ta_SPBRinci,Tahun,0,10,Short Text,8,4,0x02
+Ta_SPBRinci,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_SPBRinci,No_Bukti,2,10,Short Text,60,30,0x02
+Ta_SPBRinci,Kd_Keg,3,10,Short Text,36,18,0x02
+Ta_SPBRinci,Kd_Rincian,4,10,Short Text,24,12,0x02
+Ta_SPBRinci,No_ID,5,10,Short Text,8,4,0x02
+Ta_SPBRinci,Nama_Barang,6,10,Short Text,100,50,0x02
+Ta_SPBRinci,Nilai,7,7,Double,8,,0x03
+Ta_SPJ,Tahun,0,10,Short Text,8,4,0x02
+Ta_SPJ,No_SPJ,1,10,Short Text,60,30,0x02
+Ta_SPJ,Tgl_SPJ,2,8,Date/Time,8,,0x03
+Ta_SPJ,Kd_Desa,3,10,Short Text,16,8,0x02
+Ta_SPJ,No_SPP,4,10,Short Text,60,30,0x02
+Ta_SPJ,Keterangan,5,10,Short Text,500,250,0x02
+Ta_SPJ,Jumlah,6,7,Double,8,,0x03
+Ta_SPJ,Potongan,7,7,Double,8,,0x03
+Ta_SPJ,Status,8,10,Short Text,4,2,0x02
+Ta_SPJBukti,Tahun,0,10,Short Text,8,4,0x02
+Ta_SPJBukti,No_SPJ,1,10,Short Text,60,30,0x02
+Ta_SPJBukti,Kd_Keg,2,10,Short Text,40,20,0x02
+Ta_SPJBukti,Kd_Rincian,3,10,Short Text,24,12,0x02
+Ta_SPJBukti,No_Bukti,4,10,Short Text,60,30,0x02
+Ta_SPJBukti,Tgl_Bukti,5,8,Date/Time,8,,0x03
+Ta_SPJBukti,Sumberdana,6,10,Short Text,8,4,0x02
+Ta_SPJBukti,Kd_Desa,7,10,Short Text,24,12,0x02
+Ta_SPJBukti,Nm_Penerima,8,10,Short Text,80,40,0x02
+Ta_SPJBukti,Alamat,9,10,Short Text,100,50,0x02
+Ta_SPJBukti,Rek_Bank,10,10,Short Text,40,20,0x02
+Ta_SPJBukti,Nm_Bank,11,10,Short Text,80,40,0x02
+Ta_SPJBukti,NPWP,12,10,Short Text,40,20,0x02
+Ta_SPJBukti,Keterangan,13,10,Short Text,300,150,0x02
+Ta_SPJBukti,Nilai,14,7,Double,8,,0x03
+Ta_SPJPot,Tahun,0,10,Short Text,8,4,0x02
+Ta_SPJPot,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_SPJPot,No_SPJ,2,10,Short Text,60,30,0x02
+Ta_SPJPot,Kd_Keg,3,10,Short Text,36,18,0x02
+Ta_SPJPot,No_Bukti,4,10,Short Text,60,30,0x02
+Ta_SPJPot,Kd_Rincian,5,10,Short Text,36,18,0x02
+Ta_SPJPot,Nilai,6,7,Double,8,,0x03
+Ta_SPJRinci,Tahun,0,10,Short Text,8,4,0x02
+Ta_SPJRinci,No_SPJ,1,10,Short Text,60,30,0x02
+Ta_SPJRinci,Kd_Keg,2,10,Short Text,40,20,0x02
+Ta_SPJRinci,Kd_Rincian,3,10,Short Text,24,12,0x02
+Ta_SPJRinci,Sumberdana,4,10,Short Text,8,4,0x02
+Ta_SPJRinci,Kd_Desa,5,10,Short Text,24,12,0x02
+Ta_SPJRinci,No_SPP,6,10,Short Text,60,30,0x02
+Ta_SPJRinci,JmlCair,7,7,Double,8,,0x03
+Ta_SPJRinci,Nilai,8,7,Double,8,,0x03
+Ta_SPJRinci,Sisa,9,7,Double,8,,0x03
+Ta_SPJSisa,Tahun,0,10,Short Text,8,4,0x02
+Ta_SPJSisa,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_SPJSisa,No_Bukti,2,10,Short Text,60,30,0x02
+Ta_SPJSisa,Tgl_Bukti,3,8,Date/Time,8,,0x03
+Ta_SPJSisa,No_SPJ,4,10,Short Text,60,30,0x02
+Ta_SPJSisa,Tgl_SPJ,5,8,Date/Time,8,,0x03
+Ta_SPJSisa,No_SPP,6,10,Short Text,60,30,0x02
+Ta_SPJSisa,Tgl_SPP,7,8,Date/Time,8,,0x03
+Ta_SPJSisa,Kd_Keg,8,10,Short Text,36,18,0x02
+Ta_SPJSisa,Keterangan,9,10,Short Text,500,250,0x02
+Ta_SPJSisa,Nilai,10,7,Double,8,,0x03
+Ta_SPP,Tahun,0,10,Short Text,8,4,0x02
+Ta_SPP,No_SPP,1,10,Short Text,60,30,0x02
+Ta_SPP,Tgl_SPP,2,8,Date/Time,8,,0x03
+Ta_SPP,Jn_SPP,3,10,Short Text,8,4,0x02
+Ta_SPP,Kd_Desa,4,10,Short Text,16,8,0x02
+Ta_SPP,Keterangan,5,10,Short Text,500,250,0x02
+Ta_SPP,Jumlah,6,7,Double,8,,0x03
+Ta_SPP,Potongan,7,7,Double,8,,0x03
+Ta_SPP,Status,8,10,Short Text,2,1,0x02
+Ta_SPPBukti,Tahun,0,10,Short Text,8,4,0x02
+Ta_SPPBukti,Kd_Desa,1,10,Short Text,24,12,0x02
+Ta_SPPBukti,No_SPP,2,10,Short Text,60,30,0x02
+Ta_SPPBukti,Kd_Keg,3,10,Short Text,36,18,0x02
+Ta_SPPBukti,Kd_Rincian,4,10,Short Text,24,12,0x02
+Ta_SPPBukti,Sumberdana,5,10,Short Text,8,4,0x02
+Ta_SPPBukti,No_Bukti,6,10,Short Text,60,30,0x02
+Ta_SPPBukti,Tgl_Bukti,7,8,Date/Time,8,,0x03
+Ta_SPPBukti,Nm_Penerima,8,10,Short Text,80,40,0x02
+Ta_SPPBukti,Alamat,9,10,Short Text,100,50,0x02
+Ta_SPPBukti,Rek_Bank,10,10,Short Text,40,20,0x02
+Ta_SPPBukti,Nm_Bank,11,10,Short Text,80,40,0x02
+Ta_SPPBukti,NPWP,12,10,Short Text,40,20,0x02
+Ta_SPPBukti,Keterangan,13,10,Short Text,300,150,0x02
+Ta_SPPBukti,Nilai,14,7,Double,8,,0x03
+Ta_SPPPot,Tahun,0,10,Short Text,8,4,0x02
+Ta_SPPPot,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_SPPPot,No_SPP,2,10,Short Text,60,30,0x02
+Ta_SPPPot,Kd_Keg,3,10,Short Text,36,18,0x02
+Ta_SPPPot,No_Bukti,4,10,Short Text,60,30,0x02
+Ta_SPPPot,Kd_Rincian,5,10,Short Text,36,18,0x02
+Ta_SPPPot,Nilai,6,7,Double,8,,0x03
+Ta_SPPRinci,Tahun,0,10,Short Text,8,4,0x02
+Ta_SPPRinci,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_SPPRinci,No_SPP,2,10,Short Text,60,30,0x02
+Ta_SPPRinci,Kd_Keg,3,10,Short Text,36,18,0x02
+Ta_SPPRinci,Kd_Rincian,4,10,Short Text,24,12,0x02
+Ta_SPPRinci,Sumberdana,5,10,Short Text,8,4,0x02
+Ta_SPPRinci,Nilai,6,7,Double,8,,0x03
+Ta_STS,Tahun,0,10,Short Text,8,4,0x02
+Ta_STS,No_Bukti,1,10,Short Text,60,30,0x02
+Ta_STS,Tgl_Bukti,2,8,Date/Time,8,,0x03
+Ta_STS,Kd_Desa,3,10,Short Text,24,12,0x02
+Ta_STS,Uraian,4,10,Short Text,500,250,0x02
+Ta_STS,NoRek_Bank,5,10,Short Text,40,20,0x02
+Ta_STS,Nama_Bank,6,10,Short Text,80,40,0x02
+Ta_STS,Jumlah,7,7,Double,8,,0x03
+Ta_STS,Nm_Bendahara,8,10,Short Text,60,30,0x02
+Ta_STS,Jbt_Bendahara,9,10,Short Text,70,35,0x02
+Ta_STSRinci,Tahun,0,10,Short Text,8,4,0x02
+Ta_STSRinci,Kd_Desa,1,10,Short Text,24,12,0x02
+Ta_STSRinci,No_Bukti,2,10,Short Text,60,30,0x02
+Ta_STSRinci,No_TBP,3,10,Short Text,60,30,0x02
+Ta_STSRinci,Uraian,4,10,Short Text,100,50,0x02
+Ta_STSRinci,Nilai,5,7,Double,8,,0x03
+Ta_SaldoAwal,Tahun,0,10,Short Text,8,4,0x02
+Ta_SaldoAwal,Kd_Desa,1,10,Short Text,16,8,0x02
+Ta_SaldoAwal,Kd_Rincian,2,10,Short Text,24,12,0x02
+Ta_SaldoAwal,Jenis,3,10,Short Text,12,6,0x02
+Ta_SaldoAwal,Anggaran,4,7,Double,8,,0x03
+Ta_SaldoAwal,Debet,5,7,Double,8,,0x03
+Ta_SaldoAwal,Kredit,6,7,Double,8,,0x03
+Ta_SaldoAwal,Tgl_Bukti,7,8,Date/Time,8,,0x03
+Ta_TBP,Tahun,0,10,Short Text,8,4,0x02
+Ta_TBP,No_Bukti,1,10,Short Text,60,30,0x02
+Ta_TBP,Tgl_Bukti,2,8,Date/Time,8,,0x03
+Ta_TBP,Kd_Desa,3,10,Short Text,24,12,0x02
+Ta_TBP,Uraian,4,10,Short Text,500,250,0x02
+Ta_TBP,Nm_Penyetor,5,10,Short Text,100,50,0x02
+Ta_TBP,Alamat_Penyetor,6,10,Short Text,100,50,0x02
+Ta_TBP,TTD_Penyetor,7,10,Short Text,70,35,0x02
+Ta_TBP,NoRek_Bank,8,10,Short Text,40,20,0x02
+Ta_TBP,Nama_Bank,9,10,Short Text,80,40,0x02
+Ta_TBP,Jumlah,10,7,Double,8,,0x03
+Ta_TBP,Nm_Bendahara,11,10,Short Text,60,30,0x02
+Ta_TBP,Jbt_Bendahara,12,10,Short Text,70,35,0x02
+Ta_TBP,Status,13,10,Short Text,2,1,0x02
+Ta_TBP,KdBayar,14,6,Single,4,,0x03
+Ta_TBP,Ref_Bayar,15,10,Short Text,60,30,0x02
+Ta_TBPRinci,Tahun,0,10,Short Text,8,4,0x02
+Ta_TBPRinci,No_Bukti,1,10,Short Text,60,30,0x02
+Ta_TBPRinci,Kd_Desa,2,10,Short Text,24,12,0x02
+Ta_TBPRinci,Kd_Keg,3,10,Short Text,40,20,0x02
+Ta_TBPRinci,Kd_Rincian,4,10,Short Text,26,13,0x02
+Ta_TBPRinci,RincianSD,5,10,Short Text,32,16,0x02
+Ta_TBPRinci,SumberDana,6,10,Short Text,8,4,0x02
+Ta_TBPRinci,Nilai,7,7,Double,8,,0x03
+Ta_Triwulan,KURincianSD,0,10,Short Text,100,50,0x02
+Ta_Triwulan,Tahun,1,10,Short Text,8,4,0x02
+Ta_Triwulan,Sifat,2,10,Short Text,12,6,0x02
+Ta_Triwulan,SumberDana,3,10,Short Text,8,4,0x02
+Ta_Triwulan,Kd_Desa,4,10,Short Text,24,12,0x02
+Ta_Triwulan,Kd_Keg,5,10,Short Text,36,18,0x02
+Ta_Triwulan,Kd_Rincian,6,10,Short Text,28,14,0x02
+Ta_Triwulan,Anggaran,7,7,Double,8,,0x03
+Ta_Triwulan,AnggaranPAK,8,7,Double,8,,0x03
+Ta_Triwulan,Tw1Rinci,9,7,Double,8,,0x03
+Ta_Triwulan,Tw2Rinci,10,7,Double,8,,0x03
+Ta_Triwulan,Tw3Rinci,11,7,Double,8,,0x03
+Ta_Triwulan,Tw4Rinci,12,7,Double,8,,0x03
+Ta_Triwulan,KunciData,13,7,Double,8,,0x03
+Ta_TriwulanArsip,KdPosting,0,10,Short Text,2,1,0x02
+Ta_TriwulanArsip,KURincianSD,1,10,Short Text,100,50,0x02
+Ta_TriwulanArsip,Tahun,2,10,Short Text,8,4,0x02
+Ta_TriwulanArsip,Sifat,3,10,Short Text,12,6,0x02
+Ta_TriwulanArsip,SumberDana,4,10,Short Text,8,4,0x02
+Ta_TriwulanArsip,Kd_Desa,5,10,Short Text,24,12,0x02
+Ta_TriwulanArsip,Kd_Keg,6,10,Short Text,36,18,0x02
+Ta_TriwulanArsip,Kd_Rincian,7,10,Short Text,28,14,0x02
+Ta_TriwulanArsip,Anggaran,8,7,Double,8,,0x03
+Ta_TriwulanArsip,AnggaranPAK,9,7,Double,8,,0x03
+Ta_TriwulanArsip,Tw1Rinci,10,7,Double,8,,0x03
+Ta_TriwulanArsip,Tw2Rinci,11,7,Double,8,,0x03
+Ta_TriwulanArsip,Tw3Rinci,12,7,Double,8,,0x03
+Ta_TriwulanArsip,Tw4Rinci,13,7,Double,8,,0x03
+Ta_TriwulanArsip,KunciData,14,7,Double,8,,0x03
+Ta_UserDesa,UserID,0,10,Short Text,40,20,0x02
+Ta_UserDesa,Kd_Kec,1,10,Short Text,16,8,0x02
+Ta_UserDesa,Kd_Desa,2,10,Short Text,24,12,0x02
+Ta_UserID,UserID,0,10,Short Text,40,20,0x02
+Ta_UserID,Nama,1,10,Short Text,50,25,0x02
+Ta_UserID,Password,2,10,Short Text,30,15,0x02
+Ta_UserID,Level,3,10,Short Text,30,15,0x02
+Ta_UserID,Keterangan,4,10,Short Text,100,50,0x02
+Ta_UserLog,TglLogin,0,8,Date/Time,8,,0x03
+Ta_UserLog,Komputer,1,10,Short Text,40,20,0x02
+Ta_UserLog,UserID,2,10,Short Text,30,15,0x02
+Ta_UserLog,Tahun,3,10,Short Text,8,4,0x02
+Ta_UserLog,AplVer,4,10,Short Text,30,15,0x02
+Ta_UserLog,DbVer,5,10,Short Text,30,15,0x02
+Ta_UserMenu,UserID,0,10,Short Text,40,20,0x02
+Ta_UserMenu,IDMenu,1,10,Short Text,20,10,0x02
+Ta_UserMenu,Otoritas,2,10,Short Text,8,4,0x02
