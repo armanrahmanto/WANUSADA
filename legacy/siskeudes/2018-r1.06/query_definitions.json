@@ -1,0 +1,5575 @@
+{
+  "Cek_Rincian_Null": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RABRinci",
+        "name2": "B",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RABSub",
+        "name2": "A",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Kd_Keg",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Kd_Rincian",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Kd_SubRinci",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Uraian",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kd_SubRinci",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 7,
+        "flag": 2,
+        "name1": "B",
+        "name2": "A",
+        "expression": "B.Kd_Keg = A.Kd_Keg",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 2,
+        "name1": "B",
+        "name2": "A",
+        "expression": "B.Kd_Desa = A.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 2,
+        "name1": "B",
+        "name2": "A",
+        "expression": "B.Tahun = A.Tahun",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 2,
+        "name1": "B",
+        "name2": "A",
+        "expression": "B.Kd_Rincian = A.Kd_Rincian",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 2,
+        "name1": "B",
+        "name2": "A",
+        "expression": "B.Kd_SubRinci = A.Kd_SubRinci",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 8,
+        "expression": "(((B.Kd_Desa)=\"<VILLAGE_CODE>\") AND ((B.Kd_Rincian) Like \"5.2.3.%\") AND ((A.Kd_SubRinci) Is Null))",
+        "order_hex": "00000001"
+      }
+    ]
+  },
+  "QrBKUBank": {
+    "jet_object_flags": 128,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 1,
+        "flag": 9,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 3,
+        "flag": 1,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name2": "X7YZ_____1",
+        "expression": "SELECT A.Tahun, A.Tgl_Bukti, 1 AS Kode, A.No_Bukti, A.Uraian, D.Nilai AS Debet, 0 AS Kredit, 0 AS Bunga, 0 AS Pajak, 0 AS Admin, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades\r\nFROM ((Ta_TBP AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa) INNER JOIN Ta_TBPRinci AS D ON A.No_Bukti = D.No_Bukti\r\nWHERE (((A.KdBayar)=2))\r\nUNION ALL\r\nSELECT A.Tahun, A.Tgl_Bukti, 2 AS Kode, A.No_Bukti,  A.Uraian,  A.Jumlah AS Debet, 0 AS Kredit,  0 AS Bunga, 0 AS Pajak, 0 AS Admin, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades\r\nFROM Ta_STS AS A INNER JOIN (Ref_Desa AS B INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa) ON A.Kd_Desa = B.Kd_Desa\r\nUNION ALL\r\nSELECT A.Tahun, A.Tgl_Bukti, 3 AS Kode, A.No_Bukti,  A.Keterangan AS Uraian, 0 AS Debet, A.Nilai AS Kredit, 0 AS Bunga, 0 AS Pajak, 0 AS Admin, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades \r\nFROM (Ta_Mutasi AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa\r\nWHERE (((A.Kd_Mutasi)=1))\r\nUNION ALL\r\nSELECT A.Tahun, A.Tgl_Bukti, 4 AS Kode, A.No_Bukti, A.Keterangan AS Uraian,  A.Nilai AS Debet, 0 AS Kredit,  0 AS Bunga, 0 AS Pajak, 0 AS Admin, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades \r\nFROM (Ta_Mutasi AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa\r\nWHERE (((A.Kd_Mutasi)=2))\r\nUNION ALL \r\nSELECT A.Tahun, A.Tgl_Bukti, 5 AS Kode, A.No_Bukti, A.Keterangan AS Uraian,  0 AS Debet, 0 AS Kredit,  A.Nilai AS Bunga, 0 AS Pajak, 0 AS Admin, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades \r\nFROM (Ta_Mutasi AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa\r\nWHERE (((A.Kd_Mutasi)=3))\r\nUNION ALL\r\nSELECT A.Tahun, A.Tgl_Bukti, 6 AS Kode, A.No_Bukti, A.Keterangan AS Uraian,  0 AS Debet, 0 AS Kredit,  0 AS Bunga, 0 AS Pajak, A.Nilai AS Admin, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades \r\nFROM (Ta_Mutasi AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa\r\nWHERE (((A.Kd_Mutasi)=4) AND (A.Kd_Rincian Like '5*'))\r\nUNION ALL\r\nSELECT A.Tahun, A.Tgl_Bukti, 7 AS Kode, A.No_Bukti, A.Keterangan AS Uraian,  0 AS Debet, 0 AS Kredit,  0 AS Bunga, A.Nilai AS Pajak, 0 AS Admin, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades \r\nFROM (Ta_Mutasi AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa\r\nWHERE (((A.Kd_Mutasi)=4) AND (A.Kd_Rincian Like '7*'))\r\nUNION ALL\r\nSELECT A.Tahun, A.Tgl_Cek AS Tgl_Bukti, 8 AS Kode, A.No_Cek AS No_Bukti, A.Keterangan AS Uraian,  0 AS Debet, A.Jumlah-A.Potongan AS Kredit, 0 AS Bunga, 0 AS Pajak, 0 AS Admin, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades\r\nFROM (Ta_Pencairan AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa\r\nWHERE (((A.KdBayar)=2))\r\nUNION ALL SELECT A.Tahun, A.Tgl_Bukti AS Tgl_Bukti, 9 AS Kode, A.No_SPP AS No_Bukti, F.Nama_Obyek AS Uraian, E.Nilai AS Debet, 0 AS Kredit, 0 AS Bunga, 0 AS Pajak, 0 AS Admin, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades\r\nFROM ((((Ta_SPPBukti AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Pencairan AS D ON A.No_SPP = D.No_SPP) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa) INNER JOIN Ta_SPPPot AS E ON A.No_Bukti = E.No_Bukti) INNER JOIN Ref_Rek4 AS F ON E.Kd_Rincian = F.Obyek WHERE (((D.KdBayar)=2))\r\n",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name2": "X7YZ_____2",
+        "expression": "SELECT A.Tahun, A.Tgl_SSP AS Tgl_Bukti, 10 AS Kode, A.No_SSP AS No_Bukti, A.Keterangan AS Uraian,  0 AS Debet, A.Jumlah AS Kredit,  0 AS Bunga, 0 AS Pajak, 0 AS Admin, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades \r\nFROM (Ta_Pajak AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa\r\nWHERE (((A.KdBayar)=2))",
+        "order_hex": "00000002"
+      }
+    ]
+  },
+  "QrBKU_Tunai": {
+    "jet_object_flags": 128,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 1,
+        "flag": 9,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 3,
+        "flag": 1,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name2": "X7YZ_____1",
+        "expression": "SELECT A.Tahun, A.Tgl_Bukti, 1 AS Kode, A.No_Bukti, A.Uraian, D.Kd_Rincian, Ref_Rek4.Nama_Obyek AS Nama_Rincian, D.Nilai AS Debet, 0 AS Kredit, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades\r\nFROM (((Ta_TBP AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa) INNER JOIN Ta_TBPRinci AS D ON A.No_Bukti = D.No_Bukti) INNER JOIN Ref_Rek4 ON D.Kd_Rincian = Ref_Rek4.Obyek\r\nWHERE (((A.KdBayar)=1))\r\nUNION ALL\r\nSELECT A.Tahun, A.Tgl_Bukti, 2 AS Kode, A.No_Bukti,  A.Uraian,  '1.1.1.01.' AS Kd_Rincian, 'Kas di Bendahara' AS Nama_Rincian, 0 AS Debet, A.Jumlah AS Kredit,  B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades\r\nFROM Ta_STS AS A INNER JOIN (Ref_Desa AS B INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa) ON A.Kd_Desa = B.Kd_Desa\r\nUNION ALL\r\nSELECT A.Tahun, A.Tgl_Bukti, 3 AS Kode, A.No_Bukti,  A.Keterangan AS Uraian,  '1.1.1.01.' AS Kd_Rincian, 'Kas di Bendahara' AS Nama_Rincian, A.Nilai AS Debet, 0 AS Kredit, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades \r\nFROM (Ta_Mutasi AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa\r\nWHERE (((A.Kd_Mutasi)=1))\r\nUNION ALL\r\nSELECT A.Tahun, A.Tgl_Bukti, 4 AS Kode, A.No_Bukti, A.Keterangan AS Uraian,  '1.1.1.01.' AS Kd_Rincian, 'Kas di Bendahara' AS Nama_Rincian, 0 AS Debet, A.Nilai AS Kredit,  B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades \r\nFROM (Ta_Mutasi AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa\r\nWHERE (((A.Kd_Mutasi)=2))\r\nUNION ALL \r\nSELECT A.Tahun, A.Tgl_Cek AS Tgl_Bukti, 5 AS Kode, A.No_Cek AS No_Bukti, A.Keterangan AS Uraian,  '1.1.1.01.' AS Kd_Rincian, 'Kas di Bendahara' AS Nama_Rincian, 0 AS Debet, A.Jumlah-A.Potongan AS Kredit, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades\r\nFROM (Ta_Pencairan AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa\r\nWHERE (((A.KdBayar)=1))\r\nUNION ALL SELECT A.Tahun, A.Tgl_Bukti AS Tgl_Bukti, 1 AS Kode, A.No_Bukti, A.Keterangan AS Uraian, E.Kd_Rincian, F.Nama_Obyek AS Nama_Rincian, E.Nilai AS Debet, 0 AS Kredit, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades\r\nFROM ((((Ta_SPPBukti AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Pencairan AS D ON A.No_SPP = D.No_SPP) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa) INNER JOIN Ta_SPPPot AS E ON A.No_Bukti = E.No_Bukti) INNER JOIN Ref_Rek4 AS F ON E.Kd_Rincian = F.Obyek WHERE (((D.KdBayar)=1))\r\nUNION ALL SELECT A.Tahun, A.Tgl_Bukti AS Tgl_Bukti, 1 AS Kode, A.No_Bukti, A.Keterangan AS Uraian, E.Kd_Rincian, F.Nama_Obyek AS Nama_Rincian, E.Nilai AS Debet, 0 AS Kredit, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades\r\nFROM ((Ta_SPJBukti AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa) INNER JOIN (Ta_SPJPot AS E INNER JOIN Ref_Rek4 AS F ON E.Kd_Rincian = F.Obyek) ON A.No_Bukti = E.No_Bukti\r\n",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name2": "X7YZ_____2",
+        "expression": "SELECT A.Tahun, A.Tgl_Bukti AS Tgl_Bukti, 1 AS Kode, A.No_Bukti, A.Keterangan AS Uraian, '' AS Kd_Rincian, 'Pengambalian Panjar' AS Nama_Rincian, A.Nilai AS Debet, 0 AS Kredit, B.Kd_Desa, B.Nama_Desa, C.Nm_Bendahara, C.Jbt_Bendahara, C.Nm_Kades, C.Jbt_Kades\r\nFROM (Ta_SPJSisa AS A INNER JOIN Ref_Desa AS B ON A.Kd_Desa = B.Kd_Desa) INNER JOIN Ta_Desa AS C ON B.Kd_Desa = C.Kd_Desa",
+        "order_hex": "00000002"
+      }
+    ]
+  },
+  "QrBuktiPencairan": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 1,
+        "flag": 1,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 3,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_SPP",
+        "name2": "A",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Pencairan",
+        "name2": "C",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_SPPRinci",
+        "name2": "B",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "G",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Desa",
+        "name2": "F",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Bidang",
+        "name2": "E",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Kegiatan",
+        "name2": "D",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek4",
+        "name2": "H",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Pemda",
+        "name2": "I",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Nama_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.No_SPP",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tgl_SPP",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Jn_SPP",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.No_Cek",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Tgl_Cek",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Keterangan",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Total",
+        "expression": "Sum(A.Jumlah)",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "JmlPot",
+        "expression": "Sum(A.Potongan)",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Terbilang",
+        "expression": "'<SAMPLE_AMOUNT_TEXT>'",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Kd_Rincian",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Nama_Rincian",
+        "expression": "H.Nama_Obyek",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Jumlah",
+        "expression": "Sum(B.Nilai)",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.KdBayar",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Kd_Bid",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nama_Bidang",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Kd_Keg",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nama_Kegiatan",
+        "order_hex": "00000014"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Nm_Bendahara",
+        "order_hex": "00000015"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Nm_Kades",
+        "order_hex": "00000016"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nm_PPTKD",
+        "order_hex": "00000017"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "I.Ibukota",
+        "order_hex": "00000018"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "F",
+        "expression": "A.Kd_Desa = F.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "F",
+        "expression": "A.Tahun = F.Tahun",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "D",
+        "expression": "B.Tahun = D.Tahun",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "D",
+        "expression": "B.Kd_Keg = D.Kd_Keg",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "H",
+        "expression": "B.Kd_Rincian = H.Obyek",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "I",
+        "expression": "A.Tahun = I.Tahun",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "G",
+        "name2": "F",
+        "expression": "G.Kd_Desa = F.Kd_Desa",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "E",
+        "name2": "D",
+        "expression": "E.Tahun = D.Tahun",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "E",
+        "name2": "D",
+        "expression": "E.Kd_Bid = D.Kd_Bid",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.No_SPP = C.No_SPP",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.No_SPP = B.No_SPP",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "G.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "G.Nama_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.No_SPP",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Tgl_SPP",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Jn_SPP",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.No_Cek",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Tgl_Cek",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Keterangan",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "B.Kd_Rincian",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "H.Nama_Obyek",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.KdBayar",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Kd_Bid",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nama_Bidang",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Kd_Keg",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Nama_Kegiatan",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Nm_Bendahara",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Nm_Kades",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Nm_PPTKD",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "I.Ibukota",
+        "order_hex": "00000014"
+      }
+    ]
+  },
+  "QrKuitansi": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 1,
+        "flag": 1,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 3,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "F",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_SPPBukti",
+        "name2": "A",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_SPPPot",
+        "name2": "B",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek4",
+        "name2": "D",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Kegiatan",
+        "name2": "C",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Desa",
+        "name2": "E",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Pemda",
+        "name2": "G",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Nama_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.No_Bukti",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tgl_Bukti",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Terbilang",
+        "expression": "'<SAMPLE_AMOUNT_TEXT>'",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Kd_Keg",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nama_Kegiatan",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kd_Rincian",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Nama_Rincian",
+        "expression": "D.Nama_Obyek",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Keterangan",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Nm_Penerima",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Jumlah",
+        "expression": "A.Nilai",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Kd_Potongan",
+        "expression": "B.Kd_Rincian",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Nilai",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Jbt_Bendahara",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nm_Bendahara",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nm_Kades",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nm_PPTKD",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Ibukota",
+        "order_hex": "00000014"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Sumberdana",
+        "order_hex": "00000015"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "D",
+        "expression": "A.Kd_Rincian = D.Obyek",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.Kd_Keg = C.Kd_Keg",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "E",
+        "expression": "A.Kd_Desa = E.Kd_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "E",
+        "expression": "A.Tahun = E.Tahun",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "G",
+        "expression": "A.Tahun = G.Tahun",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "F",
+        "name2": "E",
+        "expression": "F.Kd_Desa = E.Kd_Desa",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 7,
+        "flag": 2,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.No_Bukti = B.No_Bukti",
+        "order_hex": "00000007"
+      }
+    ]
+  },
+  "QrLapDD_PMK50": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 1,
+        "flag": 1,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 3,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Bidang",
+        "name2": "E",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Kecamatan",
+        "name2": "C",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RABRinci",
+        "name2": "A",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "B",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Desa",
+        "name2": "F",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Kegiatan",
+        "name2": "D",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Kd_Kec",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nama_Kecamatan",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Kd_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Nama_Desa",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Akun",
+        "expression": "'2.'",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Kd_Bid",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nama_Bidang",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Kd_Keg",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nama_Kegiatan",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.SumberDana",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "JmlAnggaran",
+        "expression": "Sum(A.Anggaran)",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "JmRealisasi",
+        "expression": "Sum(0)",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "IDOutput",
+        "expression": "'00'",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Uraian_Output",
+        "expression": "''",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Pola_Kegiatan",
+        "expression": "''",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Target_Ouput",
+        "expression": "Sum(0)",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Satuan_Output",
+        "expression": "''",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Real_Output",
+        "expression": "''",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.Kd_Desa = B.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "F",
+        "expression": "A.Tahun = F.Tahun",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "F",
+        "expression": "A.Kd_Desa = F.Kd_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "D",
+        "expression": "A.Tahun = D.Tahun",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "D",
+        "expression": "A.Kd_Keg = D.Kd_Keg",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "C",
+        "name2": "B",
+        "expression": "C.Kd_Kec = B.Kd_Kec",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "E",
+        "name2": "D",
+        "expression": "E.Tahun = D.Tahun",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "E",
+        "name2": "D",
+        "expression": "E.Kd_Bid = D.Kd_Bid",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Kd_Kec",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Nama_Kecamatan",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "B.Kd_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "B.Nama_Desa",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Kd_Bid",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nama_Bidang",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Kd_Keg",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Nama_Kegiatan",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.SumberDana",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "'00'",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "''",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "''",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "''",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "''",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 10,
+        "expression": "(((A.SumberDana)=\"DDS\"))",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "C.Kd_Kec",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "B.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "E.Kd_Bid",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 11,
+        "expression": "D.Kd_Keg",
+        "order_hex": "00000004"
+      }
+    ]
+  },
+  "QrLapDD_PMK50Output": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Bidang",
+        "name2": "E",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Kecamatan",
+        "name2": "C",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "B",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_KegiatanOutput",
+        "name2": "A",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Kegiatan",
+        "name2": "D",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Desa",
+        "name2": "F",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Kd_Kec",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nama_Kecamatan",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Kd_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Nama_Desa",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Kd_Bid",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nama_Bidang",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Kd_Keg",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nama_Kegiatan",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "SumberDana",
+        "expression": "A.Kd_Sumber",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "JmlAnggaran",
+        "expression": "Sum((0))",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "JmRealisasi",
+        "expression": "Sum(0)",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kode_Output",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Uraian_Output",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Pola_Kegiatan",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Target_Ouput",
+        "expression": "A.Volume",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Satuan_Output",
+        "expression": "A.Satuan",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Real_Output",
+        "expression": "A.FisikS1",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "D",
+        "expression": "A.Kd_Keg = D.Kd_Keg",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "D",
+        "expression": "A.Tahun = D.Tahun",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "F",
+        "expression": "A.Kd_Desa = F.Kd_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "F",
+        "expression": "A.Tahun = F.Tahun",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "F",
+        "expression": "B.Kd_Desa = F.Kd_Desa",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "C",
+        "name2": "B",
+        "expression": "C.Kd_Kec = B.Kd_Kec",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "E",
+        "name2": "D",
+        "expression": "E.Kd_Bid = D.Kd_Bid",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "E",
+        "name2": "D",
+        "expression": "E.Tahun = D.Tahun",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Kd_Kec",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Nama_Kecamatan",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "B.Kd_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "B.Nama_Desa",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Kd_Bid",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nama_Bidang",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Kd_Keg",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Nama_Kegiatan",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Kd_Sumber",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Kode_Output",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Uraian_Output",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Pola_Kegiatan",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Volume",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Satuan",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.FisikS1",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 10,
+        "expression": "(((A.Kd_Sumber)=\"DDS\"))",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "C.Kd_Kec",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "B.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "E.Kd_Bid",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 11,
+        "expression": "D.Kd_Keg",
+        "order_hex": "00000004"
+      }
+    ]
+  },
+  "QrPerdes": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Bidang",
+        "name2": "J",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "D",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RAB",
+        "name2": "A",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Desa",
+        "name2": "C",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Kegiatan",
+        "name2": "I",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek1",
+        "name2": "H",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek2",
+        "name2": "G",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek3",
+        "name2": "F",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RAB_Rinci",
+        "name2": "B",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek4",
+        "name2": "E",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nama_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "H.NoLap",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "H.Akun",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "H.Nama_Akun",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "J.Kd_Bid",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "J.Nama_Bidang",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "I.Kd_Keg",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "I.Nama_Kegiatan",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Kelompok",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Nama_Kelompok",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Jenis",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Nama_Jenis",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Obyek",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nama_Obyek",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "JmlAnggaran",
+        "expression": "Sum(B.Anggaran*F.Formula)",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "JmlAnggaranPAK",
+        "expression": "Sum([B.AnggaranStlhPAK]*[Formula])",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Sumber",
+        "expression": "B.SumberDana",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nm_Kades",
+        "order_hex": "00000014"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Jbt_Kades",
+        "order_hex": "00000015"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.No_Perdes",
+        "order_hex": "00000016"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Tgl_Perdes",
+        "order_hex": "00000017"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.No_Perdes_PB",
+        "order_hex": "00000018"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Tgl_Perdes_PB",
+        "order_hex": "00000019"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.Tahun=C.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.Kd_Desa=C.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 2,
+        "name1": "A",
+        "name2": "I",
+        "expression": "A.Tahun=I.Tahun",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 2,
+        "name1": "A",
+        "name2": "I",
+        "expression": "A.Kd_Keg=I.Kd_Keg",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "C",
+        "expression": "D.Kd_Desa=C.Kd_Desa",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 7,
+        "flag": 3,
+        "name1": "J",
+        "name2": "I",
+        "expression": "J.Kd_Bid=I.Kd_Bid",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 7,
+        "flag": 3,
+        "name1": "J",
+        "name2": "I",
+        "expression": "J.Tahun=I.Tahun",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "H",
+        "name2": "G",
+        "expression": "H.Akun=G.Akun",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "E",
+        "expression": "B.Kd_Rincian=E.Obyek",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "F",
+        "name2": "E",
+        "expression": "F.Jenis=E.Jenis",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "G",
+        "name2": "F",
+        "expression": "G.Kelompok=F.Kelompok",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.Kd_Rincian=B.Kd_Rincian",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.Kd_Keg=B.Kd_Keg",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.Kd_Desa=B.Kd_Desa",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.Tahun=B.Tahun",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Nama_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "H.NoLap",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "H.Akun",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "H.Nama_Akun",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "J.Kd_Bid",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "J.Nama_Bidang",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "I.Kd_Keg",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "I.Nama_Kegiatan",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "G.Kelompok",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "G.Nama_Kelompok",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Jenis",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Nama_Jenis",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Obyek",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nama_Obyek",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "B.SumberDana",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Nm_Kades",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Jbt_Kades",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.No_Perdes",
+        "order_hex": "00000014"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Tgl_Perdes",
+        "order_hex": "00000015"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.No_Perdes_PB",
+        "order_hex": "00000016"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Tgl_Perdes_PB",
+        "order_hex": "00000017"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "H.Akun",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 11,
+        "expression": "J.Kd_Bid",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 11,
+        "expression": "I.Kd_Keg",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 11,
+        "expression": "F.Jenis",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 11,
+        "expression": "E.Obyek",
+        "order_hex": "00000007"
+      }
+    ]
+  },
+  "QrPilihRekeningSPP": {
+    "jet_object_flags": 128,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 1,
+        "flag": 9,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 3,
+        "flag": 1,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name2": "X7YZ_____1",
+        "expression": "SELECT A.Tahun, A.Kd_Desa, A.Kd_Keg, A.Kd_Rincian, B.Nama_Obyek AS Nama_Rincian, A.SumberDana, Sum(A.Anggaran) AS JmlAnggaran, C.Tgl_Perdes\r\nFROM (Ta_RAB_Rinci AS A INNER JOIN Ref_Rek4 AS B ON A.Kd_Rincian = B.Obyek) INNER JOIN Ta_Desa AS C ON (A.Tahun = C.Tahun) AND (A.Kd_Desa = C.Kd_Desa)\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Kd_Keg, A.Kd_Rincian, B.Nama_Obyek, A.SumberDana, C.Tgl_Perdes \r\n",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name2": "X7YZ_____2",
+        "expression": "SELECT A.Tahun, A.Kd_Desa, A.Kd_Keg, A.Kd_Rincian, B.Nama_Obyek AS Nama_Rincian, A.SumberDana, Sum(A.AnggaranPAK) AS JmlAnggaran, C.Tgl_Perdes_PB\r\nFROM (Ta_RAB_Rinci AS A INNER JOIN Ref_Rek4 AS B ON A.Kd_Rincian = B.Obyek) INNER JOIN Ta_Desa AS C ON (A.Tahun = C.Tahun) AND (A.Kd_Desa = C.Kd_Desa)\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Kd_Keg, A.Kd_Rincian, B.Nama_Obyek, A.SumberDana, C.Tgl_Perdes_PB",
+        "order_hex": "00000002"
+      }
+    ]
+  },
+  "QrRABKegiatan": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Bidang",
+        "name2": "J",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "D",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RAB",
+        "name2": "A",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Desa",
+        "name2": "C",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Kegiatan",
+        "name2": "I",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek1",
+        "name2": "H",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek2",
+        "name2": "G",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek3",
+        "name2": "F",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RAB_Rinci",
+        "name2": "B",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek4",
+        "name2": "E",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nama_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "H.NoLap",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "H.Akun",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "H.Nama_Akun",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "J.Kd_Bid",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "J.Nama_Bidang",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "I.Kd_Keg",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "I.Nama_Kegiatan",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Kelompok",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Nama_Kelompok",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Jenis",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Nama_Jenis",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Obyek",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nama_Obyek",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.No_Urut",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Uraian",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.JmlSatuan",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Satuan",
+        "order_hex": "00000014"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.HrgSatuan",
+        "order_hex": "00000015"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Anggaran",
+        "order_hex": "00000016"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.JmlSatuanPAK",
+        "order_hex": "00000017"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.HrgSatuanPAK",
+        "order_hex": "00000018"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.AnggaranStlhPAK",
+        "order_hex": "00000019"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.AnggaranPAK",
+        "order_hex": "0000001a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Sumber",
+        "expression": "B.SumberDana",
+        "order_hex": "0000001b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nm_Kades",
+        "order_hex": "0000001c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Jbt_Kades",
+        "order_hex": "0000001d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nm_Sekdes",
+        "order_hex": "0000001e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Jbt_Sekdes",
+        "order_hex": "0000001f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "I.Nm_PPTKD",
+        "order_hex": "00000020"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "I.Waktu",
+        "order_hex": "00000021"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "I.Lokasi",
+        "order_hex": "00000022"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "I.Keluaran",
+        "order_hex": "00000023"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.Kd_Desa=C.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.Tahun=C.Tahun",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "I",
+        "expression": "A.Kd_Keg=I.Kd_Keg",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "I",
+        "expression": "A.Tahun=I.Tahun",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "C",
+        "expression": "D.Kd_Desa=C.Kd_Desa",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "J",
+        "name2": "I",
+        "expression": "J.Tahun=I.Tahun",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "J",
+        "name2": "I",
+        "expression": "J.Kd_Bid=I.Kd_Bid",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "H",
+        "name2": "G",
+        "expression": "H.Akun=G.Akun",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "E",
+        "expression": "B.Kd_Rincian=E.Obyek",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "F",
+        "name2": "E",
+        "expression": "F.Jenis=E.Jenis",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "G",
+        "name2": "F",
+        "expression": "G.Kelompok=F.Kelompok",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.Tahun=B.Tahun",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.Kd_Desa=B.Kd_Desa",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.Kd_Keg=B.Kd_Keg",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.Kd_Rincian=B.Kd_Rincian",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "H.Akun",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 11,
+        "expression": "J.Kd_Bid",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 11,
+        "expression": "I.Kd_Keg",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 11,
+        "expression": "F.Jenis",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 11,
+        "expression": "E.Obyek",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 11,
+        "expression": "B.No_Urut",
+        "order_hex": "00000008"
+      }
+    ]
+  },
+  "QrRptLRAPeriode": {
+    "jet_object_flags": 128,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 1,
+        "flag": 9,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 3,
+        "flag": 1,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name2": "X7YZ_____1",
+        "expression": "SELECT A.Tahun, A.Kd_Desa, A.Kd_Keg, A.Kd_Rincian, Sum(B.Anggaran) AS JAnggaran, Sum(0) AS JRealLalu, Sum(0) AS JRealIni\r\nFROM Ta_RAB AS A INNER JOIN Ta_RABRinci AS B ON (A.Kd_Rincian = B.Kd_Rincian) AND (A.Kd_Keg = B.Kd_Keg) AND (A.Kd_Desa = B.Kd_Desa) AND (A.Tahun = B.Tahun)\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Kd_Keg, A.Kd_Rincian\r\nUNION ALL\r\nSELECT A.Tahun, A.Kd_Desa, B.Kd_Keg, B.Kd_Rincian, Sum(0) AS JAnggaran, Sum(B.Nilai) AS JRealLalu, Sum(0) AS JRealIni\r\nFROM Ta_TBP AS A INNER JOIN Ta_TBPRinci AS B ON ((A.Kd_Desa = B.Kd_Desa) AND (A.Tahun = B.Tahun) AND (A.No_Bukti=B.No_Bukti))\r\nGROUP BY A.Tahun, A.Kd_Desa, B.Kd_Keg, B.Kd_Rincian\r\nUNION ALL\r\nSELECT A.Tahun, A.Kd_Desa, B.Kd_Keg, B.Kd_Rincian, Sum(0) AS JAnggaran, Sum(-B.Nilai) AS JRealLalu, Sum(0) AS JRealIni\r\nFROM Ta_SPP AS A INNER JOIN Ta_SPPRinci AS B ON ((A.Kd_Desa = B.Kd_Desa) AND (A.Tahun = B.Tahun) AND (A.No_SPP=B.No_SPP))\r\nWHERE(A.Jn_SPP<>'UM')\r\nGROUP BY A.Tahun, A.Kd_Desa, B.Kd_Keg, B.Kd_Rincian\r\nUNION ALL\r\nSELECT A.Tahun, A.Kd_Desa, B.Kd_Keg, B.Kd_Rincian, Sum(0) AS JAnggaran, Sum(-B.Nilai) AS JRealLalu, Sum(0) AS JRealIni\r\nFROM Ta_SPJ AS A INNER JOIN Ta_SPJRinci AS B ON ((A.Kd_Desa = B.Kd_Desa) AND (A.Tahun = B.Tahun) AND (A.No_SPJ=B.No_SPJ))\r\nGROUP BY A.Tahun, A.Kd_Desa, B.Kd_Keg, B.Kd_Rincian\r\nUNION ALL\r\nSELECT A.Tahun, A.Kd_Desa, A.Kd_Keg, A.Kd_Rincian, Sum(0) AS JAnggaran, Sum(A.Nilai) AS JRealLalu, Sum(0) AS JRealIni\r\nFROM Ta_Mutasi AS A \r\nWHERE(A.Kd_Rincian Like '4*')\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Kd_Keg, A.Kd_Rincian\r\nUNION ALL\r\nSELECT A.Tahun, A.Kd_Desa, A.Kd_Keg, A.Kd_Rincian, Sum(0) AS JAnggaran, Sum(-A.Nilai) AS JRealLalu, Sum(0) AS JRealIni\r\nFROM Ta_Mutasi AS A \r\nWHERE(A.Kd_Rincian Like '5*')\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Kd_Keg, A.Kd_Rincian\r\n",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name2": "X7YZ_____2",
+        "expression": "SELECT A.Tahun, A.Kd_Desa, B.Kd_Keg, B.Kd_Rincian, Sum(0) AS JAnggaran, Sum(B.Kredit-B.Debet) AS JRealLalu, Sum(0) AS JRealIni\r\nFROM Ta_JurnalUmum AS A INNER JOIN Ta_JurnalUmumRinci AS B ON ((A.Kd_Desa = B.Kd_Desa) AND (A.Tahun = B.Tahun) AND (A.NoBukti=B.NoBukti))\r\nGROUP BY A.Tahun, A.Kd_Desa, B.Kd_Keg, B.Kd_Rincian",
+        "order_hex": "00000002"
+      }
+    ]
+  },
+  "QrRptRKPTahun": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 1,
+        "flag": 1,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 3,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Kecamatan",
+        "name2": "A",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RPJM_Bidang",
+        "name2": "C",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "B",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RPJM_Visi",
+        "name2": "F",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RPJM_Kegiatan",
+        "name2": "D",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RPJM_Pagu_Tahunan",
+        "name2": "E",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Footer",
+        "expression": "\"<SAMPLE_PLACE_DATE>\"",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kd_Kec",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Nama_Kecamatan",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Kd_Desa",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Nama_Desa",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Kd_Bid",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "ID_Bid",
+        "expression": "Right([C].[Kd_Bid],2)",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nama_Bidang",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Kd_Keg",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nama_Kegiatan",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Lokasi_Spesifik",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Sasaran",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Kd_Tahun",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Volume",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Satuan",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Biaya",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Kd_Sumber",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Waktu",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Pola_Kegiatan",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Pelaksana",
+        "order_hex": "00000014"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.TahunA",
+        "order_hex": "00000015"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "C",
+        "name2": "B",
+        "expression": "C.Kd_Desa = B.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "F",
+        "expression": "B.Kd_Desa = F.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.Kd_Kec = B.Kd_Kec",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "C",
+        "name2": "D",
+        "expression": "C.Kd_Bid = D.Kd_Bid",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "E",
+        "expression": "D.Kd_Keg = E.Kd_Keg",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Kd_Kec",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "B.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "C.Kd_Bid",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 11,
+        "expression": "D.Kd_Keg",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 11,
+        "expression": "E.Kd_Tahun",
+        "order_hex": "00000005"
+      }
+    ]
+  },
+  "QrRptRPJMDesa": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 1,
+        "flag": 1,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 3,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Kecamatan",
+        "name2": "A",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RPJM_Bidang",
+        "name2": "C",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "B",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RPJM_Visi",
+        "name2": "F",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RPJM_Kegiatan",
+        "name2": "D",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RPJM_Pagu_Tahunan",
+        "name2": "E",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Footer",
+        "expression": "\"<SAMPLE_PLACE_DATE>\"",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kd_Kec",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Nama_Kecamatan",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Kd_Desa",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Nama_Desa",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Kd_Bid",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "ID_Bid",
+        "expression": "Right([C].[Kd_Bid],2)",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nama_Bidang",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Kd_Keg",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nama_Kegiatan",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Lokasi",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Sasaran",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Kd_Tahun",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Volume",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Satuan",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Biaya",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Kd_Sumber",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Pola_Kegiatan",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.TahunA",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.TahunN",
+        "order_hex": "00000014"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Tahun1",
+        "order_hex": "00000015"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Tahun2",
+        "order_hex": "00000016"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Tahun3",
+        "order_hex": "00000017"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Tahun4",
+        "order_hex": "00000018"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Tahun5",
+        "order_hex": "00000019"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Swakelola",
+        "order_hex": "0000001a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Kerjasama",
+        "order_hex": "0000001b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Pihak_Ketiga",
+        "order_hex": "0000001c"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "C",
+        "name2": "B",
+        "expression": "C.Kd_Desa = B.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "F",
+        "expression": "B.Kd_Desa = F.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.Kd_Kec = B.Kd_Kec",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "C",
+        "name2": "D",
+        "expression": "C.Kd_Bid = D.Kd_Bid",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "E",
+        "expression": "D.Kd_Keg = E.Kd_Keg",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Kd_Kec",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "B.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "C.Kd_Bid",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 11,
+        "expression": "D.Kd_Keg",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 11,
+        "expression": "E.Kd_Tahun",
+        "order_hex": "00000005"
+      }
+    ]
+  },
+  "QrSPP1": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_SPP",
+        "name2": "A",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "F",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Desa",
+        "name2": "E",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_SPPRinci",
+        "name2": "B",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Bidang",
+        "name2": "D",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Kegiatan",
+        "name2": "C",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Pemda",
+        "name2": "G",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek4",
+        "name2": "H",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Nama_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.No_SPP",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tgl_SPP",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Keterangan",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Jumlah",
+        "expression": "Sum(B.Nilai)",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Terbilang",
+        "expression": "'<SAMPLE_AMOUNT_TEXT>'",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Kd_Keg",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nama_Kegiatan",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Kd_Bid",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nama_Bidang",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.No_Perdes",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.No_Perdes_PB",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Tgl_Perdes",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Tgl_Perdes_PB",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Status",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Ibukota",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nm_PPTKD",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nm_Bendahara",
+        "order_hex": "00000014"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nm_Sekdes",
+        "order_hex": "00000015"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nm_Kades",
+        "order_hex": "00000016"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "F",
+        "name2": "E",
+        "expression": "F.Kd_Desa=E.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "E",
+        "expression": "A.Kd_Desa=E.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "E",
+        "expression": "A.Tahun=E.Tahun",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.No_SPP=B.No_SPP",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "C",
+        "expression": "D.Kd_Bid=C.Kd_Bid",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "C",
+        "expression": "D.Tahun=C.Tahun",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "C",
+        "expression": "B.Tahun=C.Tahun",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "C",
+        "expression": "B.Kd_Keg=C.Kd_Keg",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "G",
+        "expression": "A.Tahun=G.Tahun",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "H",
+        "expression": "B.Kd_Rincian=H.Obyek",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Nama_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.No_SPP",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Tgl_SPP",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Keterangan",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "B.Kd_Keg",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Nama_Kegiatan",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Kd_Bid",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Nama_Bidang",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.No_Perdes",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.No_Perdes_PB",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Tgl_Perdes",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Tgl_Perdes_PB",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Status",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "G.Ibukota",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Nm_PPTKD",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nm_Bendahara",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nm_Sekdes",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nm_Kades",
+        "order_hex": "00000014"
+      },
+      {
+        "attribute": 11,
+        "expression": "F.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "F.Nama_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Tahun",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.No_SPP",
+        "order_hex": "00000004"
+      }
+    ]
+  },
+  "QrSPP2": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Bidang",
+        "name2": "D",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "F",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_RAB_Rinci",
+        "name2": "A",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek4",
+        "name2": "B",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Kegiatan",
+        "name2": "C",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Desa",
+        "name2": "E",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Pemda",
+        "name2": "G",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Nama_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "No_SPP",
+        "expression": "'<SAMPLE_SPP>'",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Tgl_SPP",
+        "expression": "'<SAMPLE_DATE>'",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kd_Keg",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nama_Kegiatan",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kd_Rincian",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "RincianSD",
+        "expression": "[Kd_Rincian]+[Sumberdana]",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Nama_Rincian",
+        "expression": "B.Nama_Obyek",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "JmlAnggaran",
+        "expression": "Sum(A.Anggaran)",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "JmlLalu",
+        "expression": "Sum(0)",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "JmlIni",
+        "expression": "Sum(0)",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Kd_Bid",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nama_Bidang",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Waktu",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nm_PPTKD",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nm_Bendahara",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nm_Sekdes",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nm_Kades",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Ibukota",
+        "order_hex": "00000014"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.Kd_Rincian=B.Obyek",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.Tahun=C.Tahun",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.Kd_Keg=C.Kd_Keg",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "E",
+        "expression": "A.Tahun=E.Tahun",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "E",
+        "expression": "A.Kd_Desa=E.Kd_Desa",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "F",
+        "name2": "E",
+        "expression": "F.Kd_Desa=E.Kd_Desa",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "C",
+        "expression": "D.Tahun=C.Tahun",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "C",
+        "expression": "D.Kd_Bid=C.Kd_Bid",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "G",
+        "expression": "D.Tahun=G.Tahun",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Nama_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Kd_Keg",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Nama_Kegiatan",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Kd_Rincian",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "[Kd_Rincian]+[Sumberdana]",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "B.Nama_Obyek",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Kd_Bid",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Nama_Bidang",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Waktu",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Nm_PPTKD",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nm_Bendahara",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nm_Sekdes",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nm_Kades",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "G.Ibukota",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 11,
+        "expression": "F.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Kd_Keg",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Kd_Rincian",
+        "order_hex": "00000003"
+      }
+    ]
+  },
+  "QrSPP2b": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_SPP",
+        "name2": "H",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Bidang",
+        "name2": "D",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Pemda",
+        "name2": "G",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "F",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_SPPRinci",
+        "name2": "A",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek4",
+        "name2": "B",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Kegiatan",
+        "name2": "C",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Desa",
+        "name2": "E",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Nama_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.No_SPP",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "H.Tgl_SPP",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kd_Keg",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nama_Kegiatan",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kd_Rincian",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "RincianSD",
+        "expression": "[Kd_Rincian]+[Sumberdana]",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Nama_Rincian",
+        "expression": "B.Nama_Obyek",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "JmlAnggaran",
+        "expression": "Sum(0)",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "JmlLalu",
+        "expression": "Sum(0)",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "JmlIni",
+        "expression": "Sum(A.Nilai)",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Kd_Bid",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nama_Bidang",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Waktu",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nm_PPTKD",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nm_Bendahara",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nm_Sekdes",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nm_Kades",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Ibukota",
+        "order_hex": "00000014"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "G",
+        "expression": "D.Tahun=G.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.Kd_Rincian=B.Obyek",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.Kd_Keg=C.Kd_Keg",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.Tahun=C.Tahun",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "E",
+        "expression": "A.Kd_Desa=E.Kd_Desa",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "E",
+        "expression": "A.Tahun=E.Tahun",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "F",
+        "name2": "E",
+        "expression": "F.Kd_Desa=E.Kd_Desa",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "C",
+        "expression": "D.Tahun=C.Tahun",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "C",
+        "expression": "D.Kd_Bid=C.Kd_Bid",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "H",
+        "name2": "A",
+        "expression": "H.No_SPP=A.No_SPP",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "H",
+        "name2": "A",
+        "expression": "H.Tahun=A.Tahun",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Nama_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.No_SPP",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "H.Tgl_SPP",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Kd_Keg",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Nama_Kegiatan",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Kd_Rincian",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "[Kd_Rincian]+[Sumberdana]",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "B.Nama_Obyek",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Kd_Bid",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Nama_Bidang",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Waktu",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Nm_PPTKD",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nm_Bendahara",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nm_Sekdes",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nm_Kades",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "G.Ibukota",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 11,
+        "expression": "F.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Kd_Keg",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Kd_Rincian",
+        "order_hex": "00000003"
+      }
+    ]
+  },
+  "QrSPPPanjar": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_SPPRinci",
+        "name2": "B",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_SPP",
+        "name2": "A",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek4",
+        "name2": "C",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "E",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Desa",
+        "name2": "D",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Bidang",
+        "name2": "G",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Kegiatan",
+        "name2": "F",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Pemda",
+        "name2": "H",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nama_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.No_SPP",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tgl_SPP",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Keterangan",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Total",
+        "expression": "A.Jumlah",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Terbilang",
+        "expression": "'<SAMPLE_AMOUNT_TEXT>'",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Kd_Rincian",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Nama_Rincian",
+        "expression": "C.Nama_Obyek",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Jumlah",
+        "expression": "Sum(B.Nilai)",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Kd_Keg",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Nama_Kegiatan",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Kd_Bid",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Nama_Bidang",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Nm_PPTKD",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nm_Bendahara",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nm_Sekdes",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nm_Kades",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "H.Ibukota",
+        "order_hex": "00000014"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "A",
+        "expression": "B.No_SPP=A.No_SPP",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "C",
+        "expression": "B.Kd_Rincian=C.Obyek",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "E",
+        "name2": "D",
+        "expression": "E.Kd_Desa=D.Kd_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "D",
+        "expression": "A.Kd_Desa=D.Kd_Desa",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "D",
+        "expression": "A.Tahun=D.Tahun",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "G",
+        "name2": "F",
+        "expression": "G.Tahun=F.Tahun",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "G",
+        "name2": "F",
+        "expression": "G.Kd_Bid=F.Kd_Bid",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "F",
+        "expression": "B.Kd_Keg=F.Kd_Keg",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "F",
+        "expression": "B.Tahun=F.Tahun",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "H",
+        "expression": "A.Tahun=H.Tahun",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nama_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "B.No_SPP",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Tgl_SPP",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Keterangan",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Jumlah",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "B.Kd_Rincian",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "C.Nama_Obyek",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Kd_Keg",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Nama_Kegiatan",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "G.Kd_Bid",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "G.Nama_Bidang",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Nm_PPTKD",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Nm_Bendahara",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Nm_Sekdes",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "D.Nm_Kades",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "H.Ibukota",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "B.No_SPP",
+        "order_hex": "00000003"
+      }
+    ]
+  },
+  "QrSPTB": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Bidang",
+        "name2": "G",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "E",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_SPP",
+        "name2": "A",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Desa",
+        "name2": "D",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Pemda",
+        "name2": "H",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_SPPBukti",
+        "name2": "B",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek4",
+        "name2": "C",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Kegiatan",
+        "name2": "F",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Nama_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.No_SPP",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tgl_SPP",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Keterangan",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Penerima",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Nm_Penerima",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Rek_Bank",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Nm_Bank",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Total",
+        "expression": "A.Jumlah",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Jumlah",
+        "expression": "Sum(B.Nilai)",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Kd_Keg",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Nama_Kegiatan",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Kd_Bid",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "G.Nama_Bidang",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Nm_PPTKD",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "H.Ibukota",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "D",
+        "expression": "A.Kd_Desa=D.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "D",
+        "expression": "A.Tahun=D.Tahun",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "H",
+        "expression": "A.Tahun=H.Tahun",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "C",
+        "expression": "B.Kd_Rincian=C.Obyek",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "F",
+        "expression": "B.Kd_Keg=F.Kd_Keg",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "F",
+        "expression": "B.Tahun=F.Tahun",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.No_SPP=B.No_SPP",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "E",
+        "name2": "D",
+        "expression": "E.Kd_Desa=D.Kd_Desa",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "G",
+        "name2": "F",
+        "expression": "G.Kd_Bid=F.Kd_Bid",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "G",
+        "name2": "F",
+        "expression": "G.Tahun=F.Tahun",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "E.Nama_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "B.No_SPP",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Tgl_SPP",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Keterangan",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Penerima",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Nm_Penerima",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Rek_Bank",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Nm_Bank",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "A.Jumlah",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Kd_Keg",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Nama_Kegiatan",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "G.Kd_Bid",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "G.Nama_Bidang",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "F.Nm_PPTKD",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 9,
+        "flag": 0,
+        "expression": "H.Ibukota",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "B.No_SPP",
+        "order_hex": "00000003"
+      }
+    ]
+  },
+  "QrSP_Jurnal": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 3,
+        "flag": 1,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name2": "DrvA",
+        "expression": "SELECT 1 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, '1.1.1.01.' AS Kd_Rincian, 'D' AS D_K, Sum(B.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM Ta_TBP AS A INNER JOIN Ta_TBPRinci AS B ON A.No_Bukti = B.No_Bukti\r\nWHERE (((A.KdBayar)=1))\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti\r\nUNION ALL\r\nSELECT 1 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, B.Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(B.Nilai) AS Kredit\r\nFROM Ta_TBP AS A INNER JOIN Ta_TBPRinci AS B ON A.No_Bukti = B.No_Bukti\r\nWHERE (((A.KdBayar)=1))\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, B.Kd_Rincian\r\nUNION ALL\r\nSELECT 2 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, '1.1.1.02.' AS Kd_Rincian, 'D' AS D_K, Sum(B.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM Ta_TBP AS A INNER JOIN Ta_TBPRinci AS B ON A.No_Bukti = B.No_Bukti\r\nWHERE (((A.KdBayar)=2))\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti\r\nUNION ALL\r\nSELECT 2 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, B.Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(B.Nilai) AS Kredit\r\nFROM Ta_TBP AS A INNER JOIN Ta_TBPRinci AS B ON A.No_Bukti = B.No_Bukti\r\nWHERE (((A.KdBayar)=2))\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, B.Kd_Rincian\r\nUNION ALL\r\nSELECT 3 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, '1.1.1.02.' AS Kd_Rincian, 'D' AS D_K, Sum(B.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM Ta_STS AS A INNER JOIN Ta_STSRinci AS B ON A.No_Bukti = B.No_Bukti\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti\r\nUNION ALL\r\nSELECT 3 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, '1.1.1.01.' AS Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(B.Nilai) AS Kredit\r\nFROM Ta_STS AS A INNER JOIN Ta_STSRinci AS B ON A.No_Bukti = B.No_Bukti\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti\r\nUNION ALL\r\nSELECT 4 AS Kd_Source, A.Tahun, A.Kd_Desa, C.Tgl_Cek AS Tgl_Bukti, A.No_SPP AS No_Bukti, B.Kd_Rincian, 'D' AS D_K, Sum(B.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM (Ta_SPP AS A INNER JOIN Ta_SPPRinci AS B ON A.No_SPP = B.No_SPP) INNER JOIN Ta_Pencairan AS C ON A.No_SPP = C.No_SPP\r\nWHERE (((A.Jn_SPP)<>'UM'))\r\nGROUP BY A.Tahun, A.Kd_Desa, C.Tgl_Cek, A.No_SPP, B.Kd_Rincian\r\nUNION ALL\r\nSELECT 4 AS Kd_Source, A.Tahun, A.Kd_Desa, C.Tgl_Cek AS Tgl_Bukti, A.No_SPP AS No_Bukti, '1.1.2.07.' AS Kd_Rincian, 'D' AS D_K, Sum(B.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM (Ta_SPP AS A INNER JOIN Ta_SPPRinci AS B ON A.No_SPP = B.No_SPP) INNER JOIN Ta_Pencairan AS C ON A.No_SPP = C.No_SPP\r\nWHERE (((A.Jn_SPP)='UM'))\r\nGROUP BY  A.Tahun, A.Kd_Desa, C.Tgl_Cek, A.No_SPP\r\nUNION ALL\r\nSELECT 4 AS Kd_Source, A.Tahun, A.Kd_Desa, C.Tgl_Cek AS Tgl_Bukti, A.No_SPP AS No_Bukti, '1.1.1.01.' AS Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(B.Nilai) AS Kredit\r\nFROM (Ta_SPP AS A INNER JOIN Ta_SPPRinci AS B ON A.No_SPP = B.No_SPP) INNER JOIN Ta_Pencairan AS C ON A.No_SPP = C.No_SPP\r\nWHERE(C.KdBayar=1)\r\nGROUP BY A.Tahun, A.Kd_Desa, C.Tgl_Cek, A.No_SPP\r\nUNION ALL\r\nSELECT 4 AS Kd_Source, A.Tahun, A.Kd_Desa, C.Tgl_Cek AS Tgl_Bukti, A.No_SPP AS No_Bukti, '1.1.1.02.' AS Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(B.Nilai) AS Kredit\r\nFROM (Ta_SPP AS A INNER JOIN Ta_SPPRinci AS B ON A.No_SPP = B.No_SPP) INNER JOIN Ta_Pencairan AS C ON A.No_SPP = C.No_SPP\r\nWHERE(C.KdBayar=2)\r\nGROUP BY A.Tahun, A.Kd_Desa, C.Tgl_Cek, A.No_SPP\r\nUNION ALL\r\nSELECT 5 AS Kd_Source, A.Tahun, A.Kd_Desa,  A.Tgl_Bukti, A.No_Bukti, '1.1.1.01.' AS Kd_Rincian, 'D' AS D_K, Sum(A.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM Ta_Mutasi AS A\r\nWHERE (((A.Kd_Mutasi)=1))\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, A.Kd_Rincian\r\nUNION ALL\r\nSELECT 5 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, A.Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(A.Nilai) AS Kredit\r\nFROM Ta_Mutasi AS A\r\nWHERE (((A.Kd_Mutasi)=1))\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, A.Kd_Rincian\r\nUNION ALL\r\nSELECT 5 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, A.Kd_Rincian, 'D' AS D_K, Sum(A.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM Ta_Mutasi AS A\r\nWHERE (((A.Kd_Mutasi)=2))\r\nGROUP BY A.Tgl_Bukti, A.Tahun, A.Kd_Desa, A.No_Bukti, A.Kd_Rincian\r\nUNION ALL\r\nSELECT 5 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, '1.1.1.01.' AS Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(A.Nilai) AS Kredit\r\nFROM Ta_Mutasi AS A\r\nWHERE (((A.Kd_Mutasi)=2))\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti\r\nUNION ALL\r\nSELECT 6 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_SPJ AS Tgl_Bukti, A.No_SPJ AS No_Bukti, B.Kd_Rincian, 'D' AS D_K, Sum(B.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM (Ta_SPJ AS A INNER JOIN Ta_SPJRinci AS B ON A.No_SPJ = B.No_SPJ) \r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_SPJ, A.No_SPJ, B.Kd_Rincian\r\nUNION ALL\r\nSELECT 6 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_SPJ AS Tgl_Bukti, A.No_SPJ AS No_Bukti, '1.1.2.07.' AS Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(B.Nilai) AS Kredit\r\nFROM (Ta_SPJ AS A INNER JOIN Ta_SPJRinci AS B ON A.No_SPJ = B.No_SPJ) \r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_SPJ, A.No_SPJ\r\nUNION ALL\r\nSELECT 7 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, '1.1.1.01.' AS Kd_Rincian, 'D' AS D_K, Sum(A.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM Ta_SPJSisa AS A\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti\r\nUNION ALL\r\nSELECT 7 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, '1.1.2.07.' AS Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(A.Nilai) AS Kredit\r\nFROM Ta_SPJSisa AS A\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti\r\nUNION ALL\r\nSELECT 8 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Cek AS Tgl_Bukti, B.No_Bukti, '1.1.1.01.' AS Kd_Rincian, 'D' AS D_K, Sum(B.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM Ta_Pencairan AS A INNER JOIN Ta_SPPPot AS B ON A.No_SPP = B.No_SPP\r\nWHERE(A.KdBayar=1)\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Cek, B.No_Bukti\r\nUNION ALL\r\nSELECT 8 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Cek AS Tgl_Bukti, B.No_Bukti, '1.1.1.01.' AS Kd_Rincian, 'D' AS D_K, Sum(B.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM Ta_Pencairan AS A INNER JOIN Ta_SPPPot AS B ON A.No_SPP = B.No_SPP\r\nWHERE(A.KdBayar=2)\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Cek, B.No_Bukti\r\nUNION ALL\r\nSELECT 8 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Cek AS Tgl_Bukti, B.No_Bukti, B.Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(B.Nilai) AS Kredit\r\nFROM Ta_Pencairan AS A INNER JOIN Ta_SPPPot AS B ON A.No_SPP = B.No_SPP\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Cek, B.No_Bukti, B.Kd_Rincian\r\nUNION ALL\r\nSELECT 9 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, B.No_Bukti, '1.1.1.01.' AS Kd_Rincian, 'D' AS D_K, Sum(B.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM Ta_SPJBukti AS A INNER JOIN Ta_SPJPot AS B ON A.No_Bukti = B.No_Bukti\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, B.No_Bukti, B.Kd_Rincian\r\nUNION ALL\r\nSELECT 9 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, B.No_Bukti, B.Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(B.Nilai) AS Kredit\r\nFROM Ta_SPJBukti AS A INNER JOIN Ta_SPJPot AS B ON A.No_Bukti = B.No_Bukti\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, B.No_Bukti, B.Kd_Rincian\r\nUNION ALL\r\nSELECT 10 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_SSP AS Tgl_Bukti, B.No_SSP AS No_Bukti, B.Kd_Rincian, 'D' AS D_K, Sum(B.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM Ta_Pajak AS A INNER JOIN Ta_PajakRinci AS B ON A.No_SSP = B.No_SSP\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_SSP, B.No_SSP, B.Kd_Rincian\r\nUNION ALL\r\nSELECT 10 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_SSP AS Tgl_Bukti, B.No_SSP AS No_Bukti, '1.1.1.01.' AS Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(B.Nilai) AS Kredit\r\nFROM Ta_Pajak AS A INNER JOIN Ta_PajakRinci AS B ON A.No_SSP = B.No_SSP\r\nWHERE (A.KdBayar=1) \r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_SSP, B.No_SSP, B.Kd_Rincian\r\nUNION ALL\r\nSELECT 10 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_SSP AS Tgl_Bukti, B.No_SSP AS No_Bukti, '1.1.1.02.' AS Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(B.Nilai) AS Kredit\r\nFROM Ta_Pajak AS A INNER JOIN Ta_PajakRinci AS B ON A.No_SSP = B.No_SSP\r\nWHERE (A.KdBayar=2) \r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_SSP, B.No_SSP, B.Kd_Rincian\r\nUNION ALL\r\nSELECT 11 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tanggal AS Tgl_Bukti, B.NoBukti AS No_Bukti, B.Kd_Rincian, B.DK AS  D_K, B.Debet, B.Kredit\r\nFROM Ta_JurnalUmum AS A INNER JOIN Ta_JurnalUmumRinci AS B ON A.NoBukti = B.NoBukti\r\nWHERE (A.Posted=1) \r\nUNION ALL\r\nSELECT 12 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, '1.1.1.02.' AS Kd_Rincian, 'D' AS D_K, Sum(A.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM Ta_Mutasi AS A\r\nWHERE (((A.Kd_Mutasi)=3))\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti\r\nUNION ALL\r\nSELECT 12 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, A.Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(A.Nilai) AS Kredit\r\nFROM Ta_Mutasi AS A\r\nWHERE (((A.Kd_Mutasi)=3))\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, A.Kd_Rincian\r\nUNION ALL\r\nSELECT 12 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, '1.1.1.02.' AS Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(A.Nilai) AS Kredit\r\nFROM Ta_Mutasi AS A\r\nWHERE (((A.Kd_Mutasi)=4))\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti\r\nUNION ALL\r\nSELECT 12 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, A.Kd_Rincian, 'D' AS D_K, Sum(A.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM Ta_Mutasi AS A\r\nWHERE (((A.Kd_Mutasi)=4))\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, A.Kd_Rincian\r\nUNION ALL\r\nSELECT 13 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, '1.1.2.07.' AS Kd_Rincian, 'D' AS D_K, Sum(B.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM Ta_TBP AS A INNER JOIN Ta_TBPRinci AS B ON A.No_Bukti = B.No_Bukti\r\nWHERE (((A.KdBayar)=3))\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti\r\nUNION ALL\r\nSELECT 13 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, B.Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(B.Nilai) AS Kredit\r\nFROM Ta_TBP AS A INNER JOIN Ta_TBPRinci AS B ON A.No_Bukti = B.No_Bukti\r\nWHERE (((A.KdBayar)=3))\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_Bukti, A.No_Bukti, B.Kd_Rincian\r\nUNION ALL\r\nSELECT 14 AS Kd_Source, A.Tahun, A.Kd_Desa, C.Tgl_Cek AS Tgl_Bukti, A.No_SPP AS No_Bukti, D.Kd_RekDB AS Kd_Rincian, 'D' AS D_K, Sum(B.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM ((Ta_SPP AS A INNER JOIN Ta_Pencairan AS C ON A.No_SPP = C.No_SPP) INNER JOIN Ta_SPPRinci AS B ON A.No_SPP = B.No_SPP) INNER JOIN Ref_Korolari AS D ON B.Kd_Rincian = D.Kd_Rincian\r\nWHERE (((A.Jn_SPP)<>'UM'))\r\nGROUP BY A.Tahun, A.Kd_Desa, C.Tgl_Cek, A.No_SPP, D.Kd_RekDB\r\nUNION ALL\r\nSELECT 14 AS Kd_Source, A.Tahun, A.Kd_Desa, C.Tgl_Cek AS Tgl_Bukti, A.No_SPP AS No_Bukti, D.Kd_RekKD AS Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(B.Nilai) AS Kredit\r\nFROM ((Ta_SPP AS A INNER JOIN Ta_Pencairan AS C ON A.No_SPP = C.No_SPP) INNER JOIN Ta_SPPRinci AS B ON A.No_SPP = B.No_SPP) INNER JOIN Ref_Korolari AS D ON B.Kd_Rincian = D.Kd_Rincian\r\nWHERE (((A.Jn_SPP)<>'UM'))\r\nGROUP BY A.Tahun, A.Kd_Desa, C.Tgl_Cek, A.No_SPP, D.Kd_RekKD\r\nUNION ALL\r\nSELECT 14 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_SPJ AS Tgl_Bukti, A.No_SPJ AS No_Bukti, C.Kd_RekDB AS Kd_Rincian, 'D' AS D_K, Sum(B.Nilai) AS Debet, Sum(0) AS Kredit\r\nFROM (Ta_SPJ AS A INNER JOIN Ta_SPJRinci AS B ON A.No_SPJ = B.No_SPJ) INNER JOIN Ref_Korolari AS C ON B.Kd_Rincian = C.Kd_Rincian\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_SPJ, A.No_SPJ, C.Kd_RekDB\r\nUNION ALL\r\nSELECT 14 AS Kd_Source, A.Tahun, A.Kd_Desa, A.Tgl_SPJ AS Tgl_Bukti, A.No_SPJ AS No_Bukti, C.Kd_RekKD AS Kd_Rincian, 'K' AS D_K, Sum(0) AS Debet, Sum(B.Nilai) AS Kredit\r\nFROM (Ta_SPJ AS A INNER JOIN Ta_SPJRinci AS B ON A.No_SPJ = B.No_SPJ) INNER JOIN Ref_Korolari AS C ON B.Kd_Rincian = C.Kd_Rincian\r\nGROUP BY A.Tahun, A.Kd_Desa, A.Tgl_SPJ, A.No_SPJ, C.Kd_RekKD\r\n",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "DrvA.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "DrvA.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "DrvA.Kd_Source",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 11,
+        "expression": "DrvA.Tgl_Bukti",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 11,
+        "expression": "DrvA.No_Bukti",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 11,
+        "expression": "DrvA.D_K",
+        "order_hex": "00000006"
+      }
+    ]
+  },
+  "RptBuktiPenerimaan": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_TBP",
+        "name2": "A",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_TBPRinci",
+        "name2": "B",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "D",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Desa",
+        "name2": "C",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Rek4",
+        "name2": "F",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Pemda",
+        "name2": "E",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nama_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tgl_Bukti",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.No_Bukti",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Uraian",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Kd_Rincian",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "F.Nama_Obyek",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.SumberDana",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Nilai",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Jumlah",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Terbilang",
+        "expression": "'<SAMPLE_AMOUNT_TEXT>'",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Nm_Penyetor",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Alamat_Penyetor",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.TTD_Penyetor",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nm_Bendahara",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Jbt_Bendahara",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Ibukota",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.NoRek_Bank",
+        "order_hex": "00000013"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Nama_Bank",
+        "order_hex": "00000014"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.KdBayar",
+        "order_hex": "00000015"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.No_Bukti=B.No_Bukti",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "C",
+        "expression": "D.Kd_Desa=C.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.Kd_Desa=C.Kd_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.Tahun=C.Tahun",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "B",
+        "name2": "F",
+        "expression": "B.Kd_Rincian=F.Obyek",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "E",
+        "expression": "A.Tahun=E.Tahun",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 11,
+        "expression": "D.Kd_Desa",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Tahun",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.No_Bukti",
+        "order_hex": "00000003"
+      }
+    ]
+  },
+  "RptBuktiPenyetoran": {
+    "jet_object_flags": 0,
+    "records": [
+      {
+        "attribute": 0,
+        "flag": 0,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 255,
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ref_Desa",
+        "name2": "D",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_STS",
+        "name2": "A",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Desa",
+        "name2": "C",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_STSRinci",
+        "name2": "B",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 5,
+        "name1": "Ta_Pemda",
+        "name2": "E",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "D.Nama_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.No_Bukti",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Tgl_Bukti",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Keterangan",
+        "expression": "A.Uraian",
+        "order_hex": "00000006"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.NoRek_Bank",
+        "order_hex": "00000007"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Nama_Bank",
+        "order_hex": "00000008"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "A.Jumlah",
+        "order_hex": "00000009"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "name1": "Terbilang",
+        "expression": "'<SAMPLE_AMOUNT_TEXT>'",
+        "order_hex": "0000000a"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.No_TBP",
+        "order_hex": "0000000b"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Uraian",
+        "order_hex": "0000000c"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "B.Nilai",
+        "order_hex": "0000000d"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nm_Bendahara",
+        "order_hex": "0000000e"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Jbt_Bendahara",
+        "order_hex": "0000000f"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Nm_Kades",
+        "order_hex": "00000010"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "C.Jbt_Kades",
+        "order_hex": "00000011"
+      },
+      {
+        "attribute": 6,
+        "flag": 0,
+        "expression": "E.Ibukota",
+        "order_hex": "00000012"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.Tahun=C.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "C",
+        "expression": "A.Kd_Desa=C.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "D",
+        "name2": "C",
+        "expression": "D.Kd_Desa=C.Kd_Desa",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "B",
+        "expression": "A.No_Bukti=B.No_Bukti",
+        "order_hex": "00000004"
+      },
+      {
+        "attribute": 7,
+        "flag": 1,
+        "name1": "A",
+        "name2": "E",
+        "expression": "A.Tahun=E.Tahun",
+        "order_hex": "00000005"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.Tahun",
+        "order_hex": "00000001"
+      },
+      {
+        "attribute": 11,
+        "expression": "D.Kd_Desa",
+        "order_hex": "00000002"
+      },
+      {
+        "attribute": 11,
+        "expression": "A.No_Bukti",
+        "order_hex": "00000003"
+      },
+      {
+        "attribute": 11,
+        "expression": "B.No_TBP",
+        "order_hex": "00000004"
+      }
+    ]
+  }
+}
