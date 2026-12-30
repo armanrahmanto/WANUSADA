@@ -80,3 +80,7 @@ M0.5 implementasi tetap ditunda. Tidak ada klaim bahwa SISKEUDES open source, ti
 ## 6. Snapshot schema terstruktur
 
 [Folder schema/](schema/README.md) memuat definisi 112 tabel dan 9 kolom view, 96 PK, 59 FK (77 pasangan kolom dari sys.foreign_key_columns), 3 UNIQUE, 139 indeks nyata, 3 identity dan DDL referensi untuk DB lokal kosong. Validasi statis Python PASS; belum dijalankan pada SQL Server. View/function/trigger terenkripsi tidak direkonstruksi. Perbandingan 2018/2026 dan keterbatasan tersedia di folder tersebut.
+
+## 7. Peta proses bisnis TA 2026
+
+[Penelitian proses bisnis](business-process/README.md) mengaitkan 20 kelompok alur aktual, manual 2026, form dan schema, dengan [matriks integritas/tipe data](business-process/integrity-and-model.md) dan [rencana 30 skenario verifikasi batch](business-process/validation-plan.md). Query 2018 hanya referensi backward compatibility; bukan aturan bisnis TA 2026. Seluruh usulan model/validator belum diuji runtime.
