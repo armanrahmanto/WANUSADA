@@ -7,8 +7,18 @@ Tanggal: 2026-12-30. Status: desain logis awal M0.5, untuk review; bukan migrasi
 - Mengelola RKPDes, APBDes, RAB, RAK, pelaksanaan, bukti, penatausahaan, pajak dan rekonsiliasi tanpa ketergantungan terhadap tanggal peluncuran SISKEUDES tahunan.
 - Dokumen legal yang sah menentukan kewenangan belanja. Draft WANUSADA bukan APBDes sah; SISKEUDES tetap sistem keuangan resmi dalam fase interoperabilitas sekarang. Perbedaan data resmi dan lokal harus tampak, tidak diselesaikan dengan menimpa salah satu.
 - Adaptasi tahunan aturan sumber dana, rekening, SSH, pajak, pengadaan dan otorisasi; tidak hardcode tahun atau tarif. Peraturan dan kebijakan lokal mesti diverifikasi sebelum diaktifkan. Tidak ada transfer bank, penulisan SISKEUDES kabupaten, atau otomatisasi Coretax yang diasumsikan tersedia.
-- Menggunakan PostgreSQL/Rust, satu instalasi desa. Referensi stabil ke fondasi M1: village_profile.id, organizations.id, organization_positions.id, position_assignments.id (migrasi 0001–0004 dalam crates/core/migrations). Tabel penduduk/person/user yang belum tersedia bukan FK fisik baru pada tahap ini. Integrasi activity, planning, document, asset dirinci sebelum DDL; jangan menduplikasi tabel yang sudah dibuat M1.
+- Menggunakan PostgreSQL/Rust, satu database per desa, lintas seluruh tahun anggaran. Tidak membuat database, schema, ataupun set tabel baru per tahun. Referensi stabil ke fondasi M1: village_profile.id, organizations.id, organization_positions.id, position_assignments.id (migrasi 0001–0004 dalam crates/core/migrations). Tabel penduduk/person/user yang belum tersedia bukan FK fisik baru pada tahap ini. Integrasi activity, planning, document, asset dirinci sebelum DDL; jangan menduplikasi tabel yang sudah dibuat M1.
 - Rujukan: docs/RANCANGAN_AWAL.md; legacy/siskeudes/2026-audit/schema/README.md dan inventaris metadata 2026; legacy/siskeudes/2018-r1.06 hanya referensi kompatibilitas, bukan skema target. Tidak ada data nyata desa lain, kredensial atau isi dokumen pribadi pada repo.
+
+### 1.1 Keputusan pemilik: satu database lintas tahun
+
+- Tahun anggaran adalah entitas data fin_year, bukan database fisik. Tahun baru dibuat dengan INSERT root tahun dan master/version yang relevan; tidak perlu clone DB, restore DB tahun lalu, atau mengganti koneksi aplikasi. Satu kumpulan tabel yang sama untuk semua tahun.
+- Master stabil desa, orang/pihak, organisasi, supplier dan rekening bank dipakai lintas tahun; aturan, kode rekening, SSH, alokasi, pagu, RKPDes, RAB, RAK dan transaksi punya scope tahun atau masa berlaku yang eksplisit. Jangan copy master stabil tahunan. Identitas/kode historis dipertahankan; jangan join ke versi terbaru secara implisit.
+- Beberapa tahun dapat hidup bersamaan: tahun lalu closed/read-only, tahun berjalan open, tahun depan planning/draft. Tahun closing hanya menerima operasi yang sah dan terotorisasi; tahun closed tidak dapat dimutasi diam-diam. Transaksi normal tidak berpindah tahun karena default pilihan UI berubah.
+- Pergantian tahun: buat tahun berikut idempotent, siapkan master dan draft, rekonsiliasi dan sahkan saldo awal/SILPA per sumber dari tahun sebelumnya setelah penutupan. Saldo awal adalah fakta carry-forward berprovenance; tidak menyalin transaksi lama atau mengakui kembali pendapatan. Koreksi/retur lintas tahun memiliki tahun posting sendiri serta tautan historis ke transaksi asal, sesuai treatment rule yang diverifikasi.
+- FK tahun yang sama untuk transaksi biasa; tautan lintas tahun hanya secara eksplisit untuk carry-forward, koreksi yang sah, riwayat kegiatan dan aset. Gunakan query/view/filter tahun untuk laporan dan otorisasi; dashboard multi-tahun menggunakan data yang sama tanpa membuka DB lama.
+- SISKEUDES boleh menggunakan database eksternal tahunan; adapter memilih koneksi/edisi sumber sesuai tahun dan menjaga mapping terpisah, tetapi semua hasil import masuk DB WANUSADA yang sama. DB dev/test/backup terpisah karena lingkungan/keamanan, bukan tahun fiskal.
+- Jangan melakukan partisi tabel per tahun sebagai default. Evaluasi pengindeksan dan partisi hanya berdasarkan ukuran/EXPLAIN/benchmark gabungan; sekalipun dipakai tetap satu DB dan logical table yang sama. Backup/restore mencakup keseluruhan sejarah dan manifest dokumen; uji pemulihan laporan tahun terdahulu.
 
 ## 2. Identitas, tipe data, dan aturan umum
 
@@ -131,7 +141,7 @@ Pelaksana kegiatan mengunggah bukti sebelum SPP definitif; penerimaan, barang/ja
 | fin_tax_spp_allocation | id, tax_assessment_id, spp_line_id, amount | alokasi pemotongan ke SPP; no duplicate withholding |
 | fin_tax_remittance | id, paid_on, external_billing_ref, ntpn_ref, amount, status, evidence_ref | status resmi dari bukti; data akses terbatas |
 | fin_tax_remittance_item | remittance_id, tax_spp_allocation_id, amount | partial payment; jumlah tidak melebihi kewajiban |
-| fin_cash_account | id, fin_year_scope_or_stable_bank_ref, account_kind (bank/cash), financial_institution_ref, status | saldo derived; link stabil antar tahun untuk rekening sama; detail rekening terbatas |
+| fin_cash_account | id, village_id, account_kind (bank/cash), financial_institution_ref, opened_on, closed_on nullable, status | identitas rekening stabil lintas tahun; saldo derived dari cash events dan saldo awal yang sah; detail rekening terbatas |
 | fin_cash_event | id, fin_year_id, account_id, event_kind, occurred_on, amount, direction, reference, source, idempotency_key, status | immutable posted; saldo derived dari event resmi; incoming/outgoing arah eksplisit |
 | fin_cash_event_allocation | id, cash_event_id, fund_bucket_id, budget_line_id nullable, amount | atribusi sumber dan rekening yang sah; jumlah = cash event |
 | fin_income_receipt | id, fin_year_id, received_on, payer_ref, budget_line_id, amount, cash_event_id, evidence_ref | pendapatan tunai dicatat bila diterima, tidak sama dengan setoran |
@@ -211,6 +221,9 @@ Adapter candidate: integration_import_batch (edition, scope, source fingerprint,
 | F16 | Duplicate import, partial payouts, 12-month mapping, sumber beda, mismatch official -> review, bukan overwrite |
 | F17 | MCP user A tidak boleh baca bukti kegiatan B atau post di luar role; approval manusia tercatat |
 | F18 | Rekonsiliasi statement split/multiple match tidak boleh melebihi nilai bank; journal posted balance, reversal traceable |
+| F19 | Tahun 2026 open dan 2027 planning dalam satu DB; tutup 2026 tanpa merusak draft 2027; rollover berulang tidak menduplikasi tahun/master/transaksi |
+| F20 | Carry-forward/SILPA terverifikasi per sumber; posting transfer/refund lintas tahun merujuk asal, tidak mengubah jurnal closed atau menambah pendapatan secara ganda |
+| F21 | Impor edisi SISKEUDES dua tahun dengan kode PK yang sama tetap berbeda scope; laporan historis akurat walau SSH/kode/aturan tahun terbaru berubah |
 
 ### Urutan pengembangan
 
@@ -224,7 +237,7 @@ Open decisions: exact legal scope Perdes/Perkades dan tenggat; formal document a
 
 ## Compact decision log
 
-- Stable financial IDs + immutable approved budget/RAB versions; official authorization and execution distinct.
+- One database per village for all years; stable financial IDs + immutable budget/RAB versions; official authorization distinct.
 - Exact decimals, typed FK, scope/locking guards; no deletion of realized expenditure; segregate non-budget contributions.
 - Independent plans/SSH and evidence offline; SISKEUDES adapter read-only, MCP role scoped and deterministic approvals.
 - Design only; review legal rules and fixture-based physical schema next; no production mutation.
