@@ -34,26 +34,43 @@ Notasi FK mengacu ID tabel induk; nama tabel adalah kandidat, kolom audit umum t
 |---|---|---|
 | fin_year | id, village_id FK, year, status, effective_budget_revision_id nullable | unique(village_id,year); pointer hanya revisi efektif milik tahun sama; lock root untuk posting/revisi |
 | fin_rule_version | id, rule_kind, jurisdiction, applicable_year, effective_from/to, source_title, citation, version, status, verified_by/at, parameters | append-only setelah verified; konflik rule scope tidak boleh diam-diam dipilih; parameter typed saat DDL |
-| fin_account | id integer, chart_version_id FK rule/reference, code text, name, parent_id, account_kind, selectable | unique(chart_version_id,code); parent scope sama; no cycles |
+| fin_ref_release | id, fin_year_id, dataset_kind, jurisdiction, version_no, source_ref, effective_from/to, status, previous_id nullable, content_hash | unique(year,dataset,scope,version); immutable setelah verified/published; provisional terpisah; tidak mengaktifkan otomatis |
+| fin_ref_bundle | id, fin_year_id, version_no, status | snapshot set referensi yang dipilih untuk dokumen; immutable setelah used/approved |
+| fin_ref_bundle_release | bundle_id, dataset_kind, release_id | PK(bundle_id,dataset_kind); release sesuai jenis, tahun dan scope; versi katalog lain boleh dipakai hanya dengan validasi |
+| fin_activity_ref | id integer, release_id, parent_id nullable, node_kind, code text, name, selectable, display_order | hierarki bidang/subbidang/kegiatan sesuai edisi; unique(release_id,node_kind,code) jika kode penuh memang unik, alternatif unique parent+local_code bila diperlukan; FK parent seversi; no cycles; level rules berversi |
+| fin_account | id integer, release_id, code text, name, parent_id nullable, account_kind, selectable, display_order | unique(release_id,code) untuk kode penuh; parent seversi; no cycles; jenis/level mengikuti edisi |
+| fin_activity_account_rule | id, release_id, activity_ref_id, account_id, allowed, condition_rule_id nullable, evidence_ref | hubungan aktivitas–rekening eksplisit, bukan inferensi prefix; link ke release kegiatan/rekening yang ditetapkan pada bundle; state unknown blokir approval kecuali jalur exception yang terverifikasi |
+| fin_fund_source_ref | id integer, release_id, fund_source_id nullable, code text, name, selectable | kode/nama eksternal per release; stable fund_source_id hanya bila equivalence terverifikasi; unknown tidak di-merge otomatis |
 | fin_fund_source | id integer, code, name | kode resmi dipetakan per edisi, bukan PK eksternal |
-| fin_fund_bucket | id, fin_year_id, fund_source_id, restriction_rule_id, allocation_limit, opening_balance_ref, label | distinct bucket untuk pembatasan penggunaan/asal dana; limit sah bukan prediksi kas |
+| fin_fund_bucket | id, fin_year_id, fund_source_ref_id, restriction_rule_id, allocation_limit, opening_balance_ref, label | distinct bucket untuk pembatasan penggunaan/asal dana; limit sah bukan prediksi kas |
 | fin_catalog_item | id, item_code, name, unit_id, item_kind | identitas item standar; varian/spesifikasi terpisah bila material |
 | fin_unit | id integer, code, name | unik; konversi satuan eksplisit bila tersedia |
 | fin_price_version | id, fin_year_id, rule_version_id, source_type, published_on, status | SSH resmi vs survei/patokan lokal vs draft; bukan status aktif SISKEUDES |
 | fin_price_item | price_version_id, catalog_item_id, location_or_spec, unit_price, tax_included | uniqueness versi/item/spesifikasi; harga historis tidak ditimpa |
 | fin_external_edition | id, system, fiscal_year, schema_fingerprint, verified_at, status | edition dapat belum tersedia; jangan mengarang kode baru |
-| fin_code_mapping | id, edition_id, internal_namespace, internal_code, external_code, verification_status | mapping versi; hanya master/code mapping, bukan generic FK transaksi |
+| fin_code_mapping | id, edition_id, release_id, internal_namespace, internal_code, external_code, verification_status | mapping versi; hanya master/code mapping, bukan generic FK transaksi; scope release/year wajib |
 
 Paket pembiayaan dibedakan dari paket pengadaan fisik. Satu kegiatan dapat memiliki banyak paket anggaran, satu paket anggaran memiliki satu bucket sumber dana. Satu pengadaan dapat menyentuh beberapa paket lewat alokasi yang dapat diaudit; jangan memecah pengadaan untuk menghindari aturan. Sumber dana dapat berubah ketentuannya tiap tahun; versi rule tertentu disimpan bersama keputusan serta evaluasi ulang ketika aturan baru efektif.
+
+### 3.1 Referensi resmi berversi, hierarki dan perpindahan rekening
+
+Keputusan pemilik: REF, pembagian bidang/subbidang, kode/nama/posisi kegiatan dalam hierarki, rekening dan hubungan rekening yang boleh digunakan pada kegiatan dapat berubah setiap tahun, bahkan dalam tahun yang sama. Satu database lintas tahun tidak berarti satu REF global yang ditimpa. Setiap dataset menyimpan release sumber dan masa berlaku sendiri, dengan FK identitas internal integer yang tidak mengandung makna kode eksternal. Kode eksternal dipertahankan persis termasuk nol awal; urutan dan hierarchy snapshot dipertahankan.
+
+- Import REF baru ke release staging; validasi parent, siklus, key, referential integrity, eligibility, penambahan/penghapusan/perpindahan kode. Hasil comparison menampilkan code/name/parent/level/eligibility change; aktivasi melalui review dan policy yang disahkan. Tidak mengganti parent, label, kode, atau permission pada release terpakai.
+- Ref bundle mengikat dataset release yang diperlukan (bidang/subbidang/kegiatan, rekening, sumber, aturan hubungan kegiatan–rekening, dan katalog/ref lain yang relevan). Dokumen planning/budget mengacu bundle yang tepat. Draft tahun baru boleh memakai referensi provisional berdasarkan versi terdahulu dengan status jelas; tidak memakai label resmi tahun baru sebelum verifikasi. Mapping ke release resmi saat tersedia dengan review diff. Bundle allowance bukan izin anggaran; validasi legal dan binding masih terpisah.
+- Kegiatan internal activity_year tetap stabil; klasifikasi resmi ditautkan melalui plan_activity dan fin_budget_line pada versi/binding saat dokumen berlaku. Perpindahan kegiatan/rekening dari satu parent ke parent lain dalam tahun berjalan membuat release baru; transaksi lama tetap menautkan line/binding/fund asli, sedangkan pergeseran resmi dengan kewenangan menggunakan line baru bila klasifikasi berubah. Snapshot baru mempertahankan line historis terpakai untuk traceability dan protected amount; tidak menggabungkan line dengan kode sama di versi berbeda.
+- Ref yang tidak lagi tersedia tetap dapat dibaca untuk laporan lama dan penyelesaian kewajiban historis jika aturan mengizinkan; tidak selectable untuk penganggaran/pengadaan baru. Resolusi report historis mengambil release dari binding yang direkam, bukan versi terbaru atau tahun UI. Laporan resmi per tanggal mengikuti treatment dan output SISKEUDES terverifikasi.
+- Crosswalk analitik lintas tahun bersifat optional, reviewed dan versioned. Kandidat tabel typed fin_activity_ref_crosswalk dan fin_account_ref_crosswalk dengan from_ref_id, to_ref_id, relation_kind (equivalent, renamed, moved, split, merged, replaced), status, evidence_ref, reviewed_by/at. Hubungan 1:N/N:1 tidak membuktikan equivalence nilai; tidak melakukan alokasi historis tanpa dasar dan metode eksplisit. Kode identik lintas release belum tentu meaning identik. Crosswalk untuk laporan analitik terpisah, bukan update FK transaksi/rekonstruksi APBDes.
+- Referensi lain (jenis belanja, satuan, jenis pengadaan, pajak, BPJS, parameter, dll.) menggunakan release/validity yang sesuai; typed table/domain ditentukan setelah audit actual REF. Master internal stabil hanya untuk konsep yang terbukti sama. Jangan mengasumsikan daftar REF SISKEUDES lengkap atau aturan eligibility dari nama tabel saja.
 
 ## 4. RKPDes dan kegiatan tahunan sebelum SISKEUDES tersedia
 
 | Tabel | Kolom utama | Integritas |
 |---|---|---|
 | plan_year | id, fin_year_id, planning_status | satu root rencana per tahun; tidak mensyaratkan edisi eksternal |
-| plan_revision | id, plan_year_id, previous_id, sequence, status, approved_at/by, legal_ref | revisi disetujui immutable; previous scope sama |
+| plan_revision | id, plan_year_id, ref_bundle_id, previous_id, sequence, status, approved_at/by, legal_ref | revisi disetujui immutable; previous scope sama |
 | activity_year | id, fin_year_id, internal_activity_code, organizational_unit_id, carry_forward_activity_id nullable | identitas stabil, FK ke activity/master planning setelah modul tersedia |
-| plan_activity | plan_revision_id, activity_year_id, priority, proposed_amount, output_target, unit_id, location_ref, notes | snapshot; rujukan kegiatan yang sama tetap ada untuk anggaran |
+| plan_activity | plan_revision_id, activity_year_id, activity_ref_id nullable (provisional draft only), priority, proposed_amount, output_target, unit_id, location_ref, notes | snapshot; activity_ref sesuai bundle ketika approved, kecuali dasar provisional yang sah diverifikasi; kegiatan internal tetap sama |
 | fin_funding_package | id, activity_year_id, fin_fund_bucket_id, package_no, label | unique per kegiatan/no paket; scope tahun sama; sumber paket tidak bisa diganti setelah dipakai |
 
 RKPDes, perkiraan pagu pendapatan dan belanja tahun berikutnya bisa disiapkan bahkan sebelum database kabupaten tersedia. Kode internal tidak memerlukan kode SISKEUDES. Edisi tersedia -> impor master -> lakukan mapping dengan daftar perbedaan dan review -> ekspor/entry resmi sesuai otorisasi -> reconcile. RKPDes/APBDes final tidak otomatis sah akibat tombol 'sync'. Hubungkan ke RPJMDes dan carry-forward tahun terdahulu tanpa mengubah histori tahun terdahulu.
@@ -62,10 +79,10 @@ RKPDes, perkiraan pagu pendapatan dan belanja tahun berikutnya bisa disiapkan ba
 
 | Tabel | Kolom utama | Integritas |
 |---|---|---|
-| fin_budget_revision | id, fin_year_id, parent_revision_id, revision_no, status, change_kind, reason, recorded_at, effective_on, rule_version_id | unique(year,revision_no); parent scope sama; hanya satu pointer efektif |
+| fin_budget_revision | id, fin_year_id, ref_bundle_id, parent_revision_id, revision_no, status, change_kind, reason, recorded_at, effective_on, rule_version_id | unique(year,revision_no); parent scope sama; hanya satu pointer efektif |
 | fin_legal_instrument | id, fin_year_id, type, number, signed_on, effective_on, amendment_ordinal nullable, exceptional_basis, document_id | nomor dan jenis dokumen scoped; tipe Perdes/Perkades dll; instrumen pendukung tidak selalu perubahan pagu |
 | fin_revision_instrument | revision_id, instrument_id, relation_kind | typed join; aturan menentukan dokumen wajib dan scope; tidak semua revisi internal membutuhkan instrumen |
-| fin_budget_line | id, fin_year_id, line_kind, account_id, fund_bucket_id, activity_year_id nullable, funding_package_id nullable, parent_line_id nullable | identitas stabil; leaf posting, parent grouping; account/source immutable setelah dipakai; pendapatan/pembiayaan bisa tanpa kegiatan |
+| fin_budget_line | id, fin_year_id, origin_ref_bundle_id, line_kind, account_id, fund_bucket_id, activity_year_id nullable, activity_ref_id nullable, funding_package_id nullable, parent_line_id nullable | identitas stabil; leaf posting, parent grouping; account/source/activity classification immutable setelah dipakai; pendapatan/pembiayaan bisa tanpa kegiatan; historical bindings ditahan meski bundle revisi terbaru berbeda |
 | fin_budget_line_version | revision_id, budget_line_id, description, authorized_amount, active, quantity nullable, unit_price nullable | PK(revision_id,budget_line_id); snapshot lengkap; nonnegative authorized_amount; parent pagu derived, bukan saldo kedua |
 | fin_budget_change_review | id, revision_id, budget_line_id, prior_amount, proposed_amount, protected_amount, rule_outcome, reason | hasil validasi historis; dihitung ulang pada publikasi, bukan sumber saldo |
 | fin_revision_approval | id, revision_id, actor_id, position_ref, decision, decided_at, notes | peran sah/segregasi tugas diperiksa; immutable |
@@ -224,6 +241,9 @@ Adapter candidate: integration_import_batch (edition, scope, source fingerprint,
 | F19 | Tahun 2026 open dan 2027 planning dalam satu DB; tutup 2026 tanpa merusak draft 2027; rollover berulang tidak menduplikasi tahun/master/transaksi |
 | F20 | Carry-forward/SILPA terverifikasi per sumber; posting transfer/refund lintas tahun merujuk asal, tidak mengubah jurnal closed atau menambah pendapatan secara ganda |
 | F21 | Impor edisi SISKEUDES dua tahun dengan kode PK yang sama tetap berbeda scope; laporan historis akurat walau SSH/kode/aturan tahun terbaru berubah |
+| F22 | Kegiatan berubah bidang/subbidang atau kode sama beda makna: REF baru tidak mengubah laporan tahun lama; kode lama tidak otomatis dianggap ekuivalen |
+| F23 | Kegiatan tidak lagi boleh memakai akun tertentu pada release baru: transaksi baru ditolak, transaksi lama tetap valid/historis; pergeseran sah membuat binding/line baru, protected amount diperiksa |
+| F24 | Provisional draft tahun depan dipetakan ke release resmi setelah rilis; split/merge mapping memerlukan review, invalid parent/cycle/unknown eligibility gagal aman; laporan analitik terpisah dari laporan legal |
 
 ### Urutan pengembangan
 
