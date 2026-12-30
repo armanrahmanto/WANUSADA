@@ -140,7 +140,9 @@ Pemilik mengotorisasi M1; AGENTS diperbarui b5ce9e1. Workspace Cargo, crate wanu
 
 - User authorized starting design; canonical candidate model: [docs/FINANCE_DATABASE_DESIGN.md](docs/FINANCE_DATABASE_DESIGN.md). Stable IDs, immutable effective budget/RAB snapshots, protected realization/commitment, funding package and annual rules; RKPDes/SSH before SISKEUDES release, monthly RAK/forecast, evidence/SPP/panjar, tax/refund/reconciliation, swadaya and scoped MCP.
 - References: existing foundation migrations 0001–0004 and SISKEUDES 2026 schema metadata; 2018 history only. Proposed logical tables/decimal scales and rule scope await review; legal limits and official posting/form semantics must be verified before DDL.
-- Validation: design review and reference inspection only; 21 acceptance fixtures specified, not executed. VPS MCP-SSH CONTEXT_UNAVAILABLE; no runtime change, migration, Rust compilation, or official DB write. M1.5 status unchanged.
+- Validation: design review and reference inspection only; 24 acceptance fixtures specified, not executed. VPS MCP-SSH CONTEXT_UNAVAILABLE; no runtime change, migration, Rust compilation, or official DB write. M1.5 status unchanged.
 - Next: physical ERD + DDL candidate for annual masters, activities/funding and budget revisions after review; run isolated fixture tests only after implementation authorization. No merge or deployment assumed.
 
 - Owner decision (same review): one PostgreSQL database per village for all fiscal years (no annual DB/schema/table cloning); year lifecycle, stable cross-year master, versioned annual reference, explicit carry-forward/refund lineage and year-scoped imports. Added F19–F21. No migration executed.
+
+- Owner requirement: REF and activity/account hierarchy/eligibility may vary annually or within the year. Added immutable reference releases/bundle, versioned classification and eligibility binding, reviewed crosswalk and provisional-to-official mapping in finance design section 3.1, F22–F24 and AGENTS policy. Logical proposal only; official REF/data-level mapping and SQL constraints await verification/DDL.
