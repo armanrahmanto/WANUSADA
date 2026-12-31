@@ -52,3 +52,4 @@ interoperabilitas dengan driver atau database operasional.
 - [Analisis statis V21](v21-static-analysis/README.md): inventaris DFM/SQL non-sensitif.
 - [Audit metadata SISKEUDES 2026](2026-audit/README.md): trigger, parameter, dependensi, algoritma jurnal historis, risiko rekonsiliasi CACM dan query pemeriksaan read-only. Algoritma trigger terenkripsi tidak diketahui; kandidat validator independen ditandai sebagai usulan.
 - [Analisis template laporan V21](v21-report-analysis/README.md): metadata 129 RTM/9 XLSX, kontrak field, observasi algoritma event RAP dan fixture sintetis; tanpa template atau kode mentah.
+- [Peta proses bisnis TA 2026](2026-audit/business-process/README.md): alur, sumber aktual, korelasi form/skema, desain integritas dan rencana rekonsiliasi. Query 2018 dipertahankan khusus backward compatibility; tidak menjadi baseline model baru.
